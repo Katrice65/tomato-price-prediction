@@ -1,5 +1,3 @@
-# tomato-price-prediction
-
 # Tomato Price Predictor (Philippines)
 
 Predict the monthly retail price of tomatoes (PHP/kg) per market.
