@@ -1,0 +1,741 @@
+date,admin1,admin2,market,market_id,latitude,longitude,priceflag,price,year,month,quarter,lag_1m,lag_2m
+2021-12-15,Cordillera Administrative region,Abra,Abra,4262,17.6,120.62,actual,50.0,2021,12,4,36.88,52.5
+2022-02-15,Cordillera Administrative region,Abra,Abra,4262,17.6,120.62,actual,30.0,2022,2,1,40.0,50.0
+2022-08-15,Cordillera Administrative region,Abra,Abra,4262,17.6,120.62,actual,38.75,2022,8,3,40.0,71.25
+2022-09-15,Cordillera Administrative region,Abra,Abra,4262,17.6,120.62,actual,46.25,2022,9,3,38.75,40.0
+2023-09-15,Cordillera Administrative region,Abra,Abra,4262,17.6,120.62,actual,143.75,2023,9,3,107.5,57.5
+2025-01-15,Cordillera Administrative region,Abra,Abra,4262,17.6,120.62,actual,196.25,2025,1,1,137.5,118.75
+2025-03-15,Cordillera Administrative region,Abra,Abra,4262,17.6,120.62,actual,31.25,2025,3,1,56.25,196.25
+2020-09-15,Region XIII,Agusan del Norte,Agusan del Norte,4321,9.12,125.55,actual,54.15,2020,9,3,51.08,54.71
+2021-02-15,Region XIII,Agusan del Norte,Agusan del Norte,4321,9.12,125.55,actual,76.88,2021,2,1,81.88,119.54
+2021-06-15,Region XIII,Agusan del Norte,Agusan del Norte,4321,9.12,125.55,actual,42.5,2021,6,2,43.13,42.5
+2021-09-15,Region XIII,Agusan del Norte,Agusan del Norte,4321,9.12,125.55,actual,61.64,2021,9,3,55.33,55.0
+2021-11-15,Region XIII,Agusan del Norte,Agusan del Norte,4321,9.12,125.55,actual,51.97,2021,11,4,54.0,61.64
+2021-12-15,Region XIII,Agusan del Norte,Agusan del Norte,4321,9.12,125.55,actual,55.18,2021,12,4,51.97,54.0
+2026-06-15,Region XIII,Agusan del Norte,Agusan del Norte,4321,9.12,125.55,actual,126.25,2026,6,2,113.75,102.5
+2021-10-15,Region XIII,Agusan del Sur,Agusan del Sur,4322,8.61,125.91,actual,53.72,2021,10,4,48.16,50.63
+2022-05-15,Region XIII,Agusan del Sur,Agusan del Sur,4322,8.61,125.91,actual,73.75,2022,5,2,68.75,65.0
+2024-02-15,Region XIII,Agusan del Sur,Agusan del Sur,4322,8.61,125.91,actual,83.13,2024,2,1,60.0,78.75
+2024-04-15,Region XIII,Agusan del Sur,Agusan del Sur,4322,8.61,125.91,actual,66.88,2024,4,2,74.38,83.13
+2024-12-15,Region XIII,Agusan del Sur,Agusan del Sur,4322,8.61,125.91,actual,113.75,2024,12,4,98.75,69.38
+2025-11-15,Region XIII,Agusan del Sur,Agusan del Sur,4322,8.61,125.91,actual,72.5,2025,11,4,75.0,62.5
+2020-07-15,Region VI,Aklan,Aklan,4291,11.71,122.37,actual,47.29,2020,7,3,47.85,55.08
+2021-02-15,Region VI,Aklan,Aklan,4291,11.71,122.37,actual,82.5,2021,2,1,97.5,110.15
+2021-03-15,Region VI,Aklan,Aklan,4291,11.71,122.37,actual,72.5,2021,3,1,82.5,97.5
+2021-07-15,Region VI,Aklan,Aklan,4291,11.71,122.37,actual,73.75,2021,7,3,55.0,45.0
+2021-11-15,Region VI,Aklan,Aklan,4291,11.71,122.37,actual,66.25,2021,11,4,80.0,77.5
+2022-05-15,Region VI,Aklan,Aklan,4291,11.71,122.37,actual,91.25,2022,5,2,72.5,60.0
+2022-07-15,Region VI,Aklan,Aklan,4291,11.71,122.37,actual,65.0,2022,7,3,83.75,91.25
+2023-06-15,Region VI,Aklan,Aklan,4291,11.71,122.37,actual,58.75,2023,6,2,43.75,48.75
+2025-01-15,Region VI,Aklan,Aklan,4291,11.71,122.37,actual,146.88,2025,1,1,133.13,118.75
+2025-02-15,Region VI,Aklan,Aklan,4291,11.71,122.37,actual,90.0,2025,2,1,146.88,133.13
+2025-06-15,Region VI,Aklan,Aklan,4291,11.71,122.37,actual,70.0,2025,6,2,69.38,41.88
+2025-07-15,Region VI,Aklan,Aklan,4291,11.71,122.37,actual,63.75,2025,7,3,70.0,69.38
+2026-02-15,Region VI,Aklan,Aklan,4291,11.71,122.37,actual,109.25,2026,2,1,121.25,102.5
+2022-01-15,Region V,Albay,Albay,4359,13.15,123.75,actual,66.25,2022,1,1,76.55,77.18
+2022-03-15,Region V,Albay,Albay,4359,13.15,123.75,actual,61.88,2022,3,1,62.25,66.25
+2022-08-15,Region V,Albay,Albay,4359,13.15,123.75,actual,55.75,2022,8,3,65.0,70.88
+2022-09-15,Region V,Albay,Albay,4359,13.15,123.75,actual,67.38,2022,9,3,55.75,65.0
+2022-12-15,Region V,Albay,Albay,4359,13.15,123.75,actual,93.13,2022,12,4,96.88,91.5
+2023-05-15,Region V,Albay,Albay,4359,13.15,123.75,actual,36.5,2023,5,2,47.25,54.75
+2023-08-15,Region V,Albay,Albay,4359,13.15,123.75,actual,117.25,2023,8,3,73.63,47.25
+2025-07-15,Region V,Albay,Albay,4359,13.15,123.75,actual,51.5,2025,7,3,55.5,50.0
+2025-11-15,Region V,Albay,Albay,4359,13.15,123.75,actual,109.38,2025,11,4,128.75,122.88
+2026-05-15,Region V,Albay,Albay,4359,13.15,123.75,actual,45.0,2026,5,2,51.63,52.25
+2026-06-15,Region V,Albay,Albay,4359,13.15,123.75,actual,63.38,2026,6,2,45.0,51.63
+2020-06-15,Region VI,Antique,Antique,4292,10.76,121.94,actual,56.0,2020,6,2,55.77,
+2020-06-15,Cordillera Administrative region,Apayao,Apayao,4263,18.01,121.19,actual,22.81,2020,6,2,41.05,
+2020-10-15,Cordillera Administrative region,Apayao,Apayao,4263,18.01,121.19,actual,71.75,2020,10,4,52.5,51.0
+2021-07-15,Cordillera Administrative region,Apayao,Apayao,4263,18.01,121.19,actual,45.63,2021,7,3,36.25,35.63
+2021-09-15,Cordillera Administrative region,Apayao,Apayao,4263,18.01,121.19,actual,67.5,2021,9,3,52.88,45.63
+2022-06-15,Cordillera Administrative region,Apayao,Apayao,4263,18.01,121.19,actual,61.88,2022,6,2,77.5,67.5
+2023-06-15,Cordillera Administrative region,Apayao,Apayao,4263,18.01,121.19,actual,34.97,2023,6,2,28.2,37.66
+2023-12-15,Cordillera Administrative region,Apayao,Apayao,4263,18.01,121.19,actual,43.75,2023,12,4,90.0,99.45
+2024-03-15,Cordillera Administrative region,Apayao,Apayao,4263,18.01,121.19,actual,62.5,2024,3,1,84.38,44.38
+2024-06-15,Cordillera Administrative region,Apayao,Apayao,4263,18.01,121.19,actual,61.25,2024,6,2,50.0,51.25
+2026-04-15,Cordillera Administrative region,Apayao,Apayao,4263,18.01,121.19,actual,43.75,2026,4,2,36.25,68.13
+2020-10-15,Region III,Aurora,Aurora,4273,15.75,121.56,actual,81.69,2020,10,4,56.77,62.54
+2021-01-15,Region III,Aurora,Aurora,4273,15.75,121.56,actual,126.25,2021,1,1,139.38,125.5
+2024-10-15,Region III,Aurora,Aurora,4273,15.75,121.56,actual,71.25,2024,10,4,73.75,121.25
+2020-12-15,Cordillera Administrative region,Benguet,Baguio City,4343,16.42,120.6,aggregate,103.74,2020,12,4,117.53,67.42
+2020-06-15,Autonomous region in Muslim Mindanao,Basilan,Basilan,4325,6.66,122.14,actual,72.34,2020,6,2,76.15,
+2021-04-15,Autonomous region in Muslim Mindanao,Basilan,Basilan,4325,6.66,122.14,actual,79.38,2021,4,2,82.5,82.5
+2021-11-15,Autonomous region in Muslim Mindanao,Basilan,Basilan,4325,6.66,122.14,actual,87.37,2021,11,4,88.78,93.01
+2022-09-15,Autonomous region in Muslim Mindanao,Basilan,Basilan,4325,6.66,122.14,actual,89.83,2022,9,3,96.15,93.62
+2024-01-15,Autonomous region in Muslim Mindanao,Basilan,Basilan,4325,6.66,122.14,actual,107.14,2024,1,1,108.57,105.71
+2024-02-15,Autonomous region in Muslim Mindanao,Basilan,Basilan,4325,6.66,122.14,actual,104.29,2024,2,1,107.14,108.57
+2024-04-15,Autonomous region in Muslim Mindanao,Basilan,Basilan,4325,6.66,122.14,actual,101.43,2024,4,2,104.29,104.29
+2024-10-15,Autonomous region in Muslim Mindanao,Basilan,Basilan,4325,6.66,122.14,actual,108.57,2024,10,4,128.57,150.71
+2026-01-15,Autonomous region in Muslim Mindanao,Basilan,Basilan,4325,6.66,122.14,actual,110.0,2026,1,1,108.57,108.57
+2026-03-15,Autonomous region in Muslim Mindanao,Basilan,Basilan,4325,6.66,122.14,actual,107.14,2026,3,1,117.14,110.0
+2026-06-15,Autonomous region in Muslim Mindanao,Basilan,Basilan,4325,6.66,122.14,actual,112.86,2026,6,2,111.43,108.57
+2020-06-15,Region III,Bataan,Bataan,4274,14.67,120.53,actual,47.45,2020,6,2,61.55,
+2021-03-15,Region III,Bataan,Bataan,4274,14.67,120.53,actual,30.0,2021,3,1,63.75,143.13
+2021-10-15,Region III,Bataan,Bataan,4274,14.67,120.53,actual,78.17,2021,10,4,80.91,90.51
+2022-04-15,Region III,Bataan,Bataan,4274,14.67,120.53,actual,73.63,2022,4,2,57.38,54.13
+2024-06-15,Region III,Bataan,Bataan,4274,14.67,120.53,actual,70.88,2024,6,2,60.25,70.38
+2025-06-15,Region III,Bataan,Bataan,4274,14.67,120.53,actual,65.38,2025,6,2,56.25,39.38
+2021-07-15,Region IV-A,Batangas,Batangas,4537,13.76,121.06,actual,72.5,2021,7,3,41.88,27.5
+2021-10-15,Region IV-A,Batangas,Batangas,4537,13.76,121.06,actual,79.38,2021,10,4,90.0,95.0
+2022-02-15,Region IV-A,Batangas,Batangas,4537,13.76,121.06,actual,66.13,2022,2,1,73.75,70.0
+2022-05-15,Region IV-A,Batangas,Batangas,4537,13.76,121.06,actual,97.5,2022,5,2,92.5,71.25
+2022-11-15,Region IV-A,Batangas,Batangas,4537,13.76,121.06,actual,139.38,2022,11,4,116.25,69.38
+2022-12-15,Region IV-A,Batangas,Batangas,4537,13.76,121.06,actual,109.38,2022,12,4,139.38,116.25
+2023-01-15,Region IV-A,Batangas,Batangas,4537,13.76,121.06,actual,126.88,2023,1,1,109.38,139.38
+2023-04-15,Region IV-A,Batangas,Batangas,4537,13.76,121.06,actual,51.5,2023,4,2,41.25,111.13
+2023-08-15,Region IV-A,Batangas,Batangas,4537,13.76,121.06,actual,112.5,2023,8,3,68.13,49.38
+2024-05-15,Region IV-A,Batangas,Batangas,4537,13.76,121.06,actual,66.25,2024,5,2,71.0,83.5
+2024-06-15,Region IV-A,Batangas,Batangas,4537,13.76,121.06,actual,85.0,2024,6,2,66.25,71.0
+2024-11-15,Region IV-A,Batangas,Batangas,4537,13.76,121.06,actual,141.25,2024,11,4,94.38,113.75
+2025-02-15,Region IV-A,Batangas,Batangas,4537,13.76,121.06,actual,103.13,2025,2,1,175.0,166.25
+2025-07-15,Region IV-A,Batangas,Batangas,4537,13.76,121.06,actual,86.38,2025,7,3,76.25,75.0
+2020-08-15,Region IV-A,Batangas,Batangas City,4345,13.76,121.06,aggregate,54.0,2020,8,3,36.94,35.0
+2021-06-15,Cordillera Administrative region,Benguet,Benguet,4353,16.45,120.59,actual,21.88,2021,6,2,23.13,28.13
+2022-04-15,Cordillera Administrative region,Benguet,Benguet,4353,16.45,120.59,actual,79.38,2022,4,2,63.44,45.75
+2023-02-15,Cordillera Administrative region,Benguet,Benguet,4353,16.45,120.59,actual,50.0,2023,2,1,88.0,90.5
+2024-01-15,Cordillera Administrative region,Benguet,Benguet,4353,16.45,120.59,actual,53.75,2024,1,1,65.0,82.5
+2024-10-15,Cordillera Administrative region,Benguet,Benguet,4353,16.45,120.59,actual,67.75,2024,10,4,65.25,88.13
+2025-07-15,Cordillera Administrative region,Benguet,Benguet,4353,16.45,120.59,actual,56.88,2025,7,3,55.63,45.75
+2025-12-15,Cordillera Administrative region,Benguet,Benguet,4353,16.45,120.59,actual,96.25,2025,12,4,90.0,104.25
+2026-01-15,Cordillera Administrative region,Benguet,Benguet,4353,16.45,120.59,actual,105.0,2026,1,1,96.25,90.0
+2026-05-15,Cordillera Administrative region,Benguet,Benguet,4353,16.45,120.59,actual,46.25,2026,5,2,46.75,55.5
+2021-04-15,Region VIII,Biliran,Biliran,4299,11.56,124.39,actual,53.13,2021,4,2,67.5,85.0
+2022-09-15,Region VIII,Biliran,Biliran,4299,11.56,124.39,actual,71.25,2022,9,3,58.75,63.13
+2022-11-15,Region VIII,Biliran,Biliran,4299,11.56,124.39,actual,73.75,2022,11,4,83.75,71.25
+2023-06-15,Region VIII,Biliran,Biliran,4299,11.56,124.39,actual,62.5,2023,6,2,67.5,75.0
+2024-04-15,Region VIII,Biliran,Biliran,4299,11.56,124.39,actual,92.5,2024,4,2,95.0,100.0
+2021-07-15,Region VII,Bohol,Bohol,4296,9.66,123.87,actual,80.63,2021,7,3,55.0,56.88
+2021-10-15,Region VII,Bohol,Bohol,4296,9.66,123.87,actual,94.08,2021,10,4,87.29,93.28
+2022-01-15,Region VII,Bohol,Bohol,4296,9.66,123.87,actual,101.25,2022,1,1,74.09,91.02
+2022-05-15,Region VII,Bohol,Bohol,4296,9.66,123.87,actual,93.13,2022,5,2,86.25,80.0
+2022-07-15,Region VII,Bohol,Bohol,4296,9.66,123.87,actual,75.63,2022,7,3,77.5,93.13
+2023-01-15,Region VII,Bohol,Bohol,4296,9.66,123.87,actual,98.75,2023,1,1,81.88,84.38
+2023-02-15,Region VII,Bohol,Bohol,4296,9.66,123.87,actual,88.0,2023,2,1,98.75,81.88
+2023-08-15,Region VII,Bohol,Bohol,4296,9.66,123.87,actual,102.5,2023,8,3,95.0,75.0
+2024-03-15,Region VII,Bohol,Bohol,4296,9.66,123.87,actual,91.25,2024,3,1,96.88,92.5
+2024-07-15,Region VII,Bohol,Bohol,4296,9.66,123.87,actual,96.88,2024,7,3,72.5,69.38
+2024-08-15,Region VII,Bohol,Bohol,4296,9.66,123.87,actual,127.5,2024,8,3,96.88,72.5
+2024-12-15,Region VII,Bohol,Bohol,4296,9.66,123.87,actual,142.5,2024,12,4,114.38,76.25
+2025-09-15,Region VII,Bohol,Bohol,4296,9.66,123.87,actual,78.13,2025,9,3,75.0,74.38
+2021-09-15,Region X,Bukidnon,Bukidnon,4308,8.15,125.13,actual,45.63,2021,9,3,45.0,45.0
+2023-03-15,Region X,Bukidnon,Bukidnon,4308,8.15,125.13,actual,68.65,2023,3,1,69.28,68.65
+2023-05-15,Region X,Bukidnon,Bukidnon,4308,8.15,125.13,actual,57.4,2023,5,2,61.78,68.65
+2023-07-15,Region X,Bukidnon,Bukidnon,4308,8.15,125.13,actual,64.56,2023,7,3,51.31,57.4
+2024-04-15,Region X,Bukidnon,Bukidnon,4308,8.15,125.13,actual,50.0,2024,4,2,89.04,85.63
+2025-11-15,Region X,Bukidnon,Bukidnon,4308,8.15,125.13,actual,81.78,2025,11,4,76.88,61.25
+2026-04-15,Region X,Bukidnon,Bukidnon,4308,8.15,125.13,actual,74.38,2026,4,2,68.13,83.31
+2021-02-15,Region III,Bulacan,Bulacan,4275,14.84,120.81,actual,52.5,2021,2,1,136.25,128.0
+2023-08-15,Region III,Bulacan,Bulacan,4275,14.84,120.81,actual,111.25,2023,8,3,62.75,40.38
+2024-03-15,Region III,Bulacan,Bulacan,4275,14.84,120.81,actual,57.63,2024,3,1,107.88,54.38
+2024-09-15,Region III,Bulacan,Bulacan,4275,14.84,120.81,actual,77.13,2024,9,3,145.38,167.5
+2025-04-15,Region III,Bulacan,Bulacan,4275,14.84,120.81,actual,41.5,2025,4,2,42.38,88.13
+2020-08-15,Region XIII,Agusan del Norte,Butuan City,4350,8.96,125.53,aggregate,60.0,2020,8,3,63.87,63.0
+2021-03-15,Region II,Cagayan,Cagayan,4355,17.63,121.73,actual,22.75,2021,3,1,58.75,88.75
+2021-05-15,Region II,Cagayan,Cagayan,4355,17.63,121.73,actual,19.63,2021,5,2,21.13,22.75
+2021-10-15,Region II,Cagayan,Cagayan,4355,17.63,121.73,actual,31.13,2021,10,4,49.8,61.12
+2023-02-15,Region II,Cagayan,Cagayan,4355,17.63,121.73,actual,25.88,2023,2,1,58.13,68.75
+2023-07-15,Region II,Cagayan,Cagayan,4355,17.63,121.73,actual,36.88,2023,7,3,26.88,19.0
+2024-03-15,Region II,Cagayan,Cagayan,4355,17.63,121.73,actual,46.88,2024,3,1,69.38,38.13
+2024-07-15,Region II,Cagayan,Cagayan,4355,17.63,121.73,actual,118.13,2024,7,3,37.75,38.5
+2024-10-15,Region II,Cagayan,Cagayan,4355,17.63,121.73,actual,56.25,2024,10,4,48.75,113.75
+2025-12-15,Region II,Cagayan,Cagayan,4355,17.63,121.73,actual,103.75,2025,12,4,74.38,100.63
+2026-01-15,Region II,Cagayan,Cagayan,4355,17.63,121.73,actual,119.38,2026,1,1,103.75,74.38
+2021-01-15,Region IV-B,Oriental Mindoro,Calapan City,5224,13.41,121.18,aggregate,142.3,2021,1,1,156.71,161.47
+2020-10-15,Region V,Camarines Norte,Camarines Norte,4286,14.12,122.96,actual,77.12,2020,10,4,79.66,82.5
+2021-01-15,Region V,Camarines Norte,Camarines Norte,4286,14.12,122.96,actual,161.0,2021,1,1,150.89,173.9
+2021-02-15,Region V,Camarines Norte,Camarines Norte,4286,14.12,122.96,actual,105.88,2021,2,1,161.0,150.89
+2023-03-15,Region V,Camarines Norte,Camarines Norte,4286,14.12,122.96,actual,58.38,2023,3,1,80.38,105.25
+2023-12-15,Region V,Camarines Norte,Camarines Norte,4286,14.12,122.96,actual,98.63,2023,12,4,140.25,131.25
+2024-02-15,Region V,Camarines Norte,Camarines Norte,4286,14.12,122.96,actual,116.25,2024,2,1,95.25,98.63
+2025-01-15,Region V,Camarines Norte,Camarines Norte,4286,14.12,122.96,actual,262.88,2025,1,1,175.88,157.38
+2025-08-15,Region V,Camarines Norte,Camarines Norte,4286,14.12,122.96,actual,127.5,2025,8,3,106.75,99.25
+2020-09-15,Region V,Masbate,Camarines Sur,4287,12.55,123.27,actual,56.67,2020,9,3,48.62,46.17
+2024-12-15,Region V,Masbate,Camarines Sur,4287,12.55,123.27,actual,216.25,2024,12,4,152.5,105.88
+2021-02-15,Region X,Camiguin,Camiguin,4309,9.25,124.72,actual,86.25,2021,2,1,96.25,108.15
+2022-01-15,Region X,Camiguin,Camiguin,4309,9.25,124.72,actual,89.13,2022,1,1,67.16,67.73
+2024-03-15,Region X,Camiguin,Camiguin,4309,9.25,124.72,actual,116.25,2024,3,1,107.5,101.25
+2024-07-15,Region X,Camiguin,Camiguin,4309,9.25,124.72,actual,148.75,2024,7,3,77.5,76.25
+2024-08-15,Region X,Camiguin,Camiguin,4309,9.25,124.72,actual,148.75,2024,8,3,148.75,77.5
+2026-01-15,Region X,Camiguin,Camiguin,4309,9.25,124.72,actual,140.0,2026,1,1,100.0,102.5
+2026-02-15,Region X,Camiguin,Camiguin,4309,9.25,124.72,actual,120.0,2026,2,1,140.0,100.0
+2026-06-15,Region X,Camiguin,Camiguin,4309,9.25,124.72,actual,102.5,2026,6,2,121.25,125.0
+2021-06-15,Region VI,Capiz,Capiz,4293,11.58,122.76,actual,40.0,2021,6,2,42.5,48.75
+2024-03-15,Region VI,Capiz,Capiz,4293,11.58,122.76,actual,110.0,2024,3,1,107.5,118.75
+2024-09-15,Region VI,Capiz,Capiz,4293,11.58,122.76,actual,127.5,2024,9,3,154.38,123.75
+2024-10-15,Region VI,Capiz,Capiz,4293,11.58,122.76,actual,123.75,2024,10,4,127.5,154.38
+2025-03-15,Region VI,Capiz,Capiz,4293,11.58,122.76,actual,125.0,2025,3,1,137.5,155.63
+2025-04-15,Region VI,Capiz,Capiz,4293,11.58,122.76,actual,119.38,2025,4,2,125.0,137.5
+2026-01-15,Region VI,Capiz,Capiz,4293,11.58,122.76,actual,128.75,2026,1,1,115.63,116.88
+2026-05-15,Region VI,Capiz,Capiz,4293,11.58,122.76,actual,106.25,2026,5,2,111.25,126.25
+2020-08-15,Region V,Catanduanes,Catanduanes,4288,13.58,124.23,actual,46.3,2020,8,3,49.16,43.03
+2022-11-15,Region V,Catanduanes,Catanduanes,4288,13.58,124.23,actual,117.0,2022,11,4,86.38,72.5
+2024-05-15,Region V,Catanduanes,Catanduanes,4288,13.58,124.23,actual,68.13,2024,5,2,70.0,80.3
+2025-09-15,Region V,Catanduanes,Catanduanes,4288,13.58,124.23,actual,120.0,2025,9,3,87.5,92.5
+2020-05-15,Region IV-A,Cavite,Cavite,4279,14.42,120.94,actual,44.68,2020,5,2,,
+2023-10-15,Region IV-A,Cavite,Cavite,4279,14.42,120.94,actual,114.38,2023,10,4,178.5,125.0
+2023-11-15,Region IV-A,Cavite,Cavite,4279,14.42,120.94,actual,126.25,2023,11,4,114.38,178.5
+2023-12-15,Region IV-A,Cavite,Cavite,4279,14.42,120.94,actual,93.13,2023,12,4,126.25,114.38
+2024-03-15,Region IV-A,Cavite,Cavite,4279,14.42,120.94,actual,76.25,2024,3,1,111.88,67.5
+2024-07-15,Region IV-A,Cavite,Cavite,4279,14.42,120.94,actual,153.75,2024,7,3,89.5,68.25
+2025-05-15,Region IV-A,Cavite,Cavite,4279,14.42,120.94,actual,70.0,2025,5,2,52.25,53.13
+2025-08-15,Region IV-A,Cavite,Cavite,4279,14.42,120.94,actual,101.63,2025,8,3,71.25,70.0
+2026-03-15,Region IV-A,Cavite,Cavite,4279,14.42,120.94,actual,86.25,2026,3,1,109.38,186.25
+2026-06-15,Region IV-A,Cavite,Cavite,4279,14.42,120.94,actual,80.38,2026,6,2,67.5,70.63
+2021-05-15,Region VII,Cebu,Cebu,4361,10.29,123.9,actual,59.0,2021,5,2,59.13,85.63
+2021-08-15,Region VII,Cebu,Cebu,4361,10.29,123.9,actual,72.55,2021,8,3,86.13,55.63
+2022-03-15,Region VII,Cebu,Cebu,4361,10.29,123.9,actual,68.75,2022,3,1,85.0,105.0
+2022-09-15,Region VII,Cebu,Cebu,4361,10.29,123.9,actual,71.25,2022,9,3,68.75,77.5
+2024-04-15,Region VII,Cebu,Cebu,4361,10.29,123.9,actual,66.25,2024,4,2,76.88,96.88
+2024-06-15,Region VII,Cebu,Cebu,4361,10.29,123.9,actual,71.25,2024,6,2,75.63,66.25
+2025-03-15,Region VII,Cebu,Cebu,4361,10.29,123.9,actual,64.38,2025,3,1,83.13,142.5
+2025-10-15,Region VII,Cebu,Cebu,4361,10.29,123.9,actual,100.0,2025,10,4,88.75,76.25
+2025-12-15,Region VII,Cebu,Cebu,4361,10.29,123.9,actual,106.88,2025,12,4,97.5,100.0
+2021-02-15,Region VII,Cebu,Cebu City,176,10.31,123.89,aggregate,128.33,2021,2,1,95.57,103.79
+2020-05-15,Region XII,North Cotabato,Cotabato,4318,7.01,125.09,actual,40.46,2020,5,2,,
+2020-08-15,Region XII,North Cotabato,Cotabato,4318,7.01,125.09,actual,42.5,2020,8,3,52.0,46.0
+2021-05-15,Region XII,North Cotabato,Cotabato,4318,7.01,125.09,actual,38.75,2021,5,2,31.25,45.0
+2021-09-15,Region XII,North Cotabato,Cotabato,4318,7.01,125.09,actual,55.0,2021,9,3,57.25,66.25
+2022-07-15,Region XII,North Cotabato,Cotabato,4318,7.01,125.09,actual,53.75,2022,7,3,65.0,73.75
+2023-09-15,Region XII,North Cotabato,Cotabato,4318,7.01,125.09,actual,88.25,2023,9,3,63.25,67.0
+2023-10-15,Region XII,North Cotabato,Cotabato,4318,7.01,125.09,actual,73.25,2023,10,4,88.25,63.25
+2023-12-15,Region XII,North Cotabato,Cotabato,4318,7.01,125.09,actual,68.25,2023,12,4,73.25,73.25
+2024-05-15,Region XII,North Cotabato,Cotabato,4318,7.01,125.09,actual,50.75,2024,5,2,58.25,69.5
+2025-03-15,Region XII,North Cotabato,Cotabato,4318,7.01,125.09,actual,76.25,2025,3,1,92.5,136.25
+2025-09-15,Region XII,North Cotabato,Cotabato,4318,7.01,125.09,actual,85.0,2025,9,3,78.75,80.63
+2026-01-15,Region XII,North Cotabato,Cotabato,4318,7.01,125.09,actual,90.63,2026,1,1,83.13,88.75
+2026-02-15,Region XII,North Cotabato,Cotabato,4318,7.01,125.09,actual,106.25,2026,2,1,90.63,83.13
+2020-12-15,Autonomous region in Muslim Mindanao,Maguindanao,Cotabato City,4351,7.19,124.24,aggregate,77.06,2020,12,4,80.13,45.82
+2020-11-15,Region XI,Davao del Sur,Davao City,180,7.18,125.44,"actual,aggregate",88.03,2020,11,4,64.91,40.33
+2023-01-15,Region XI,Davao del Sur,Davao City,180,7.18,125.44,actual,85.08,2023,1,1,72.0,76.8
+2023-04-15,Region XI,Davao del Sur,Davao City,180,7.18,125.44,actual,72.33,2023,4,2,66.67,74.14
+2024-04-15,Region XI,Davao del Sur,Davao City,180,7.18,125.44,actual,77.5,2024,4,2,100.0,109.58
+2024-06-15,Region XI,Davao del Sur,Davao City,180,7.18,125.44,actual,72.5,2024,6,2,77.33,77.5
+2024-07-15,Region XI,Davao del Sur,Davao City,180,7.18,125.44,actual,117.42,2024,7,3,72.5,77.33
+2026-04-15,Region XI,Davao del Sur,Davao City,180,7.18,125.44,actual,103.0,2026,4,2,93.25,104.92
+2020-05-15,Region XI,Davao Oriental,Davao Oriental,4317,6.96,126.21,actual,29.92,2020,5,2,,
+2020-06-15,Region XI,Davao Oriental,Davao Oriental,4317,6.96,126.21,actual,37.15,2020,6,2,29.92,
+2020-09-15,Region XI,Davao Oriental,Davao Oriental,4317,6.96,126.21,actual,29.85,2020,9,3,30.38,38.15
+2021-08-15,Region XI,Davao Oriental,Davao Oriental,4317,6.96,126.21,actual,36.88,2021,8,3,45.0,28.75
+2022-12-15,Region XI,Davao Oriental,Davao Oriental,4317,6.96,126.21,actual,49.38,2022,12,4,40.63,39.38
+2024-03-15,Region XI,Davao Oriental,Davao Oriental,4317,6.96,126.21,actual,60.63,2024,3,1,76.25,40.0
+2024-05-15,Region XI,Davao Oriental,Davao Oriental,4317,6.96,126.21,actual,35.0,2024,5,2,40.63,60.63
+2025-02-15,Region XI,Davao Oriental,Davao Oriental,4317,6.96,126.21,actual,79.38,2025,2,1,116.88,115.63
+2025-09-15,Region XI,Davao Oriental,Davao Oriental,4317,6.96,126.21,actual,58.75,2025,9,3,46.25,57.5
+2020-12-15,Region XI,Compostela Valley,Davao de Oro,4313,7.6,125.97,actual,68.0,2020,12,4,86.31,74.0
+2021-01-15,Region XI,Compostela Valley,Davao de Oro,4313,7.6,125.97,actual,71.25,2021,1,1,68.0,86.31
+2021-06-15,Region XI,Compostela Valley,Davao de Oro,4313,7.6,125.97,actual,30.0,2021,6,2,35.0,35.63
+2022-04-15,Region XI,Compostela Valley,Davao de Oro,4313,7.6,125.97,actual,84.38,2022,4,2,76.88,91.75
+2022-09-15,Region XI,Compostela Valley,Davao de Oro,4313,7.6,125.97,actual,50.69,2022,9,3,52.88,62.0
+2023-03-15,Region XI,Compostela Valley,Davao de Oro,4313,7.6,125.97,actual,63.46,2023,3,1,56.91,68.13
+2023-07-15,Region XI,Compostela Valley,Davao de Oro,4313,7.6,125.97,actual,64.0,2023,7,3,48.75,46.88
+2025-04-15,Region XI,Compostela Valley,Davao de Oro,4313,7.6,125.97,actual,67.25,2025,4,2,97.5,115.63
+2025-05-15,Region XI,Compostela Valley,Davao de Oro,4313,7.6,125.97,actual,72.25,2025,5,2,67.25,97.5
+2020-07-15,Region XI,Davao del Norte,Davao del Norte,4314,7.45,125.8,actual,57.67,2020,7,3,47.96,46.75
+2020-10-15,Region XI,Davao del Norte,Davao del Norte,4314,7.45,125.8,actual,80.08,2020,10,4,51.48,54.68
+2021-02-15,Region XI,Davao del Norte,Davao del Norte,4314,7.45,125.8,actual,59.38,2021,2,1,67.5,90.09
+2021-09-15,Region XI,Davao del Norte,Davao del Norte,4314,7.45,125.8,actual,61.25,2021,9,3,70.0,51.25
+2022-08-15,Region XI,Davao del Norte,Davao del Norte,4314,7.45,125.8,actual,36.25,2022,8,3,37.5,58.13
+2023-05-15,Region XI,Davao del Norte,Davao del Norte,4314,7.45,125.8,actual,38.75,2023,5,2,45.0,55.0
+2023-12-15,Region XI,Davao del Norte,Davao del Norte,4314,7.45,125.8,actual,69.63,2023,12,4,92.38,93.38
+2024-09-15,Region XI,Davao del Norte,Davao del Norte,4314,7.45,125.8,actual,41.25,2024,9,3,116.75,118.0
+2021-04-15,Region XI,Davao del Sur,Davao del Sur,4315,6.75,125.36,actual,29.38,2021,4,2,42.5,45.63
+2021-05-15,Region XI,Davao del Sur,Davao del Sur,4315,6.75,125.36,actual,33.75,2021,5,2,29.38,42.5
+2022-06-15,Region XI,Davao del Sur,Davao del Sur,4315,6.75,125.36,actual,54.88,2022,6,2,59.0,50.0
+2023-10-15,Region XI,Davao del Sur,Davao del Sur,4315,6.75,125.36,actual,76.88,2023,10,4,78.75,69.5
+2024-11-15,Region XI,Davao del Sur,Davao del Sur,4315,6.75,125.36,actual,105.38,2024,11,4,66.38,81.38
+2025-11-15,Region XI,Davao del Sur,Davao del Sur,4315,6.75,125.36,actual,65.0,2025,11,4,76.25,62.25
+2026-02-15,Region XI,Davao del Sur,Davao del Sur,4315,6.75,125.36,actual,98.75,2026,2,1,98.75,60.0
+2026-05-15,Region XI,Davao del Sur,Davao del Sur,4315,6.75,125.36,actual,75.13,2026,5,2,70.75,79.75
+2021-08-15,Region XIII,Dinagat Islands,Dinagat Islands,4323,10.01,125.57,actual,87.0,2021,8,3,72.5,62.5
+2023-04-15,Region XIII,Dinagat Islands,Dinagat Islands,4323,10.01,125.57,actual,79.17,2023,4,2,93.33,99.17
+2023-06-15,Region XIII,Dinagat Islands,Dinagat Islands,4323,10.01,125.57,actual,81.67,2023,6,2,75.83,79.17
+2023-11-15,Region XIII,Dinagat Islands,Dinagat Islands,4323,10.01,125.57,actual,106.67,2023,11,4,111.67,120.0
+2024-07-15,Region XIII,Dinagat Islands,Dinagat Islands,4323,10.01,125.57,actual,143.33,2024,7,3,91.67,91.67
+2025-04-15,Region XIII,Dinagat Islands,Dinagat Islands,4323,10.01,125.57,actual,85.0,2025,4,2,91.67,125.0
+2026-03-15,Region XIII,Dinagat Islands,Dinagat Islands,4323,10.01,125.57,actual,122.5,2026,3,1,116.25,134.29
+2023-12-15,Region VIII,Eastern Samar,Eastern Samar,4300,11.61,125.43,actual,103.88,2023,12,4,106.25,96.0
+2025-01-15,Region VIII,Eastern Samar,Eastern Samar,4300,11.61,125.43,actual,164.13,2025,1,1,157.25,106.13
+2025-03-15,Region VIII,Eastern Samar,Eastern Samar,4300,11.61,125.43,actual,90.0,2025,3,1,118.75,164.13
+2025-05-15,Region VIII,Eastern Samar,Eastern Samar,4300,11.61,125.43,actual,84.0,2025,5,2,76.25,90.0
+2025-12-15,Region VIII,Eastern Samar,Eastern Samar,4300,11.61,125.43,actual,108.88,2025,12,4,100.75,115.5
+2022-01-15,Region VI,Guimaras,Guimaras,4294,10.67,122.59,actual,88.33,2022,1,1,61.91,68.09
+2022-04-15,Region VI,Guimaras,Guimaras,4294,10.67,122.59,actual,81.67,2022,4,2,60.0,51.67
+2022-09-15,Region VI,Guimaras,Guimaras,4294,10.67,122.59,actual,75.0,2022,9,3,60.0,70.0
+2022-12-15,Region VI,Guimaras,Guimaras,4294,10.67,122.59,actual,76.67,2022,12,4,75.0,71.67
+2023-11-15,Region VI,Guimaras,Guimaras,4294,10.67,122.59,actual,86.67,2023,11,4,96.67,125.0
+2024-11-15,Region VI,Guimaras,Guimaras,4294,10.67,122.59,actual,123.33,2024,11,4,65.0,66.67
+2020-05-15,Cordillera Administrative region,Ifugao,Ifugao,4264,16.8,121.12,actual,35.5,2020,5,2,,
+2020-07-15,Cordillera Administrative region,Ifugao,Ifugao,4264,16.8,121.12,actual,40.0,2020,7,3,25.75,35.5
+2022-05-15,Cordillera Administrative region,Ifugao,Ifugao,4264,16.8,121.12,actual,54.29,2022,5,2,40.0,41.43
+2022-12-15,Cordillera Administrative region,Ifugao,Ifugao,4264,16.8,121.12,actual,74.29,2022,12,4,70.0,53.57
+2023-04-15,Cordillera Administrative region,Ifugao,Ifugao,4264,16.8,121.12,actual,27.14,2023,4,2,32.86,30.71
+2023-10-15,Cordillera Administrative region,Ifugao,Ifugao,4264,16.8,121.12,actual,91.43,2023,10,4,135.71,92.86
+2023-11-15,Cordillera Administrative region,Ifugao,Ifugao,4264,16.8,121.12,actual,72.86,2023,11,4,91.43,135.71
+2024-05-15,Cordillera Administrative region,Ifugao,Ifugao,4264,16.8,121.12,actual,40.0,2024,5,2,35.71,62.86
+2025-09-15,Cordillera Administrative region,Ifugao,Ifugao,4264,16.8,121.12,actual,68.57,2025,9,3,55.71,44.29
+2020-10-15,Region I,Ilocos Norte,Ilocos Norte,4267,18.19,120.6,actual,80.31,2020,10,4,57.08,48.62
+2021-04-15,Region I,Ilocos Norte,Ilocos Norte,4267,18.19,120.6,actual,20.63,2021,4,2,26.88,40.0
+2022-04-15,Region I,Ilocos Norte,Ilocos Norte,4267,18.19,120.6,actual,80.0,2022,4,2,42.5,23.75
+2022-08-15,Region I,Ilocos Norte,Ilocos Norte,4267,18.19,120.6,actual,42.5,2022,8,3,43.75,79.38
+2023-06-15,Region I,Ilocos Norte,Ilocos Norte,4267,18.19,120.6,actual,36.88,2023,6,2,26.25,38.13
+2023-07-15,Region I,Ilocos Norte,Ilocos Norte,4267,18.19,120.6,actual,50.63,2023,7,3,36.88,26.25
+2023-11-15,Region I,Ilocos Norte,Ilocos Norte,4267,18.19,120.6,actual,96.25,2023,11,4,115.0,128.75
+2024-01-15,Region I,Ilocos Norte,Ilocos Norte,4267,18.19,120.6,actual,45.63,2024,1,1,71.25,96.25
+2024-05-15,Region I,Ilocos Norte,Ilocos Norte,4267,18.19,120.6,actual,41.25,2024,5,2,35.0,33.75
+2025-04-15,Region I,Ilocos Norte,Ilocos Norte,4267,18.19,120.6,actual,21.88,2025,4,2,18.75,31.88
+2025-10-15,Region I,Ilocos Norte,Ilocos Norte,4267,18.19,120.6,actual,97.5,2025,10,4,65.0,45.0
+2026-01-15,Region I,Ilocos Norte,Ilocos Norte,4267,18.19,120.6,actual,87.5,2026,1,1,105.0,83.75
+2021-03-15,Region I,Ilocos Sur,Ilocos Sur,4268,17.57,120.38,actual,25.0,2021,3,1,50.63,88.75
+2021-05-15,Region I,Ilocos Sur,Ilocos Sur,4268,17.57,120.38,actual,30.0,2021,5,2,28.13,25.0
+2021-06-15,Region I,Ilocos Sur,Ilocos Sur,4268,17.57,120.38,actual,44.38,2021,6,2,30.0,28.13
+2021-07-15,Region I,Ilocos Sur,Ilocos Sur,4268,17.57,120.38,actual,70.0,2021,7,3,44.38,30.0
+2021-10-15,Region I,Ilocos Sur,Ilocos Sur,4268,17.57,120.38,actual,49.38,2021,10,4,78.75,86.25
+2021-12-15,Region I,Ilocos Sur,Ilocos Sur,4268,17.57,120.38,actual,43.75,2021,12,4,46.25,49.38
+2022-05-15,Region I,Ilocos Sur,Ilocos Sur,4268,17.57,120.38,actual,90.0,2022,5,2,76.88,37.5
+2022-06-15,Region I,Ilocos Sur,Ilocos Sur,4268,17.57,120.38,actual,76.88,2022,6,2,90.0,76.88
+2022-10-15,Region I,Ilocos Sur,Ilocos Sur,4268,17.57,120.38,actual,117.5,2022,10,4,57.5,41.88
+2023-03-15,Region I,Ilocos Sur,Ilocos Sur,4268,17.57,120.38,actual,35.63,2023,3,1,38.75,78.75
+2023-08-15,Region I,Ilocos Sur,Ilocos Sur,4268,17.57,120.38,actual,123.75,2023,8,3,63.75,53.13
+2024-02-15,Region I,Ilocos Sur,Ilocos Sur,4268,17.57,120.38,actual,80.0,2024,2,1,36.25,55.0
+2024-08-15,Region I,Ilocos Sur,Ilocos Sur,4268,17.57,120.38,actual,146.25,2024,8,3,178.75,51.88
+2025-01-15,Region I,Ilocos Sur,Ilocos Sur,4268,17.57,120.38,actual,172.5,2025,1,1,152.5,133.75
+2025-02-15,Region I,Ilocos Sur,Ilocos Sur,4268,17.57,120.38,actual,53.75,2025,2,1,172.5,152.5
+2025-05-15,Region I,Ilocos Sur,Ilocos Sur,4268,17.57,120.38,actual,53.75,2025,5,2,33.75,27.5
+2026-05-15,Region I,Ilocos Sur,Ilocos Sur,4268,17.57,120.38,actual,45.63,2026,5,2,42.5,40.0
+2021-04-15,Region VI,Iloilo,Iloilo,4360,10.69,122.57,actual,29.38,2021,4,2,40.63,80.0
+2022-06-15,Region VI,Iloilo,Iloilo,4360,10.69,122.57,actual,92.25,2022,6,2,87.63,83.0
+2022-10-15,Region VI,Iloilo,Iloilo,4360,10.69,122.57,actual,91.0,2022,10,4,87.25,78.5
+2023-02-15,Region VI,Iloilo,Iloilo,4360,10.69,122.57,actual,73.5,2023,2,1,94.75,91.0
+2023-05-15,Region VI,Iloilo,Iloilo,4360,10.69,122.57,actual,55.5,2023,5,2,61.75,71.0
+2023-12-15,Region VI,Iloilo,Iloilo,4360,10.69,122.57,actual,107.5,2023,12,4,108.75,115.0
+2026-04-15,Region VI,Iloilo,Iloilo,4360,10.69,122.57,actual,91.0,2026,4,2,80.0,89.5
+2020-05-15,Region VI,Iloilo,Iloilo City,175,10.7,122.56,aggregate,55.0,2020,5,2,,
+2020-11-15,Region VI,Iloilo,Iloilo City,175,10.7,122.56,aggregate,129.8,2020,11,4,85.17,54.17
+2021-01-15,Region VI,Iloilo,Iloilo City,175,10.7,122.56,aggregate,109.03,2021,1,1,131.23,129.8
+2020-06-15,Region II,Isabela,Isabela,4270,17.13,121.87,actual,17.79,2020,6,2,36.46,
+2021-01-15,Region II,Isabela,Isabela,4270,17.13,121.87,actual,102.5,2021,1,1,118.96,94.54
+2021-12-15,Region II,Isabela,Isabela,4270,17.13,121.87,actual,36.88,2021,12,4,36.88,36.88
+2022-02-15,Region II,Isabela,Isabela,4270,17.13,121.87,actual,38.13,2022,2,1,42.5,36.88
+2022-04-15,Region II,Isabela,Isabela,4270,17.13,121.87,actual,70.0,2022,4,2,53.13,38.13
+2022-06-15,Region II,Isabela,Isabela,4270,17.13,121.87,actual,62.5,2022,6,2,77.5,70.0
+2022-07-15,Region II,Isabela,Isabela,4270,17.13,121.87,actual,36.88,2022,7,3,62.5,77.5
+2022-09-15,Region II,Isabela,Isabela,4270,17.13,121.87,actual,52.5,2022,9,3,35.0,36.88
+2022-10-15,Region II,Isabela,Isabela,4270,17.13,121.87,actual,95.0,2022,10,4,52.5,35.0
+2022-11-15,Region II,Isabela,Isabela,4270,17.13,121.87,actual,105.0,2022,11,4,95.0,52.5
+2022-12-15,Region II,Isabela,Isabela,4270,17.13,121.87,actual,81.25,2022,12,4,105.0,95.0
+2023-01-15,Region II,Isabela,Isabela,4270,17.13,121.87,actual,91.25,2023,1,1,81.25,105.0
+2023-05-15,Region II,Isabela,Isabela,4270,17.13,121.87,actual,25.25,2023,5,2,27.75,34.38
+2023-06-15,Region II,Isabela,Isabela,4270,17.13,121.87,actual,31.88,2023,6,2,25.25,27.75
+2023-10-15,Region II,Isabela,Isabela,4270,17.13,121.87,actual,137.5,2023,10,4,153.13,102.5
+2023-11-15,Region II,Isabela,Isabela,4270,17.13,121.87,actual,116.25,2023,11,4,137.5,153.13
+2024-04-15,Region II,Isabela,Isabela,4270,17.13,121.87,actual,50.0,2024,4,2,61.25,103.75
+2024-08-15,Region II,Isabela,Isabela,4270,17.13,121.87,actual,126.88,2024,8,3,136.25,66.25
+2024-09-15,Region II,Isabela,Isabela,4270,17.13,121.87,actual,80.0,2024,9,3,126.88,136.25
+2025-02-15,Region II,Isabela,Isabela,4270,17.13,121.87,actual,83.75,2025,2,1,205.0,142.5
+2025-05-15,Region II,Isabela,Isabela,4270,17.13,121.87,actual,56.25,2025,5,2,46.88,44.38
+2025-08-15,Region II,Isabela,Isabela,4270,17.13,121.87,actual,63.13,2025,8,3,63.13,63.75
+2025-11-15,Region II,Isabela,Isabela,4270,17.13,121.87,actual,118.75,2025,11,4,126.88,102.5
+2020-09-15,Cordillera Administrative region,Kalinga,Kalinga,4265,17.47,121.47,actual,55.69,2020,9,3,53.15,33.08
+2020-11-15,Cordillera Administrative region,Kalinga,Kalinga,4265,17.47,121.47,actual,101.69,2020,11,4,70.15,55.69
+2022-10-15,Cordillera Administrative region,Kalinga,Kalinga,4265,17.47,121.47,actual,76.25,2022,10,4,45.63,23.75
+2023-01-15,Cordillera Administrative region,Kalinga,Kalinga,4265,17.47,121.47,actual,78.75,2023,1,1,46.88,85.0
+2023-03-15,Cordillera Administrative region,Kalinga,Kalinga,4265,17.47,121.47,actual,36.25,2023,3,1,41.25,78.75
+2024-04-15,Cordillera Administrative region,Kalinga,Kalinga,4265,17.47,121.47,actual,35.63,2024,4,2,51.88,62.5
+2024-08-15,Cordillera Administrative region,Kalinga,Kalinga,4265,17.47,121.47,actual,76.25,2024,8,3,63.13,40.0
+2025-06-15,Cordillera Administrative region,Kalinga,Kalinga,4265,17.47,121.47,actual,38.13,2025,6,2,34.38,23.63
+2021-01-15,Region XII,North Cotabato,Kidapawan City,4349,7.01,125.09,aggregate,64.42,2021,1,1,80.13,67.4
+2021-02-15,Region XII,North Cotabato,Kidapawan City,4349,7.01,125.09,aggregate,67.33,2021,2,1,64.42,80.13
+2020-06-15,Region I,La Union,La Union (Ilocos Region),4269,16.62,120.31,actual,21.63,2020,6,2,31.97,
+2020-07-15,Region I,La Union,La Union (Ilocos Region),4269,16.62,120.31,actual,29.97,2020,7,3,21.63,31.97
+2020-08-15,Region I,La Union,La Union (Ilocos Region),4269,16.62,120.31,actual,54.83,2020,8,3,29.97,21.63
+2021-09-15,Region I,La Union,La Union (Ilocos Region),4269,16.62,120.31,actual,60.74,2021,9,3,73.59,71.25
+2021-11-15,Region I,La Union,La Union (Ilocos Region),4269,16.62,120.31,actual,33.87,2021,11,4,32.7,60.74
+2022-03-15,Region I,La Union,La Union (Ilocos Region),4269,16.62,120.31,actual,46.88,2022,3,1,35.63,36.88
+2022-09-15,Region I,La Union,La Union (Ilocos Region),4269,16.62,120.31,actual,44.38,2022,9,3,32.5,35.63
+2023-10-15,Region I,La Union,La Union (Ilocos Region),4269,16.62,120.31,actual,125.0,2023,10,4,157.5,77.5
+2024-03-15,Region I,La Union,La Union (Ilocos Region),4269,16.62,120.31,actual,41.88,2024,3,1,64.38,55.71
+2024-06-15,Region I,La Union,La Union (Ilocos Region),4269,16.62,120.31,actual,43.13,2024,6,2,45.63,41.88
+2024-09-15,Region I,La Union,La Union (Ilocos Region),4269,16.62,120.31,actual,65.0,2024,9,3,103.75,117.5
+2024-10-15,Region I,La Union,La Union (Ilocos Region),4269,16.62,120.31,actual,62.5,2024,10,4,65.0,103.75
+2024-11-15,Region I,La Union,La Union (Ilocos Region),4269,16.62,120.31,actual,126.25,2024,11,4,62.5,65.0
+2024-12-15,Region I,La Union,La Union (Ilocos Region),4269,16.62,120.31,actual,136.25,2024,12,4,126.25,62.5
+2026-02-15,Region I,La Union,La Union (Ilocos Region),4269,16.62,120.31,actual,51.25,2026,2,1,126.25,85.63
+2026-06-15,Region I,La Union,La Union (Ilocos Region),4269,16.62,120.31,actual,50.0,2026,6,2,42.5,33.75
+2021-02-15,Region IV-A,Laguna,Laguna,4280,14.29,121.41,actual,75.0,2021,2,1,146.25,135.33
+2021-04-15,Region IV-A,Laguna,Laguna,4280,14.29,121.41,actual,25.63,2021,4,2,37.5,75.0
+2021-05-15,Region IV-A,Laguna,Laguna,4280,14.29,121.41,actual,29.38,2021,5,2,25.63,37.5
+2021-12-15,Region IV-A,Laguna,Laguna,4280,14.29,121.41,actual,46.97,2021,12,4,50.21,62.24
+2022-01-15,Region IV-A,Laguna,Laguna,4280,14.29,121.41,actual,60.0,2022,1,1,46.97,50.21
+2022-06-15,Region IV-A,Laguna,Laguna,4280,14.29,121.41,actual,81.63,2022,6,2,80.13,80.38
+2023-02-15,Region IV-A,Laguna,Laguna,4280,14.29,121.41,actual,51.25,2023,2,1,98.75,100.63
+2023-07-15,Region IV-A,Laguna,Laguna,4280,14.29,121.41,actual,70.5,2023,7,3,51.25,31.63
+2024-08-15,Region IV-A,Laguna,Laguna,4280,14.29,121.41,actual,130.63,2024,8,3,133.13,64.88
+2024-12-15,Region IV-A,Laguna,Laguna,4280,14.29,121.41,actual,183.75,2024,12,4,137.0,86.13
+2025-09-15,Region IV-A,Laguna,Laguna,4280,14.29,121.41,actual,119.75,2025,9,3,67.86,54.13
+2025-10-15,Region IV-A,Laguna,Laguna,4280,14.29,121.41,actual,133.13,2025,10,4,119.75,67.86
+2020-08-15,Region X,Lanao del Norte,Lanao del Norte,4310,8.04,123.8,actual,38.85,2020,8,3,37.4,36.97
+2020-11-15,Region X,Lanao del Norte,Lanao del Norte,4310,8.04,123.8,actual,100.0,2020,11,4,84.62,41.54
+2021-03-15,Region X,Lanao del Norte,Lanao del Norte,4310,8.04,123.8,actual,50.0,2021,3,1,63.75,88.75
+2022-10-15,Region X,Lanao del Norte,Lanao del Norte,4310,8.04,123.8,actual,59.25,2022,10,4,56.25,44.5
+2024-06-15,Region X,Lanao del Norte,Lanao del Norte,4310,8.04,123.8,actual,88.25,2024,6,2,91.88,96.25
+2024-11-15,Region X,Lanao del Norte,Lanao del Norte,4310,8.04,123.8,actual,89.75,2024,11,4,84.13,88.88
+2025-12-15,Region X,Lanao del Norte,Lanao del Norte,4310,8.04,123.8,actual,73.75,2025,12,4,78.13,83.75
+2026-03-15,Region X,Lanao del Norte,Lanao del Norte,4310,8.04,123.8,actual,107.5,2026,3,1,98.13,115.0
+2021-03-15,Autonomous region in Muslim Mindanao,Lanao del Sur,Lanao del Sur,4326,8.0,124.28,actual,73.44,2021,3,1,88.13,99.38
+2022-01-15,Autonomous region in Muslim Mindanao,Lanao del Sur,Lanao del Sur,4326,8.0,124.28,actual,76.25,2022,1,1,65.38,65.38
+2022-03-15,Autonomous region in Muslim Mindanao,Lanao del Sur,Lanao del Sur,4326,8.0,124.28,actual,76.63,2022,3,1,81.38,76.25
+2022-05-15,Autonomous region in Muslim Mindanao,Lanao del Sur,Lanao del Sur,4326,8.0,124.28,actual,91.0,2022,5,2,84.88,76.63
+2022-10-15,Autonomous region in Muslim Mindanao,Lanao del Sur,Lanao del Sur,4326,8.0,124.28,actual,84.13,2022,10,4,86.0,87.75
+2023-05-15,Autonomous region in Muslim Mindanao,Lanao del Sur,Lanao del Sur,4326,8.0,124.28,actual,66.88,2023,5,2,76.0,83.5
+2023-06-15,Autonomous region in Muslim Mindanao,Lanao del Sur,Lanao del Sur,4326,8.0,124.28,actual,71.25,2023,6,2,66.88,76.0
+2023-10-15,Autonomous region in Muslim Mindanao,Lanao del Sur,Lanao del Sur,4326,8.0,124.28,actual,85.5,2023,10,4,82.13,81.25
+2025-04-15,Autonomous region in Muslim Mindanao,Lanao del Sur,Lanao del Sur,4326,8.0,124.28,actual,67.5,2025,4,2,78.13,131.88
+2025-05-15,Autonomous region in Muslim Mindanao,Lanao del Sur,Lanao del Sur,4326,8.0,124.28,actual,67.38,2025,5,2,67.5,78.13
+2025-11-15,Autonomous region in Muslim Mindanao,Lanao del Sur,Lanao del Sur,4326,8.0,124.28,actual,75.63,2025,11,4,75.38,71.13
+2026-04-15,Autonomous region in Muslim Mindanao,Lanao del Sur,Lanao del Sur,4326,8.0,124.28,actual,103.75,2026,4,2,96.88,91.88
+2026-05-15,Autonomous region in Muslim Mindanao,Lanao del Sur,Lanao del Sur,4326,8.0,124.28,actual,91.25,2026,5,2,103.75,96.88
+2021-01-15,Region VIII,Leyte,Leyte,4301,11.25,125.0,actual,76.88,2021,1,1,67.7,68.63
+2021-08-15,Region VIII,Leyte,Leyte,4301,11.25,125.0,actual,62.67,2021,8,3,49.38,49.38
+2021-10-15,Region VIII,Leyte,Leyte,4301,11.25,125.0,actual,50.14,2021,10,4,48.72,62.67
+2022-01-15,Region VIII,Leyte,Leyte,4301,11.25,125.0,actual,84.13,2022,1,1,51.66,53.47
+2023-11-15,Region VIII,Leyte,Leyte,4301,11.25,125.0,actual,123.13,2023,11,4,101.38,108.25
+2024-05-15,Region VIII,Leyte,Leyte,4301,11.25,125.0,actual,76.63,2024,5,2,80.0,102.5
+2024-11-15,Region VIII,Leyte,Leyte,4301,11.25,125.0,actual,105.75,2024,11,4,99.0,109.13
+2025-02-15,Region VIII,Leyte,Leyte,4301,11.25,125.0,actual,124.88,2025,2,1,151.0,134.75
+2025-08-15,Region VIII,Leyte,Leyte,4301,11.25,125.0,actual,85.75,2025,8,3,85.13,86.38
+2020-07-15,Autonomous region in Muslim Mindanao,Maguindanao,Maguindanao,4327,6.72,124.79,actual,61.57,2020,7,3,46.08,48.23
+2021-01-15,Autonomous region in Muslim Mindanao,Maguindanao,Maguindanao,4327,6.72,124.79,actual,46.88,2021,1,1,72.17,86.62
+2022-07-15,Autonomous region in Muslim Mindanao,Maguindanao,Maguindanao,4327,6.72,124.79,actual,78.52,2022,7,3,76.37,76.37
+2022-08-15,Autonomous region in Muslim Mindanao,Maguindanao,Maguindanao,4327,6.72,124.79,actual,78.3,2022,8,3,78.52,76.37
+2023-03-15,Autonomous region in Muslim Mindanao,Maguindanao,Maguindanao,4327,6.72,124.79,actual,91.21,2023,3,1,94.45,94.45
+2023-11-15,Autonomous region in Muslim Mindanao,Maguindanao,Maguindanao,4327,6.72,124.79,actual,49.13,2023,11,4,53.88,52.0
+2023-12-15,Autonomous region in Muslim Mindanao,Maguindanao,Maguindanao,4327,6.72,124.79,actual,51.63,2023,12,4,49.13,53.88
+2024-08-15,Autonomous region in Muslim Mindanao,Maguindanao,Maguindanao,4327,6.72,124.79,actual,84.25,2024,8,3,76.25,48.25
+2024-12-15,Autonomous region in Muslim Mindanao,Maguindanao,Maguindanao,4327,6.72,124.79,actual,69.38,2024,12,4,65.25,61.44
+2025-01-15,Autonomous region in Muslim Mindanao,Maguindanao,Maguindanao,4327,6.72,124.79,actual,84.56,2025,1,1,69.38,65.25
+2021-03-15,Region IV-B,Marinduque,Marinduque,4282,13.45,121.84,actual,46.25,2021,3,1,102.5,188.75
+2021-11-15,Region IV-B,Marinduque,Marinduque,4282,13.45,121.84,actual,87.5,2021,11,4,83.75,79.38
+2021-12-15,Region IV-B,Marinduque,Marinduque,4282,13.45,121.84,actual,78.75,2021,12,4,87.5,83.75
+2020-07-15,Region V,Masbate,Masbate,4289,12.36,123.63,actual,72.0,2020,7,3,64.62,67.38
+2021-07-15,Region V,Masbate,Masbate,4289,12.36,123.63,actual,83.75,2021,7,3,66.25,70.0
+2021-08-15,Region V,Masbate,Masbate,4289,12.36,123.63,actual,100.5,2021,8,3,83.75,66.25
+2022-06-15,Region V,Masbate,Masbate,4289,12.36,123.63,actual,83.75,2022,6,2,85.0,85.0
+2023-04-15,Region V,Masbate,Masbate,4289,12.36,123.63,actual,80.0,2023,4,2,87.5,88.75
+2025-10-15,Region V,Masbate,Masbate,4289,12.36,123.63,actual,110.0,2025,10,4,102.5,92.5
+2020-07-15,National Capital region,Metropolitan Manila,Metro Manila,167,14.6,120.98,"actual,aggregate",45.01,2020,7,3,43.16,54.63
+2020-09-15,National Capital region,Metropolitan Manila,Metro Manila,167,14.6,120.98,"actual,aggregate",75.02,2020,9,3,74.6,45.01
+2020-10-15,National Capital region,Metropolitan Manila,Metro Manila,167,14.6,120.98,"actual,aggregate",95.76,2020,10,4,75.02,74.6
+2020-11-15,National Capital region,Metropolitan Manila,Metro Manila,167,14.6,120.98,"actual,aggregate",142.09,2020,11,4,95.76,75.02
+2021-03-15,National Capital region,Metropolitan Manila,Metro Manila,167,14.6,120.98,actual,38.64,2021,3,1,71.15,131.34
+2021-04-15,National Capital region,Metropolitan Manila,Metro Manila,167,14.6,120.98,actual,36.46,2021,4,2,38.64,71.15
+2021-05-15,National Capital region,Metropolitan Manila,Metro Manila,167,14.6,120.98,actual,37.01,2021,5,2,36.46,38.64
+2021-06-15,National Capital region,Metropolitan Manila,Metro Manila,167,14.6,120.98,actual,60.68,2021,6,2,37.01,36.46
+2021-07-15,National Capital region,Metropolitan Manila,Metro Manila,167,14.6,120.98,actual,93.19,2021,7,3,60.68,37.01
+2021-09-15,National Capital region,Metropolitan Manila,Metro Manila,167,14.6,120.98,actual,78.79,2021,9,3,92.6,93.19
+2022-02-15,National Capital region,Metropolitan Manila,Metro Manila,167,14.6,120.98,actual,54.38,2022,2,1,62.05,57.38
+2022-03-15,National Capital region,Metropolitan Manila,Metro Manila,167,14.6,120.98,actual,66.83,2022,3,1,54.38,62.05
+2022-06-15,National Capital region,Metropolitan Manila,Metro Manila,167,14.6,120.98,actual,70.12,2022,6,2,99.06,112.43
+2022-07-15,National Capital region,Metropolitan Manila,Metro Manila,167,14.6,120.98,actual,55.26,2022,7,3,70.12,99.06
+2022-08-15,National Capital region,Metropolitan Manila,Metro Manila,167,14.6,120.98,actual,60.59,2022,8,3,55.26,70.12
+2022-10-15,National Capital region,Metropolitan Manila,Metro Manila,167,14.6,120.98,actual,107.67,2022,10,4,80.2,60.59
+2023-01-15,National Capital region,Metropolitan Manila,Metro Manila,167,14.6,120.98,actual,78.92,2023,1,1,100.21,112.07
+2023-02-15,National Capital region,Metropolitan Manila,Metro Manila,167,14.6,120.98,actual,52.65,2023,2,1,78.92,100.21
+2023-03-15,National Capital region,Metropolitan Manila,Metro Manila,167,14.6,120.98,actual,51.46,2023,3,1,52.65,78.92
+2023-04-15,National Capital region,Metropolitan Manila,Metro Manila,167,14.6,120.98,actual,46.02,2023,4,2,51.46,52.65
+2023-08-15,National Capital region,Metropolitan Manila,Metro Manila,167,14.6,120.98,actual,120.59,2023,8,3,75.48,53.9
+2023-09-15,National Capital region,Metropolitan Manila,Metro Manila,167,14.6,120.98,actual,152.63,2023,9,3,120.59,75.48
+2024-01-15,National Capital region,Metropolitan Manila,Metro Manila,167,14.6,120.98,actual,85.55,2024,1,1,64.57,102.64
+2024-04-15,National Capital region,Metropolitan Manila,Metro Manila,167,14.6,120.98,actual,65.34,2024,4,2,73.64,109.89
+2024-06-15,National Capital region,Metropolitan Manila,Metro Manila,167,14.6,120.98,actual,85.14,2024,6,2,68.14,65.34
+2024-08-15,National Capital region,Metropolitan Manila,Metro Manila,167,14.6,120.98,actual,113.99,2024,8,3,169.8,85.14
+2024-09-15,National Capital region,Metropolitan Manila,Metro Manila,167,14.6,120.98,actual,86.66,2024,9,3,113.99,169.8
+2024-10-15,National Capital region,Metropolitan Manila,Metro Manila,167,14.6,120.98,actual,107.73,2024,10,4,86.66,113.99
+2024-11-15,National Capital region,Metropolitan Manila,Metro Manila,167,14.6,120.98,actual,171.65,2024,11,4,107.73,86.66
+2024-12-15,National Capital region,Metropolitan Manila,Metro Manila,167,14.6,120.98,actual,213.45,2024,12,4,171.65,107.73
+2025-01-15,National Capital region,Metropolitan Manila,Metro Manila,167,14.6,120.98,actual,170.39,2025,1,1,213.45,171.65
+2025-02-15,National Capital region,Metropolitan Manila,Metro Manila,167,14.6,120.98,actual,62.62,2025,2,1,170.39,213.45
+2025-03-15,National Capital region,Metropolitan Manila,Metro Manila,167,14.6,120.98,actual,45.1,2025,3,1,62.62,170.39
+2025-06-15,National Capital region,Metropolitan Manila,Metro Manila,167,14.6,120.98,actual,69.31,2025,6,2,71.25,57.34
+2025-08-15,National Capital region,Metropolitan Manila,Metro Manila,167,14.6,120.98,actual,84.94,2025,8,3,68.47,69.31
+2025-09-15,National Capital region,Metropolitan Manila,Metro Manila,167,14.6,120.98,actual,132.87,2025,9,3,84.94,68.47
+2025-10-15,National Capital region,Metropolitan Manila,Metro Manila,167,14.6,120.98,actual,137.44,2025,10,4,132.87,84.94
+2025-12-15,National Capital region,Metropolitan Manila,Metro Manila,167,14.6,120.98,actual,152.08,2025,12,4,129.88,137.44
+2026-02-15,National Capital region,Metropolitan Manila,Metro Manila,167,14.6,120.98,actual,74.08,2026,2,1,146.01,152.08
+2026-03-15,National Capital region,Metropolitan Manila,Metro Manila,167,14.6,120.98,actual,60.71,2026,3,1,74.08,146.01
+2026-04-15,National Capital region,Metropolitan Manila,Metro Manila,167,14.6,120.98,actual,62.11,2026,4,2,60.71,74.08
+2026-05-15,National Capital region,Metropolitan Manila,Metro Manila,167,14.6,120.98,actual,64.26,2026,5,2,62.11,60.71
+2021-04-15,Region X,Misamis Occidental,Misamis Occidental,4311,8.48,123.81,actual,55.0,2021,4,2,63.13,66.25
+2021-10-15,Region X,Misamis Occidental,Misamis Occidental,4311,8.48,123.81,actual,72.12,2021,10,4,70.91,72.12
+2022-04-15,Region X,Misamis Occidental,Misamis Occidental,4311,8.48,123.81,actual,78.13,2022,4,2,70.63,78.75
+2023-08-15,Region X,Misamis Occidental,Misamis Occidental,4311,8.48,123.81,actual,87.5,2023,8,3,82.5,85.0
+2023-09-15,Region X,Misamis Occidental,Misamis Occidental,4311,8.48,123.81,actual,88.75,2023,9,3,87.5,82.5
+2024-01-15,Region X,Misamis Occidental,Misamis Occidental,4311,8.48,123.81,actual,83.75,2024,1,1,88.75,91.25
+2024-09-15,Region X,Misamis Occidental,Misamis Occidental,4311,8.48,123.81,actual,108.13,2024,9,3,110.63,105.75
+2024-10-15,Region X,Misamis Occidental,Misamis Occidental,4311,8.48,123.81,actual,97.5,2024,10,4,108.13,110.63
+2025-01-15,Region X,Misamis Occidental,Misamis Occidental,4311,8.48,123.81,actual,166.25,2025,1,1,124.38,116.25
+2025-08-15,Region X,Misamis Occidental,Misamis Occidental,4311,8.48,123.81,actual,99.0,2025,8,3,100.0,97.5
+2026-05-15,Region X,Misamis Occidental,Misamis Occidental,4311,8.48,123.81,actual,108.75,2026,5,2,116.25,106.25
+2020-07-15,Region X,Misamis Oriental,Misamis Oriental,4312,8.48,124.65,actual,49.61,2020,7,3,52.65,49.5
+2021-08-15,Region X,Misamis Oriental,Misamis Oriental,4312,8.48,124.65,actual,50.0,2021,8,3,51.25,34.38
+2022-02-15,Region X,Misamis Oriental,Misamis Oriental,4312,8.48,124.65,actual,53.49,2022,2,1,62.24,52.74
+2022-03-15,Region X,Misamis Oriental,Misamis Oriental,4312,8.48,124.65,actual,55.99,2022,3,1,53.49,62.24
+2022-08-15,Region X,Misamis Oriental,Misamis Oriental,4312,8.48,124.65,actual,35.56,2022,8,3,71.17,68.49
+2024-02-15,Region X,Misamis Oriental,Misamis Oriental,4312,8.48,124.65,actual,77.38,2024,2,1,63.75,71.88
+2025-04-15,Region X,Misamis Oriental,Misamis Oriental,4312,8.48,124.65,actual,59.88,2025,4,2,71.88,106.25
+2025-06-15,Region X,Misamis Oriental,Misamis Oriental,4312,8.48,124.65,actual,71.88,2025,6,2,74.13,59.88
+2025-07-15,Region X,Misamis Oriental,Misamis Oriental,4312,8.48,124.65,actual,73.75,2025,7,3,71.88,74.13
+2020-08-15,Cordillera Administrative region,Mountain Province,Mountain Province,4266,17.09,120.98,actual,46.4,2020,8,3,39.0,36.5
+2022-03-15,Cordillera Administrative region,Mountain Province,Mountain Province,4266,17.09,120.98,actual,53.13,2022,3,1,43.75,51.25
+2023-08-15,Cordillera Administrative region,Mountain Province,Mountain Province,4266,17.09,120.98,actual,79.38,2023,8,3,62.5,43.75
+2024-07-15,Cordillera Administrative region,Mountain Province,Mountain Province,4266,17.09,120.98,actual,96.25,2024,7,3,60.0,65.0
+2024-12-15,Cordillera Administrative region,Mountain Province,Mountain Province,4266,17.09,120.98,actual,120.0,2024,12,4,111.25,65.0
+2025-04-15,Cordillera Administrative region,Mountain Province,Mountain Province,4266,17.09,120.98,actual,37.5,2025,4,2,71.25,102.5
+2026-03-15,Cordillera Administrative region,Mountain Province,Mountain Province,4266,17.09,120.98,actual,65.0,2026,3,1,82.5,118.75
+2020-08-15,Region VI,Negros Occidental,Negros Occidental,4295,10.67,122.95,actual,61.15,2020,8,3,54.14,55.23
+2021-08-15,Region VI,Negros Occidental,Negros Occidental,4295,10.67,122.95,actual,61.3,2021,8,3,62.5,56.25
+2021-12-15,Region VI,Negros Occidental,Negros Occidental,4295,10.67,122.95,actual,90.14,2021,12,4,93.51,95.56
+2023-09-15,Region VI,Negros Occidental,Negros Occidental,4295,10.67,122.95,actual,136.5,2023,9,3,98.5,96.88
+2024-02-15,Region VI,Negros Occidental,Negros Occidental,4295,10.67,122.95,actual,115.75,2024,2,1,116.5,121.0
+2025-08-15,Region VI,Negros Occidental,Negros Occidental,4295,10.67,122.95,actual,81.75,2025,8,3,79.25,76.5
+2025-10-15,Region VI,Negros Occidental,Negros Occidental,4295,10.67,122.95,actual,111.75,2025,10,4,101.0,81.75
+2021-06-15,Region VII,Negros Oriental,Negros Oriental,4297,9.31,123.31,actual,61.25,2021,6,2,65.63,60.0
+2022-08-15,Region VII,Negros Oriental,Negros Oriental,4297,9.31,123.31,actual,64.38,2022,8,3,67.5,85.0
+2023-06-15,Region VII,Negros Oriental,Negros Oriental,4297,9.31,123.31,actual,63.75,2023,6,2,60.0,58.75
+2023-07-15,Region VII,Negros Oriental,Negros Oriental,4297,9.31,123.31,actual,87.5,2023,7,3,63.75,60.0
+2023-12-15,Region VII,Negros Oriental,Negros Oriental,4297,9.31,123.31,actual,85.0,2023,12,4,100.0,97.5
+2024-09-15,Region VII,Negros Oriental,Negros Oriental,4297,9.31,123.31,actual,68.75,2024,9,3,133.75,95.0
+2025-08-15,Region VII,Negros Oriental,Negros Oriental,4297,9.31,123.31,actual,90.0,2025,8,3,73.75,77.5
+2025-11-15,Region VII,Negros Oriental,Negros Oriental,4297,9.31,123.31,actual,120.0,2025,11,4,121.25,101.25
+2026-02-15,Region VII,Negros Oriental,Negros Oriental,4297,9.31,123.31,actual,137.5,2026,2,1,152.5,103.75
+2024-07-15,Region VIII,Northern Samar,Northern Samar,4302,12.5,124.64,actual,96.25,2024,7,3,90.0,85.0
+2025-10-15,Region VIII,Northern Samar,Northern Samar,4302,12.5,124.64,actual,120.0,2025,10,4,101.25,86.25
+2021-07-15,Region III,Nueva Ecija,Nueva Ecija,4356,15.55,121.09,actual,58.75,2021,7,3,31.25,16.88
+2022-06-15,Region III,Nueva Ecija,Nueva Ecija,4356,15.55,121.09,actual,53.13,2022,6,2,76.25,72.5
+2022-12-15,Region III,Nueva Ecija,Nueva Ecija,4356,15.55,121.09,actual,70.0,2022,12,4,96.25,96.25
+2024-04-15,Region III,Nueva Ecija,Nueva Ecija,4356,15.55,121.09,actual,35.63,2024,4,2,47.5,81.88
+2024-11-15,Region III,Nueva Ecija,Nueva Ecija,4356,15.55,121.09,actual,90.0,2024,11,4,73.75,68.75
+2020-10-15,Region II,Nueva Vizcaya,Nueva Vizcaya,4271,16.49,121.15,actual,71.49,2020,10,4,46.77,45.08
+2020-07-15,Region IV-B,Occidental Mindoro,Occidental Mindoro,4283,13.23,120.59,actual,52.0,2020,7,3,32.0,
+2020-08-15,Region IV-B,Occidental Mindoro,Occidental Mindoro,4283,13.23,120.59,actual,64.0,2020,8,3,52.0,32.0
+2022-09-15,Region IV-B,Occidental Mindoro,Occidental Mindoro,4283,13.23,120.59,actual,68.13,2022,9,3,71.25,73.75
+2023-01-15,Region IV-B,Occidental Mindoro,Occidental Mindoro,4283,13.23,120.59,actual,95.0,2023,1,1,88.13,76.88
+2023-03-15,Region IV-B,Occidental Mindoro,Occidental Mindoro,4283,13.23,120.59,actual,71.25,2023,3,1,80.0,95.0
+2023-11-15,Region IV-B,Occidental Mindoro,Occidental Mindoro,4283,13.23,120.59,actual,61.88,2023,11,4,71.88,76.88
+2024-03-15,Region IV-B,Occidental Mindoro,Occidental Mindoro,4283,13.23,120.59,actual,64.38,2024,3,1,62.5,62.5
+2025-03-15,Region IV-B,Occidental Mindoro,Occidental Mindoro,4283,13.23,120.59,actual,31.25,2025,3,1,75.0,130.0
+2025-06-15,Region IV-B,Occidental Mindoro,Occidental Mindoro,4283,13.23,120.59,actual,48.75,2025,6,2,43.13,32.5
+2025-12-15,Region IV-B,Occidental Mindoro,Occidental Mindoro,4283,13.23,120.59,actual,117.5,2025,12,4,123.75,125.0
+2020-05-15,Region IV-B,Oriental Mindoro,Oriental Mindoro,4284,13.41,121.18,actual,56.38,2020,5,2,,
+2020-11-15,Region IV-B,Oriental Mindoro,Oriental Mindoro,4284,13.41,121.18,actual,157.15,2020,11,4,110.92,76.15
+2020-12-15,Region IV-B,Oriental Mindoro,Oriental Mindoro,4284,13.41,121.18,actual,151.38,2020,12,4,157.15,110.92
+2021-06-15,Region IV-B,Oriental Mindoro,Oriental Mindoro,4284,13.41,121.18,actual,37.5,2021,6,2,45.38,55.0
+2021-07-15,Region IV-B,Oriental Mindoro,Oriental Mindoro,4284,13.41,121.18,actual,46.25,2021,7,3,37.5,45.38
+2021-10-15,Region IV-B,Oriental Mindoro,Oriental Mindoro,4284,13.41,121.18,actual,34.27,2021,10,4,41.38,54.77
+2022-01-15,Region IV-B,Oriental Mindoro,Oriental Mindoro,4284,13.41,121.18,actual,70.0,2022,1,1,32.98,31.04
+2022-02-15,Region IV-B,Oriental Mindoro,Oriental Mindoro,4284,13.41,121.18,actual,68.13,2022,2,1,70.0,32.98
+2022-04-15,Region IV-B,Oriental Mindoro,Oriental Mindoro,4284,13.41,121.18,actual,73.75,2022,4,2,61.25,68.13
+2022-05-15,Region IV-B,Oriental Mindoro,Oriental Mindoro,4284,13.41,121.18,actual,103.75,2022,5,2,73.75,61.25
+2022-07-15,Region IV-B,Oriental Mindoro,Oriental Mindoro,4284,13.41,121.18,actual,72.5,2022,7,3,110.0,103.75
+2022-08-15,Region IV-B,Oriental Mindoro,Oriental Mindoro,4284,13.41,121.18,actual,75.0,2022,8,3,72.5,110.0
+2022-11-15,Region IV-B,Oriental Mindoro,Oriental Mindoro,4284,13.41,121.18,actual,116.25,2022,11,4,103.75,76.25
+2023-02-15,Region IV-B,Oriental Mindoro,Oriental Mindoro,4284,13.41,121.18,actual,74.38,2023,2,1,132.5,116.25
+2024-05-15,Region IV-B,Oriental Mindoro,Oriental Mindoro,4284,13.41,121.18,actual,85.63,2024,5,2,100.63,112.5
+2024-06-15,Region IV-B,Oriental Mindoro,Oriental Mindoro,4284,13.41,121.18,actual,92.5,2024,6,2,85.63,100.63
+2025-08-15,Region IV-B,Oriental Mindoro,Oriental Mindoro,4284,13.41,121.18,actual,92.5,2025,8,3,80.0,108.75
+2026-01-15,Region IV-B,Oriental Mindoro,Oriental Mindoro,4284,13.41,121.18,actual,178.75,2026,1,1,137.5,145.0
+2026-04-15,Region IV-B,Oriental Mindoro,Oriental Mindoro,4284,13.41,121.18,actual,88.75,2026,4,2,85.0,106.25
+2026-05-15,Region IV-B,Oriental Mindoro,Oriental Mindoro,4284,13.41,121.18,actual,91.25,2026,5,2,88.75,85.0
+2020-09-15,Region IV-B,Palawan,Palawan,4358,9.78,118.74,actual,67.0,2020,9,3,88.08,90.43
+2020-10-15,Region IV-B,Palawan,Palawan,4358,9.78,118.74,actual,55.46,2020,10,4,67.0,88.08
+2021-02-15,Region IV-B,Palawan,Palawan,4358,9.78,118.74,actual,122.5,2021,2,1,127.5,113.69
+2022-03-15,Region IV-B,Palawan,Palawan,4358,9.78,118.74,actual,85.0,2022,3,1,97.5,106.25
+2023-09-15,Region IV-B,Palawan,Palawan,4358,9.78,118.74,actual,141.25,2023,9,3,135.0,130.0
+2023-10-15,Region IV-B,Palawan,Palawan,4358,9.78,118.74,actual,132.5,2023,10,4,141.25,135.0
+2024-02-15,Region IV-B,Palawan,Palawan,4358,9.78,118.74,actual,118.75,2024,2,1,122.5,121.25
+2025-01-15,Region IV-B,Palawan,Palawan,4358,9.78,118.74,actual,149.5,2025,1,1,153.25,175.75
+2025-05-15,Region IV-B,Palawan,Palawan,4358,9.78,118.74,actual,99.38,2025,5,2,101.25,99.75
+2025-09-15,Region IV-B,Palawan,Palawan,4358,9.78,118.74,actual,111.25,2025,9,3,108.75,96.25
+2021-08-15,Region III,Bulacan,Pampanga,4276,15.02,121.09,actual,82.83,2021,8,3,56.75,33.75
+2021-12-15,Region III,Bulacan,Pampanga,4276,15.02,121.09,actual,41.42,2021,12,4,48.21,61.2
+2022-01-15,Region III,Bulacan,Pampanga,4276,15.02,121.09,actual,37.75,2022,1,1,41.42,48.21
+2022-03-15,Region III,Bulacan,Pampanga,4276,15.02,121.09,actual,53.0,2022,3,1,43.75,37.75
+2023-04-15,Region III,Bulacan,Pampanga,4276,15.02,121.09,actual,28.75,2023,4,2,36.25,34.38
+2023-05-15,Region III,Bulacan,Pampanga,4276,15.02,121.09,actual,27.5,2023,5,2,28.75,36.25
+2023-06-15,Region III,Bulacan,Pampanga,4276,15.02,121.09,actual,38.38,2023,6,2,27.5,28.75
+2024-01-15,Region III,Bulacan,Pampanga,4276,15.02,121.09,actual,54.75,2024,1,1,46.25,92.13
+2024-07-15,Region III,Bulacan,Pampanga,4276,15.02,121.09,actual,154.63,2024,7,3,65.38,52.5
+2020-11-15,Region I,Pangasinan,Pangasinan,4354,16.02,120.23,actual,84.56,2020,11,4,77.23,59.78
+2022-02-15,Region I,Pangasinan,Pangasinan,4354,16.02,120.23,actual,31.88,2022,2,1,33.13,30.2
+2022-07-15,Region I,Pangasinan,Pangasinan,4354,16.02,120.23,actual,73.75,2022,7,3,87.5,95.0
+2023-02-15,Region I,Pangasinan,Pangasinan,4354,16.02,120.23,actual,25.63,2023,2,1,56.25,87.5
+2023-04-15,Region I,Pangasinan,Pangasinan,4354,16.02,120.23,actual,23.75,2023,4,2,25.63,25.63
+2023-05-15,Region I,Pangasinan,Pangasinan,4354,16.02,120.23,actual,20.0,2023,5,2,23.75,25.63
+2025-09-15,Region I,Pangasinan,Pangasinan,4354,16.02,120.23,actual,98.63,2025,9,3,52.63,48.5
+2025-12-15,Region I,Pangasinan,Pangasinan,4354,16.02,120.23,actual,74.5,2025,12,4,81.63,105.5
+2026-03-15,Region I,Pangasinan,Pangasinan,4354,16.02,120.23,actual,29.0,2026,3,1,32.38,85.0
+2020-12-15,Region IV-A,Quezon,Quezon,4281,13.93,121.61,actual,145.69,2020,12,4,152.9,97.54
+2025-06-15,Region IV-A,Quezon,Quezon,4281,13.93,121.61,actual,63.75,2025,6,2,,
+2020-05-15,Region II,Quirino,Quirino,4272,16.52,121.52,actual,33.92,2020,5,2,,
+2020-09-15,Region II,Quirino,Quirino,4272,16.52,121.52,actual,52.67,2020,9,3,47.25,28.75
+2020-12-15,Region II,Quirino,Quirino,4272,16.52,121.52,actual,126.52,2020,12,4,107.5,70.67
+2020-11-15,Region IV-A,Rizal,Rizal,4357,14.59,121.17,actual,148.33,2020,11,4,129.33,80.83
+2026-05-15,Region IV-A,Rizal,Rizal,4357,14.59,121.17,actual,52.88,2026,5,2,52.5,44.38
+2020-06-15,Region IV-B,Romblon,Romblon,4285,12.58,122.27,actual,68.0,2020,6,2,63.08,
+2020-05-15,Region VIII,Samar,Samar,4303,11.77,124.88,actual,45.85,2020,5,2,,
+2021-11-15,Region VIII,Samar,Samar,4303,11.77,124.88,actual,53.75,2021,11,4,61.88,61.25
+2023-07-15,Region VIII,Samar,Samar,4303,11.77,124.88,actual,73.75,2023,7,3,60.63,63.75
+2024-01-15,Region VIII,Samar,Samar,4303,11.77,124.88,actual,80.0,2024,1,1,85.0,98.75
+2024-08-15,Region VIII,Samar,Samar,4303,11.77,124.88,actual,123.75,2024,8,3,93.75,57.5
+2025-06-15,Region VIII,Samar,Samar,4303,11.77,124.88,actual,87.5,2025,6,2,82.5,68.75
+2025-07-15,Region VIII,Samar,Samar,4303,11.77,124.88,actual,73.75,2025,7,3,87.5,82.5
+2020-09-15,Region I,La Union,San Fernando City,4352,16.62,120.31,aggregate,59.58,2020,9,3,56.33,29.68
+2021-06-15,Region XII,Sarangani,Sarangani,4319,6.1,125.29,actual,46.25,2021,6,2,41.88,36.25
+2022-01-15,Region XII,Sarangani,Sarangani,4319,6.1,125.29,actual,58.13,2022,1,1,51.88,48.75
+2022-08-15,Region XII,Sarangani,Sarangani,4319,6.1,125.29,actual,36.88,2022,8,3,53.13,63.75
+2023-02-15,Region XII,Sarangani,Sarangani,4319,6.1,125.29,actual,51.88,2023,2,1,60.63,58.13
+2023-07-15,Region XII,Sarangani,Sarangani,4319,6.1,125.29,actual,77.5,2023,7,3,46.25,36.88
+2024-02-15,Region XII,Sarangani,Sarangani,4319,6.1,125.29,actual,72.5,2024,2,1,55.0,57.5
+2024-10-15,Region XII,Sarangani,Sarangani,4319,6.1,125.29,actual,48.75,2024,10,4,51.25,102.5
+2025-02-15,Region XII,Sarangani,Sarangani,4319,6.1,125.29,actual,61.25,2025,2,1,151.25,105.0
+2025-07-15,Region XII,Sarangani,Sarangani,4319,6.1,125.29,actual,53.13,2025,7,3,53.75,60.0
+2026-03-15,Region XII,Sarangani,Sarangani,4319,6.1,125.29,actual,83.13,2026,3,1,81.25,93.75
+2020-06-15,Region VII,Siquijor,Siquijor,4298,9.21,123.51,actual,76.0,2020,6,2,76.0,
+2020-12-15,Region VII,Siquijor,Siquijor,4298,9.21,123.51,actual,95.5,2020,12,4,102.4,96.0
+2021-09-15,Region VII,Siquijor,Siquijor,4298,9.21,123.51,actual,105.0,2021,9,3,102.09,86.25
+2021-11-15,Region VII,Siquijor,Siquijor,4298,9.21,123.51,actual,97.5,2021,11,4,101.25,105.0
+2023-04-15,Region VII,Siquijor,Siquijor,4298,9.21,123.51,actual,97.5,2023,4,2,87.5,93.75
+2023-09-15,Region VII,Siquijor,Siquijor,4298,9.21,123.51,actual,133.75,2023,9,3,125.0,107.5
+2024-01-15,Region VII,Siquijor,Siquijor,4298,9.21,123.51,actual,110.0,2024,1,1,118.75,122.5
+2024-05-15,Region VII,Siquijor,Siquijor,4298,9.21,123.51,actual,101.25,2024,5,2,106.25,112.5
+2024-11-15,Region VII,Siquijor,Siquijor,4298,9.21,123.51,actual,115.0,2024,11,4,102.5,127.5
+2026-01-15,Region VII,Siquijor,Siquijor,4298,9.21,123.51,actual,135.0,2026,1,1,120.0,121.25
+2026-03-15,Region VII,Siquijor,Siquijor,4298,9.21,123.51,actual,137.5,2026,3,1,142.5,135.0
+2021-03-15,Region V,Sorsogon,Sorsogon,4290,12.97,124.01,actual,60.0,2021,3,1,92.5,107.5
+2021-05-15,Region V,Sorsogon,Sorsogon,4290,12.97,124.01,actual,42.75,2021,5,2,52.75,60.0
+2021-09-15,Region V,Sorsogon,Sorsogon,4290,12.97,124.01,actual,65.05,2021,9,3,61.44,63.75
+2021-12-15,Region V,Sorsogon,Sorsogon,4290,12.97,124.01,actual,50.23,2021,12,4,52.94,57.64
+2023-01-15,Region V,Sorsogon,Sorsogon,4290,12.97,124.01,actual,97.5,2023,1,1,96.0,98.0
+2023-02-15,Region V,Sorsogon,Sorsogon,4290,12.97,124.01,actual,89.5,2023,2,1,97.5,96.0
+2023-09-15,Region V,Sorsogon,Sorsogon,4290,12.97,124.01,actual,170.88,2023,9,3,116.25,87.5
+2023-10-15,Region V,Sorsogon,Sorsogon,4290,12.97,124.01,actual,134.63,2023,10,4,170.88,116.25
+2025-04-15,Region V,Sorsogon,Sorsogon,4290,12.97,124.01,actual,77.0,2025,4,2,91.5,120.75
+2026-02-15,Region V,Sorsogon,Sorsogon,4290,12.97,124.01,actual,95.25,2026,2,1,212.5,160.5
+2020-10-15,Region XII,South Cotabato,South Cotabato,4362,6.5,124.84,actual,35.0,2020,10,4,27.44,30.38
+2021-11-15,Region XII,South Cotabato,South Cotabato,4362,6.5,124.84,actual,37.75,2021,11,4,52.5,44.0
+2022-10-15,Region XII,South Cotabato,South Cotabato,4362,6.5,124.84,actual,37.25,2022,10,4,39.5,25.75
+2023-06-15,Region XII,South Cotabato,South Cotabato,4362,6.5,124.84,actual,44.63,2023,6,2,29.63,30.63
+2025-04-15,Region XII,South Cotabato,South Cotabato,4362,6.5,124.84,actual,23.88,2025,4,2,29.38,39.38
+2025-05-15,Region XII,South Cotabato,South Cotabato,4362,6.5,124.84,actual,52.0,2025,5,2,23.88,29.38
+2025-12-15,Region XII,South Cotabato,South Cotabato,4362,6.5,124.84,actual,40.75,2025,12,4,45.13,67.5
+2026-06-15,Region XII,South Cotabato,South Cotabato,4362,6.5,124.84,actual,49.75,2026,6,2,49.88,61.5
+2020-10-15,Region VIII,Southern Leyte,Southern Leyte,4304,10.13,124.83,actual,55.31,2020,10,4,42.38,47.57
+2022-02-15,Region VIII,Southern Leyte,Southern Leyte,4304,10.13,124.83,actual,61.67,2022,2,1,78.33,45.92
+2022-12-15,Region VIII,Southern Leyte,Southern Leyte,4304,10.13,124.83,actual,67.5,2022,12,4,68.75,56.25
+2025-11-15,Region VIII,Southern Leyte,Southern Leyte,4304,10.13,124.83,actual,103.75,2025,11,4,94.38,88.5
+2026-06-15,Region VIII,Southern Leyte,Southern Leyte,4304,10.13,124.83,actual,86.88,2026,6,2,90.0,89.38
+2020-07-15,Region XII,Sultan Kudarat,Sultan Kudarat,4320,6.63,124.6,actual,48.71,2020,7,3,,
+2021-04-15,Region XII,Sultan Kudarat,Sultan Kudarat,4320,6.63,124.6,actual,26.25,2021,4,2,33.13,46.25
+2021-07-15,Region XII,Sultan Kudarat,Sultan Kudarat,4320,6.63,124.6,actual,68.75,2021,7,3,34.38,28.75
+2022-05-15,Region XII,Sultan Kudarat,Sultan Kudarat,4320,6.63,124.6,actual,72.5,2022,5,2,70.0,56.88
+2022-11-15,Region XII,Sultan Kudarat,Sultan Kudarat,4320,6.63,124.6,actual,45.0,2022,11,4,48.13,41.88
+2023-03-15,Region XII,Sultan Kudarat,Sultan Kudarat,4320,6.63,124.6,actual,55.0,2023,3,1,49.5,65.0
+2023-05-15,Region XII,Sultan Kudarat,Sultan Kudarat,4320,6.63,124.6,actual,40.63,2023,5,2,38.75,55.0
+2024-01-15,Region XII,Sultan Kudarat,Sultan Kudarat,4320,6.63,124.6,actual,45.63,2024,1,1,60.0,70.63
+2024-08-15,Region XII,Sultan Kudarat,Sultan Kudarat,4320,6.63,124.6,actual,115.0,2024,8,3,96.25,43.75
+2024-12-15,Region XII,Sultan Kudarat,Sultan Kudarat,4320,6.63,124.6,actual,113.13,2024,12,4,91.88,34.38
+2025-10-15,Region XII,Sultan Kudarat,Sultan Kudarat,4320,6.63,124.6,actual,68.75,2025,10,4,53.75,40.0
+2025-11-15,Region XII,Sultan Kudarat,Sultan Kudarat,4320,6.63,124.6,actual,61.88,2025,11,4,68.75,53.75
+2026-04-15,Region XII,Sultan Kudarat,Sultan Kudarat,4320,6.63,124.6,actual,66.25,2026,4,2,70.0,67.5
+2020-05-15,Autonomous region in Muslim Mindanao,Sulu,Sulu,4328,6.05,121.0,actual,56.29,2020,5,2,,
+2020-11-15,Autonomous region in Muslim Mindanao,Sulu,Sulu,4328,6.05,121.0,actual,62.0,2020,11,4,60.0,54.88
+2021-08-15,Autonomous region in Muslim Mindanao,Sulu,Sulu,4328,6.05,121.0,actual,64.38,2021,8,3,63.63,63.38
+2021-10-15,Autonomous region in Muslim Mindanao,Sulu,Sulu,4328,6.05,121.0,actual,62.5,2021,10,4,63.0,64.38
+2021-12-15,Autonomous region in Muslim Mindanao,Sulu,Sulu,4328,6.05,121.0,actual,62.5,2021,12,4,62.5,62.5
+2020-12-15,Region XIII,Surigao del Norte,Surigao del Norte,4324,9.79,125.5,actual,105.32,2020,12,4,110.62,76.14
+2023-03-15,Region XIII,Surigao del Norte,Surigao del Norte,4324,9.79,125.5,actual,83.75,2023,3,1,86.25,92.5
+2023-08-15,Region XIII,Surigao del Norte,Surigao del Norte,4324,9.79,125.5,actual,106.25,2023,8,3,107.5,80.0
+2025-05-15,Region XIII,Surigao del Norte,Surigao del Norte,4324,9.79,125.5,actual,84.38,2025,5,2,77.88,81.25
+2025-06-15,Region XIII,Surigao del Norte,Surigao del Norte,4324,9.79,125.5,actual,85.63,2025,6,2,84.38,77.88
+2021-04-15,Region XIII,Surigao del Sur,Surigao del Sur,4363,9.06,126.2,actual,48.75,2021,4,2,55.63,68.75
+2022-02-15,Region XIII,Surigao del Sur,Surigao del Sur,4363,9.06,126.2,actual,73.75,2022,2,1,71.25,66.5
+2022-11-15,Region XIII,Surigao del Sur,Surigao del Sur,4363,9.06,126.2,actual,56.25,2022,11,4,60.0,51.88
+2023-09-15,Region XIII,Surigao del Sur,Surigao del Sur,4363,9.06,126.2,actual,92.5,2023,9,3,77.5,71.25
+2024-05-15,Region XIII,Surigao del Sur,Surigao del Sur,4363,9.06,126.2,actual,56.25,2024,5,2,70.0,78.75
+2024-10-15,Region XIII,Surigao del Sur,Surigao del Sur,4363,9.06,126.2,actual,48.13,2024,10,4,52.5,95.0
+2025-03-15,Region XIII,Surigao del Sur,Surigao del Sur,4363,9.06,126.2,actual,65.0,2025,3,1,86.25,133.75
+2026-04-15,Region XIII,Surigao del Sur,Surigao del Sur,4363,9.06,126.2,actual,85.0,2026,4,2,83.75,106.25
+2020-09-15,Region III,Tarlac,Tarlac,4277,15.49,120.59,actual,48.92,2020,9,3,47.08,25.89
+2021-05-15,Region III,Tarlac,Tarlac,4277,15.49,120.59,actual,19.38,2021,5,2,18.75,21.88
+2021-11-15,Region III,Tarlac,Tarlac,4277,15.49,120.59,actual,36.07,2021,11,4,41.01,58.3
+2022-10-15,Region III,Tarlac,Tarlac,4277,15.49,120.59,actual,112.5,2022,10,4,65.25,46.63
+2022-11-15,Region III,Tarlac,Tarlac,4277,15.49,120.59,actual,108.75,2022,11,4,112.5,65.25
+2023-01-15,Region III,Tarlac,Tarlac,4277,15.49,120.59,actual,86.13,2023,1,1,85.5,108.75
+2023-11-15,Region III,Tarlac,Tarlac,4277,15.49,120.59,actual,100.0,2023,11,4,125.0,155.63
+2025-07-15,Region III,Tarlac,Tarlac,4277,15.49,120.59,actual,65.0,2025,7,3,68.0,48.0
+2025-10-15,Region III,Tarlac,Tarlac,4277,15.49,120.59,actual,139.88,2025,10,4,119.25,72.0
+2026-01-15,Region III,Tarlac,Tarlac,4277,15.49,120.59,actual,154.25,2026,1,1,115.5,104.25
+2026-02-15,Region III,Tarlac,Tarlac,4277,15.49,120.59,actual,76.75,2026,2,1,154.25,115.5
+2026-04-15,Region III,Tarlac,Tarlac,4277,15.49,120.59,actual,47.75,2026,4,2,64.0,76.75
+2021-09-15,Autonomous region in Muslim Mindanao,Tawi-Tawi,Tawi-Tawi,4329,5.03,119.77,actual,90.83,2021,9,3,90.83,90.83
+2022-04-15,Autonomous region in Muslim Mindanao,Tawi-Tawi,Tawi-Tawi,4329,5.03,119.77,actual,124.98,2022,4,2,74.99,74.99
+2022-06-15,Autonomous region in Muslim Mindanao,Tawi-Tawi,Tawi-Tawi,4329,5.03,119.77,actual,149.98,2022,6,2,149.98,124.98
+2022-11-15,Autonomous region in Muslim Mindanao,Tawi-Tawi,Tawi-Tawi,4329,5.03,119.77,actual,158.9,2022,11,4,158.9,158.9
+2022-12-15,Autonomous region in Muslim Mindanao,Tawi-Tawi,Tawi-Tawi,4329,5.03,119.77,actual,162.47,2022,12,4,158.9,158.9
+2023-09-15,Autonomous region in Muslim Mindanao,Tawi-Tawi,Tawi-Tawi,4329,5.03,119.77,actual,104.0,2023,9,3,77.86,187.47
+2024-09-15,Autonomous region in Muslim Mindanao,Tawi-Tawi,Tawi-Tawi,4329,5.03,119.77,actual,98.0,2024,9,3,102.0,113.0
+2025-03-15,Autonomous region in Muslim Mindanao,Tawi-Tawi,Tawi-Tawi,4329,5.03,119.77,actual,94.0,2025,3,1,130.0,130.0
+2025-07-15,Autonomous region in Muslim Mindanao,Tawi-Tawi,Tawi-Tawi,4329,5.03,119.77,actual,88.0,2025,7,3,98.0,102.0
+2020-08-15,Region III,Zambales,Zambales,4278,15.34,119.97,actual,61.08,2020,8,3,39.54,43.85
+2020-12-15,Region III,Zambales,Zambales,4278,15.34,119.97,actual,127.69,2020,12,4,93.62,83.31
+2022-07-15,Region III,Zambales,Zambales,4278,15.34,119.97,actual,107.5,2022,7,3,112.75,131.0
+2023-07-15,Region III,Zambales,Zambales,4278,15.34,119.97,actual,75.88,2023,7,3,60.75,49.38
+2024-02-15,Region III,Zambales,Zambales,4278,15.34,119.97,actual,97.25,2024,2,1,93.25,95.75
+2025-02-15,Region III,Zambales,Zambales,4278,15.34,119.97,actual,123.0,2025,2,1,213.63,178.75
+2025-09-15,Region III,Zambales,Zambales,4278,15.34,119.97,actual,125.0,2025,9,3,87.0,81.88
+2026-06-15,Region III,Zambales,Zambales,4278,15.34,119.97,actual,78.13,2026,6,2,66.25,59.75
+2022-05-15,Region IX,Zamboanga del Sur,Zamboanga City,178,6.91,122.07,actual,98.33,2022,5,2,92.33,70.0
+2022-07-15,Region IX,Zamboanga del Sur,Zamboanga City,178,6.91,122.07,actual,51.42,2022,7,3,87.25,98.33
+2023-05-15,Region IX,Zamboanga del Sur,Zamboanga City,178,6.91,122.07,actual,60.0,2023,5,2,67.33,68.08
+2024-06-15,Region IX,Zamboanga del Sur,Zamboanga City,178,6.91,122.07,actual,60.42,2024,6,2,59.75,66.83
+2025-02-15,Region IX,Zamboanga del Sur,Zamboanga City,178,6.91,122.07,actual,102.67,2025,2,1,133.75,130.83
+2020-06-15,Region IX,Zamboanga Sibugay,Zamboanga Sibugay,4307,7.78,122.58,actual,43.23,2020,6,2,38.0,
+2022-02-15,Region IX,Zamboanga Sibugay,Zamboanga Sibugay,4307,7.78,122.58,actual,78.33,2022,2,1,73.33,
+2022-11-15,Region IX,Zamboanga Sibugay,Zamboanga Sibugay,4307,7.78,122.58,actual,50.0,2022,11,4,63.33,55.0
+2023-01-15,Region IX,Zamboanga Sibugay,Zamboanga Sibugay,4307,7.78,122.58,actual,61.67,2023,1,1,59.17,50.0
+2023-07-15,Region IX,Zamboanga Sibugay,Zamboanga Sibugay,4307,7.78,122.58,actual,70.0,2023,7,3,56.67,45.0
+2023-10-15,Region IX,Zamboanga Sibugay,Zamboanga Sibugay,4307,7.78,122.58,actual,88.33,2023,10,4,93.33,77.5
+2023-12-15,Region IX,Zamboanga Sibugay,Zamboanga Sibugay,4307,7.78,122.58,actual,75.0,2023,12,4,73.33,88.33
+2024-01-15,Region IX,Zamboanga Sibugay,Zamboanga Sibugay,4307,7.78,122.58,actual,73.33,2024,1,1,75.0,73.33
+2024-09-15,Region IX,Zamboanga Sibugay,Zamboanga Sibugay,4307,7.78,122.58,actual,73.33,2024,9,3,143.33,110.0
+2024-11-15,Region IX,Zamboanga Sibugay,Zamboanga Sibugay,4307,7.78,122.58,actual,103.33,2024,11,4,65.0,73.33
+2025-06-15,Region IX,Zamboanga Sibugay,Zamboanga Sibugay,4307,7.78,122.58,actual,63.33,2025,6,2,65.0,53.33
+2025-07-15,Region IX,Zamboanga Sibugay,Zamboanga Sibugay,4307,7.78,122.58,actual,60.0,2025,7,3,63.33,65.0
+2025-08-15,Region IX,Zamboanga Sibugay,Zamboanga Sibugay,4307,7.78,122.58,actual,61.67,2025,8,3,60.0,63.33
+2026-06-15,Region IX,Zamboanga Sibugay,Zamboanga Sibugay,4307,7.78,122.58,actual,86.25,2026,6,2,97.5,86.88
+2020-05-15,Region IX,Zamboanga del Norte,Zamboanga del Norte,4305,8.59,123.34,actual,63.73,2020,5,2,,
+2020-11-15,Region IX,Zamboanga del Norte,Zamboanga del Norte,4305,8.59,123.34,actual,86.0,2020,11,4,,
+2020-12-15,Region IX,Zamboanga del Norte,Zamboanga del Norte,4305,8.59,123.34,actual,99.0,2020,12,4,86.0,
+2021-03-15,Region IX,Zamboanga del Norte,Zamboanga del Norte,4305,8.59,123.34,actual,68.75,2021,3,1,85.0,97.5
+2021-06-15,Region IX,Zamboanga del Norte,Zamboanga del Norte,4305,8.59,123.34,actual,55.75,2021,6,2,61.25,58.75
+2021-08-15,Region IX,Zamboanga del Norte,Zamboanga del Norte,4305,8.59,123.34,actual,87.5,2021,8,3,87.5,55.75
+2022-03-15,Region IX,Zamboanga del Norte,Zamboanga del Norte,4305,8.59,123.34,actual,87.5,2022,3,1,88.75,85.0
+2022-04-15,Region IX,Zamboanga del Norte,Zamboanga del Norte,4305,8.59,123.34,actual,92.5,2022,4,2,87.5,88.75
+2022-12-15,Region IX,Zamboanga del Norte,Zamboanga del Norte,4305,8.59,123.34,actual,81.91,2022,12,4,88.75,96.25
+2023-04-15,Region IX,Zamboanga del Norte,Zamboanga del Norte,4305,8.59,123.34,actual,85.0,2023,4,2,89.25,101.25
+2024-07-15,Region IX,Zamboanga del Norte,Zamboanga del Norte,4305,8.59,123.34,actual,102.5,2024,7,3,90.0,103.63
+2025-03-15,Region IX,Zamboanga del Norte,Zamboanga del Norte,4305,8.59,123.34,actual,122.5,2025,3,1,135.0,146.88
+2025-05-15,Region IX,Zamboanga del Norte,Zamboanga del Norte,4305,8.59,123.34,actual,91.88,2025,5,2,102.5,122.5
+2026-03-15,Region IX,Zamboanga del Norte,Zamboanga del Norte,4305,8.59,123.34,actual,128.75,2026,3,1,135.0,127.5
+2020-09-15,Region IX,Zamboanga del Sur,Zamboanga del Sur,4306,7.82,123.44,actual,43.4,2020,9,3,41.37,43.77
+2021-01-15,Region IX,Zamboanga del Sur,Zamboanga del Sur,4306,7.82,123.44,actual,81.25,2021,1,1,102.92,113.38
+2021-05-15,Region IX,Zamboanga del Sur,Zamboanga del Sur,4306,7.82,123.44,actual,50.0,2021,5,2,45.0,50.0
+2021-11-15,Region IX,Zamboanga del Sur,Zamboanga del Sur,4306,7.82,123.44,actual,49.49,2021,11,4,54.54,57.57
+2022-10-15,Region IX,Zamboanga del Sur,Zamboanga del Sur,4306,7.82,123.44,actual,63.0,2022,10,4,59.38,50.63
+2023-08-15,Region IX,Zamboanga del Sur,Zamboanga del Sur,4306,7.82,123.44,actual,88.75,2023,8,3,77.5,61.25
+2024-02-15,Region IX,Zamboanga del Sur,Zamboanga del Sur,4306,7.82,123.44,actual,87.5,2024,2,1,59.38,68.13
+2024-12-15,Region IX,Zamboanga del Sur,Zamboanga del Sur,4306,7.82,123.44,actual,126.25,2024,12,4,119.75,59.75
+2025-01-15,Region IX,Zamboanga del Sur,Zamboanga del Sur,4306,7.82,123.44,actual,142.5,2025,1,1,126.25,119.75
+2025-10-15,Region IX,Zamboanga del Sur,Zamboanga del Sur,4306,7.82,123.44,actual,84.38,2025,10,4,68.75,62.5
+2025-11-15,Region IX,Zamboanga del Sur,Zamboanga del Sur,4306,7.82,123.44,actual,67.5,2025,11,4,84.38,68.75
+2025-12-15,Region IX,Zamboanga del Sur,Zamboanga del Sur,4306,7.82,123.44,actual,61.88,2025,12,4,67.5,84.38
+2026-02-15,Region IX,Zamboanga del Sur,Zamboanga del Sur,4306,7.82,123.44,actual,90.63,2026,2,1,86.25,61.88
