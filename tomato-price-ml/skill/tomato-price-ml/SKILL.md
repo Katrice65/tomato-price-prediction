@@ -13,7 +13,7 @@ This is the second attempt. The first project (coconut) failed: no model beat th
 - Algorithms: Linear Regression (interpretable baseline) and Random Forest Regressor. Always also report a naive baseline (last month's price in the same market).
 - Tools: Python, pandas, scikit-learn, matplotlib, seaborn, joblib. No other ML libraries unless the user asks.
 - Raw file: `data/raw/tomato_prices_raw.csv` (never edit it).
-- Team: 3 members. Roles, phases and deadline (Nov 15, 2026) are in `docu.md`.
+- Team: 3 members. Roles, phases and deadline (Nov 15, 2026) are in `docu.md`; step-by-step phase instructions are in `phases.md`.
 - Repo structure is fixed: `data/`, `models/`, `notebooks/`, `reports/`, `skill/`, `src/`, `state/`, `decisions_log.md`, `docu.md`.
 
 ## 2. Dataset facts
@@ -30,9 +30,9 @@ Items marked **(verify)** are expected from the WFP format and the row count, an
 ## 3. Workflow (5 phases, follow in order)
 1. **Phase 1, Clean** -> `src/data_loader.py` -> `data/interim/tomato_clean.csv`
 2. **Phase 2, EDA** -> `notebooks/01_eda_A/B/C_*.ipynb`
-   - A: data health, price over time, yearly averages, market co-movement
-   - B: regional differences, step behaviour, location vs price
-   - C: seasonality, lag correlation, price-jump counts, **naive baseline**, train/test range check
+   - A (Member A): data health, price over time, yearly averages, market co-movement
+   - B (Member B): regional differences, step behaviour, location vs price
+   - C (Member C): seasonality, lag correlation, price-jump counts, **naive baseline**, train/test range check
 3. **Phase 3, Features and split** -> `src/features.py`, `src/split.py` -> `data/processed/tomato_features.csv`
    - year, month, month_sin/month_cos, t_index (months since 2020-05), region one-hot, latitude, longitude
    - price_lag1, price_lag3, price_roll3_mean per market with `groupby('market')['price'].shift(...)`
