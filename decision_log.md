@@ -113,9 +113,13 @@ Also checked: columns equal `KEEP_COLUMNS`, no `usdprice`, `admin1`/`admin2` 1:1
 
 ## D08 – Shared Configuration
 
-**Decision:** Paths, column names, the market list and constants live in `src/config.py`; other files import from it.
+**Decision:** Paths, column names, the market list and constants live in one `src/config.py`; other files import from it. The tomato config and the coconut-style config were merged into this one file.
 
-**Added in Phase 1:** `KEEP_COLUMNS`, `EXPECTED_ROWS`, `FIRST_MONTH`, `LAST_MONTH`, `REGION_ID_COLUMNS`, `COORDINATE_COLUMNS`, plus aliases from the team plan (`RAW_FILE`, `INTERIM_FILE`, `PROCESSED_FILE`, `TARGET`). Old names are unchanged.
+**Contents:** tomato paths and `KEEP_COLUMNS` (D03); `SELECTED_MARKETS`, `EXPECTED_*`, `FIRST_MONTH`, `LAST_MONTH` (D02, D04); `TEST_START`, `TEST_END`, `TRAIN_END` (D09); `BASE_MONTH = 2020-05` and the feature lists for Phase 3. Expected sizes are derived from the market and month counts, so they cannot drift: 740 clean rows, 710 feature rows (first 3 months per market dropped for `price_lag3`), 590 train, 120 test.
+
+**Aliases:** the short names from the team plan (`RAW_FILE`, `INTERIM_FILE`, `PROCESSED_FILE`, `TARGET`) and the older coconut-style names (`RAW`, `INTERIM`, `KEEP_COLS`, `FIG_DIR`, ...) point to the same values, so existing files import without edits.
+
+**Check:** `features.py`, `lr_model.py`, `rf_model.py` and `evaluate.py` import without errors against this config. Their own coconut leftovers (paths, hard-coded dates) are fixed in Phase 3 and 4, not here.
 
 ---
 
