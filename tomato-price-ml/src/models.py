@@ -1,65 +1,295 @@
-"""Steps 4-6 - Split, train, evaluate. Naive baseline is always included."""
+# src/models.py
+"""Phase 4 - Split, train, evaluate and save the tomato price models.
+
+Models compared on the test period (all against the naive baseline):
+    - Naive: price = last month's price in the same market
+    - Linear Regression (all time features)
+    - Linear Regression (without year and month, see SKILL.md section 4)
+    - Random Forest standard: predicts the price
+    - Random Forest residual: predicts price - price_lag1, adds the lag back
+
+Input:  data/processed/tomato_features.csv (built by src/features.py)
+Output: models/*.joblib and reports/tables/*.csv
+
+Run:
+    python -m src.models
+"""
+
 import joblib
 import numpy as np
 import pandas as pd
+from sklearn.base import BaseEstimator, RegressorMixin, clone
 from sklearn.compose import ColumnTransformer
-from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
+from sklearn.ensemble import RandomForestRegressor
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+from sklearn.model_selection import GridSearchCV, TimeSeriesSplit
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 from src import config
-from src.features import feature_columns
+
+LAG_COLUMN = "price_lag1"
+
+# latitude/longitude repeat the market one-hot (D05), so they are left out.
+USE_LAT_LON = False
+
+# Extra columns removed for the second Linear Regression (redundant with t_index).
+NO_YEAR_MONTH = ["year", "month"]
+
+RF_GRID = {
+    "m__max_depth": [None, 5, 10],
+    "m__min_samples_leaf": [1, 3, 5],
+}
 
 
-def chrono_split(df: pd.DataFrame):
-    """Last TEST_MONTHS distinct months = test. Never shuffle."""
-    months = np.sort(df["date"].unique())
-    cutoff = months[-config.TEST_MONTHS]
-    return df[df["date"] < cutoff], df[df["date"] >= cutoff]
+class ResidualRegressor(BaseEstimator, RegressorMixin):
+    """Predict the change from last month, then add last month's price back.
+
+    The wrapped estimator is trained on (price - lag). Because the final
+    prediction is lag + predicted change, it can go above the training
+    maximum, which a plain Random Forest cannot do.
+    """
+
+    def __init__(self, estimator, lag_column=LAG_COLUMN):
+        self.estimator = estimator
+        self.lag_column = lag_column
+
+    def fit(self, X, y):
+        """Fit the wrapped estimator on the price change."""
+        self.estimator_ = clone(self.estimator)
+        self.estimator_.fit(X, np.asarray(y) - X[self.lag_column].to_numpy())
+        return self
+
+    def predict(self, X):
+        """Return lag + predicted change."""
+        return self.estimator_.predict(X) + X[self.lag_column].to_numpy()
 
 
-def make_models(num_cols):
-    """Pipelines; scaler/encoder are fitted on train only."""
-    pre = ColumnTransformer([
-        ("num", StandardScaler(), num_cols),
-        ("cat", OneHotEncoder(handle_unknown="ignore"), [config.GROUP]),
+# ------------------------------------------------------------------ data
+
+def load_features():
+    """Read the feature table and check that it has what the models need."""
+
+    if not config.FEATURES_DATA_PATH.exists():
+        raise FileNotFoundError(
+            f"{config.FEATURES_DATA_PATH} not found. "
+            "Run Phase 3 first: python -m src.features"
+        )
+
+    df = pd.read_csv(config.FEATURES_DATA_PATH, parse_dates=[config.DATE_COLUMN])
+
+    needed = (
+        [config.DATE_COLUMN, config.MARKET_COLUMN, config.TARGET_COLUMN]
+        + config.NUMERIC_FEATURES
+    )
+    missing = [c for c in needed if c not in df.columns]
+    if missing:
+        raise ValueError(f"Feature table is missing columns: {missing}")
+
+    # No leakage: the naive baseline and the residual model need price_lag1.
+    df = df.dropna(subset=config.NUMERIC_FEATURES).reset_index(drop=True)
+    return df
+
+
+def chrono_split(df):
+    """Train = before TEST_START, test = from TEST_START. Never shuffle."""
+
+    test_start = pd.Timestamp(config.TEST_START)
+    train = df[df[config.DATE_COLUMN] < test_start]
+    test = df[df[config.DATE_COLUMN] >= test_start]
+
+    if train.empty or test.empty:
+        raise ValueError("Empty train or test set; check TEST_START in config.")
+    if train[config.DATE_COLUMN].max() >= test[config.DATE_COLUMN].min():
+        raise ValueError("Train period overlaps the test period.")
+
+    # TimeSeriesSplit needs rows in time order (the file is sorted by market).
+    sort_cols = [config.DATE_COLUMN, config.MARKET_COLUMN]
+    return (
+        train.sort_values(sort_cols).reset_index(drop=True),
+        test.sort_values(sort_cols).reset_index(drop=True),
+    )
+
+
+def numeric_columns(exclude=()):
+    """Numeric features from the config, minus latitude/longitude if unused."""
+
+    skip = set(exclude)
+    if not USE_LAT_LON:
+        skip |= set(config.COORDINATE_COLUMNS)
+    return [c for c in config.NUMERIC_FEATURES if c not in skip]
+
+
+# ---------------------------------------------------------------- models
+
+def make_preprocessor(num_cols, scale):
+    """Market one-hot plus numeric columns (fitted inside the pipeline)."""
+
+    numeric = StandardScaler() if scale else "passthrough"
+    return ColumnTransformer([
+        ("num", numeric, num_cols),
+        ("cat", OneHotEncoder(handle_unknown="ignore"),
+         config.CATEGORICAL_FEATURES),
     ])
-    rs = config.RANDOM_STATE
+
+
+def make_lr(exclude=()):
+    """Linear Regression pipeline. Returns (pipeline, feature columns)."""
+
+    cols = numeric_columns(exclude)
+    pipe = Pipeline([
+        ("pre", make_preprocessor(cols, scale=True)),
+        ("m", LinearRegression()),
+    ])
+    return pipe, cols + config.CATEGORICAL_FEATURES
+
+
+def make_rf():
+    """Random Forest pipeline. Returns (pipeline, feature columns)."""
+
+    cols = numeric_columns()
+    pipe = Pipeline([
+        ("pre", make_preprocessor(cols, scale=False)),
+        ("m", RandomForestRegressor(
+            n_estimators=300, random_state=config.RANDOM_STATE, n_jobs=-1)),
+    ])
+    return pipe, cols + config.CATEGORICAL_FEATURES
+
+
+def tune(estimator, grid, train, features):
+    """Grid search with TimeSeriesSplit on the training set only."""
+
+    search = GridSearchCV(
+        estimator,
+        grid,
+        cv=TimeSeriesSplit(n_splits=config.N_SPLITS),
+        scoring="neg_mean_absolute_error",
+        n_jobs=1,
+    )
+    search.fit(train[features], train[config.TARGET_COLUMN])
+    cv = pd.DataFrame(search.cv_results_)[
+        ["params", "mean_test_score", "std_test_score", "rank_test_score"]
+    ]
+    cv["cv_mae"] = -cv.pop("mean_test_score")
+    return search.best_estimator_, cv.sort_values("rank_test_score")
+
+
+# ------------------------------------------------------------ evaluation
+
+def score(y_true, y_pred):
+    """MAE and RMSE in PHP/kg, plus R2."""
+
     return {
-        "Linear Regression": Pipeline([("pre", pre), ("m", LinearRegression())]),
-        "Random Forest": Pipeline([("pre", pre), ("m", RandomForestRegressor(n_estimators=300, random_state=rs))]),
-        "Gradient Boosting": Pipeline([("pre", pre), ("m", GradientBoostingRegressor(random_state=rs))]),
+        "MAE": mean_absolute_error(y_true, y_pred),
+        "RMSE": float(np.sqrt(mean_squared_error(y_true, y_pred))),
+        "R2": r2_score(y_true, y_pred),
     }
 
 
-def score(y, p) -> dict:
-    """MAE and RMSE in PHP/kg, plus R2."""
-    return {"MAE": mean_absolute_error(y, p),
-            "RMSE": float(np.sqrt(mean_squared_error(y, p))),
-            "R2": r2_score(y, p)}
+def per_market_mae(test, predictions):
+    """MAE per market for every model (rows = markets)."""
+
+    out = {}
+    for name, pred in predictions.items():
+        err = (test[config.TARGET_COLUMN] - pred).abs()
+        out[name] = err.groupby(test[config.MARKET_COLUMN]).mean()
+    return pd.DataFrame(out)
 
 
-def run() -> None:
-    """Train all models, compare against naive, save table + models."""
-    df = pd.read_csv(config.FEATURES_CSV, parse_dates=["date"])
-    df = df.dropna(subset=["price_lag3", "price_roll3_mean", "national_lag1"])
+def extrapolation_table(train, test, predictions):
+    """Compare test prices with the training range, per market."""
+
+    market = config.MARKET_COLUMN
+    target = config.TARGET_COLUMN
+    train_max = train.groupby(market)[target].max()
+    above = test[test[target] > test[market].map(train_max)]
+
+    table = pd.DataFrame({
+        "train_max": train_max,
+        "test_max": test.groupby(market)[target].max(),
+        "test_rows_above_train_max": above.groupby(market).size(),
+    }).fillna({"test_rows_above_train_max": 0})
+    table["test_rows_above_train_max"] = table["test_rows_above_train_max"].astype(int)
+
+    for name, pred in predictions.items():
+        table[f"max_pred_{name}"] = (
+            pd.Series(pred, index=test.index).groupby(test[market]).max()
+        )
+    return table
+
+
+# ------------------------------------------------------------------- run
+
+def run():
+    """Train all models, compare against naive, save tables and models."""
+
+    config.ensure_dirs()
+    df = load_features()
     train, test = chrono_split(df)
-    cols = feature_columns(df)
-    print(f"train {len(train)} | test {len(test)} | features: {cols}")
+    target = config.TARGET_COLUMN
+    print(f"train {len(train)} rows "
+          f"({train[config.DATE_COLUMN].min():%Y-%m} to "
+          f"{train[config.DATE_COLUMN].max():%Y-%m}) | "
+          f"test {len(test)} rows "
+          f"({test[config.DATE_COLUMN].min():%Y-%m} to "
+          f"{test[config.DATE_COLUMN].max():%Y-%m})")
 
-    rows = [{"Model": "Naive (last month)", **score(test[config.TARGET], test["price_lag1"])}]
-    for name, pipe in make_models(cols).items():
-        pipe.fit(train[cols + [config.GROUP]], train[config.TARGET])
-        pred = pipe.predict(test[cols + [config.GROUP]])
-        rows.append({"Model": name, **score(test[config.TARGET], pred)})
-        joblib.dump(pipe, config.MODELS_DIR / f"{name.lower().replace(' ', '_')}.joblib")
+    predictions = {"Naive (last month)": test[LAG_COLUMN].to_numpy()}
 
-    res = pd.DataFrame(rows).round(3)
-    res.to_csv(config.TABLES_DIR / "results_overall.csv", index=False)
-    print(res.to_markdown(index=False))
-    print("\nDoes any model beat naive MAE? If not, say so honestly.")
+    # Linear Regression, with and without year/month
+    for name, exclude, file in [
+        ("Linear Regression", (), "lr"),
+        ("Linear Regression (no year/month)", NO_YEAR_MONTH, "lr_no_year_month"),
+    ]:
+        pipe, cols = make_lr(exclude)
+        pipe.fit(train[cols], train[target])
+        predictions[name] = pipe.predict(test[cols])
+        joblib.dump(pipe, config.MODELS_DIR / f"{file}.joblib")
+
+    # Random Forest standard (tuned on train only)
+    pipe, cols = make_rf()
+    rf_std, cv_std = tune(pipe, RF_GRID, train, cols)
+    predictions["RF standard"] = rf_std.predict(test[cols])
+    joblib.dump(rf_std, config.MODELS_DIR / "rf_standard.joblib")
+    cv_std.to_csv(config.TABLES_DIR / "rf_standard_cv.csv", index=False)
+
+    # Random Forest residual (tuned on train only)
+    pipe, cols = make_rf()
+    residual = ResidualRegressor(pipe)
+    grid = {f"estimator__{k}": v for k, v in RF_GRID.items()}
+    rf_res, cv_res = tune(residual, grid, train, cols)
+    predictions["RF residual"] = rf_res.predict(test[cols])
+    joblib.dump(rf_res, config.MODELS_DIR / "rf_residual.joblib")
+    cv_res.to_csv(config.TABLES_DIR / "rf_residual_cv.csv", index=False)
+
+    # Tables
+    rows = [{"Model": n, **score(test[target], p)}
+            for n, p in predictions.items()]
+    overall = pd.DataFrame(rows)
+    naive_mae = overall.loc[0, "MAE"]
+    overall["Beats naive?"] = np.where(overall["MAE"] < naive_mae, "yes", "no")
+    overall.loc[0, "Beats naive?"] = "-"
+    overall = overall.round(3)
+
+    by_market = per_market_mae(test, predictions)
+    wins = (by_market.drop(columns="Naive (last month)")
+            .lt(by_market["Naive (last month)"], axis=0).sum())
+    extrap = extrapolation_table(train, test, predictions)
+
+    overall.to_csv(config.TABLES_DIR / "results_overall.csv", index=False)
+    by_market.round(3).to_csv(config.TABLES_DIR / "results_per_market_mae.csv")
+    extrap.round(3).to_csv(config.TABLES_DIR / "extrapolation.csv")
+
+    print("\n" + overall.to_markdown(index=False))
+    print("\nMAE per market (PHP/kg):")
+    print(by_market.round(2).to_markdown())
+    print("\nMarkets (out of "
+          f"{by_market.shape[0]}) where each model beats naive:")
+    print(wins.to_string())
+    print("\nExtrapolation check:")
+    print(extrap.round(2).to_markdown())
+    print("\nA model that does not beat naive MAE must be reported as such.")
 
 
 if __name__ == "__main__":

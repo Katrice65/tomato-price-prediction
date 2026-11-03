@@ -1,0 +1,11 @@
+market,slope_php_per_year,slope_pct_of_mean_per_year,r_squared,p_value,significant_5pct
+Iloilo,8.247,9.295,0.255,0.0,True
+Lanao del Norte,7.748,10.125,0.42,0.0,True
+Masbate,6.862,6.994,0.228,0.0,True
+Davao del Sur,6.805,11.103,0.282,0.0,True
+Eastern Samar,6.784,7.97,0.327,0.0,True
+Basilan,6.533,6.694,0.383,0.0,True
+Batangas,6.389,6.975,0.106,0.005,True
+Metro Manila,5.728,6.574,0.073,0.02,True
+Cebu,5.643,6.38,0.151,0.001,True
+Ilocos Norte,2.535,3.979,0.015,0.291,False
