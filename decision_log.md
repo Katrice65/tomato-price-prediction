@@ -1,97 +1,132 @@
 # Decision Log – Tomato Price Prediction
 
+Numbers re-checked on 3 Nov 2026 with `python -m src.data_loader` on the real raw file (all 20 validation checks passed).
+
 ## D01 – Raw Data Read-Only
 
-**Decision:** Preserve the original WFP tomato dataset without modifying its contents.
+**Decision:** The raw file is never edited or overwritten.
 
-**Raw File:** `data/raw/tomato_retail_prices_2020_2026 - Sheet1.csv`
+**Raw file:** `data/raw/tomato_retail_price_2020_2026.csv` (set in `RAW_DATA_PATH`, `src/config.py`).
 
-**Verified Details:**
-- Original rows: 740
-- Original columns: 21
-- Date coverage: May 15, 2020 – June 15, 2026
-- Target variable: `price`
-- Currency: PHP
-- Commodity: Tomatoes
-- Original file remains unchanged.
+**Verified:** 740 rows, 14 columns in the raw file (7 in the clean file, D03); 10 markets x 74 months (May 15, 2020 – Jun 15, 2026); target `price` (PHP/kg, retail). Source: [WFP Food Prices for Philippines (HDX)](https://data.humdata.org/dataset/wfp-food-prices-for-philippines).
 
-**Data Source:** WFP Food Prices for Philippines (HDX)  
-https://data.humdata.org/dataset/wfp-food-prices-for-philippines
-
-**Reason:** The raw dataset must be preserved as the original source of information. All cleaning operations are performed on a separate copy. The raw CSV is read-only and must never be overwritten.
+**Preparation:** Taken from the original WFP Excel file `tomato_retail_prices_2020-05_2026-06_.xlsx` (5,697 rows, 21 columns, 97 markets) by selecting 10 markets (D02) and removing 7 columns (D03). The Excel file stays as the source of truth. This replaces an earlier 740-row CSV with no continuous series per market.
 
 **Output:** `data/interim/tomato_clean.csv`
 
+**Note:** the team plan PDF (phases.md) still says `tomato_prices_raw.csv`; update it to the name above.
+
 ---
 
-## D02 – Dropped Columns
+## D02 – Market Selection
 
-**Decision:** Remove unnecessary and constant columns during data cleaning.
+**Decision:** 10 markets, one per region, each with a price in all 74 months.
 
-**Original Columns:** 21  
-**Removed Columns:** 7  
-**Remaining Columns:** 14
+**Reason:** Lags, the naive baseline and chronological splits need a continuous series per market. 63 of 97 markets are complete and every region has at least one.
 
-| Removed Column | Reason |
+**Rule:** 4 Luzon, 3 Visayas, 3 Mindanao regions; in each, the complete market whose average price is closest to the region's median.
+
+| Region | Market |
 |---|---|
-| usdprice | Unnecessary duplicate price representation; excluded based on project instructions |
-| category | Constant value |
-| commodity | Constant value |
-| commodity_id | Constant value |
-| unit | Constant value |
-| pricetype | Constant value |
-| currency | Constant value |
+| National Capital region | Metro Manila |
+| Region I | Ilocos Norte |
+| Region IV-A | Batangas |
+| Region V | Masbate |
+| Region VI | Iloilo |
+| Region VII | Cebu |
+| Region VIII | Eastern Samar |
+| Autonomous region in Muslim Mindanao | Basilan |
+| Region X | Lanao del Norte |
+| Region XI | Davao del Sur |
 
-**Additional Cleaning Operations:**
-- Converted `date` into datetime format.
-- Sorted records by market and date.
-- Reset the dataframe index.
-- Preserved all 740 rows.
-- Removed no duplicate rows because none were detected.
-- Retained missing values in `lag_1m` (13) and `lag_2m` (26).
+**Where:** `SELECTED_MARKETS` in `src/config.py`; `select_markets()` in `src/data_loader.py` stops with an error if a market is missing or lacks 74 months.
 
-**Reason:** Remove unnecessary information and constant columns while preserving useful records and features.
-
-**Output:** `data/interim/tomato_clean.csv`
+**Limitation:** 10 of 63 complete markets, so results describe these markets, not the whole Philippines.
 
 ---
 
-## D03 – Data Validation Results
+## D03 – Columns Kept (same 7 as coconut_clean.csv)
 
-**Decision:** Verify the cleaned dataset to ensure that the cleaning process preserved the records and maintained valid price values.
+**Decision:** `tomato_clean.csv` keeps exactly the columns of `coconut_clean.csv`, in the same order and dtypes:
 
-**Verified Results:**
+`date, admin1, admin2, market, latitude, longitude, price`
 
-| Validation | Result |
+**Removed in `clean()` (raw file has 14 columns, clean file 7):**
+
+| Removed column | Reason |
+|---|---|
+| market_id | Repeats `market` (D05) |
+| priceflag | Only differs for 10 Metro Manila rows; partial copy of `market` (D07) |
+| year, month, quarter | `features.py` builds calendar features from `date` (Phase 3) |
+| lag_1m, lag_2m | Lags are built in `features.py` per market (Phase 3); no second copy |
+
+Already removed when the raw CSV was prepared from the Excel file: `usdprice` (price / exchange rate, target leakage) and six constant columns (category, commodity, commodity_id, unit, pricetype, currency). `clean()` also drops any `Unnamed:` column and never allows `usdprice`.
+
+**Where:** `KEEP_COLUMNS` in `src/config.py`; `clean()` in `src/data_loader.py` selects those columns and errors if one is missing.
+
+**Other cleaning:** `date` to datetime, `price` to numeric, sort by market and date, reset index. No rows dropped (740 -> 740).
+
+**Effect:** the clean file has no missing values at all (the raw lag columns had 10 and 20).
+
+---
+
+## D04 – Data Validation
+
+**Decision:** Validation is code. `validate()` runs after cleaning and stops before saving if any check fails.
+
+| Check | Result |
 |---|---:|
-| Cleaned rows | 740 |
-| Cleaned columns | 14 |
+| Rows / columns | 740 / 7 |
+| Markets x months, gaps | 10 x 74, 0 gaps |
+| First / last date | 2020-05-15 / 2026-06-15 |
 | Duplicate rows | 0 |
-| Unique markets | 91 |
-| Minimum price | PHP 17.79 |
-| Maximum price | PHP 262.88 |
-| Invalid prices (zero or negative) | 0 |
-| Missing values in lag_1m | 13 |
-| Missing values in lag_2m | 26 |
-| Total missing values | 39 |
+| Price range | PHP 18.75 – 213.45 |
+| Zero/negative or missing price | 0 / 0 |
+| Missing values in any column | 0 |
+| Unchanged month-to-month prices | 22 of 730 (3.0 %), first look only; see EDA B |
 
-**Date Coverage:** May 15, 2020 – June 15, 2026
-
-**Data Types:**
-- `date`: datetime
-- `price`: float
-- `market_id`: integer
-- `latitude` and `longitude`: float
-- Other categorical columns: string
-
-**Reason:** Confirm that the cleaned dataset contains valid prices, no duplicate records, and preserved observations.
-
-**Note:** The actual dataset contains 91 unique markets, while the SKILL.md initially expected 10 markets. This discrepancy requires further investigation before updating the official project facts.
+Also checked: columns equal `KEEP_COLUMNS`, no `usdprice`, `admin1`/`admin2` 1:1 with `market`, 10 unique lat/lon pairs. The lag and `market_id` checks done on the 14-column file passed before those columns were removed.
 
 ---
 
-## Summary of Phase 1
+## D05 – One Encoding of Region
 
-The original WFP tomato dataset containing 740 rows and 21 columns was successfully loaded and cleaned. Seven columns were removed, leaving 14 columns. All 740 records were preserved, the date column was converted to datetime format, and the records were sorted by market and date. No duplicate rows or invalid prices were detected. The cleaned dataset was saved as `data/interim/tomato_clean.csv`.
+**Decision:** Use only `market` as the region feature.
 
-**Current Status:** Data cleaning and initial validation completed. Dataset market-count discrepancy still requires investigation.
+**Reason:** `admin1`, `admin2` and `market` describe the same 10 places (`market_id` was removed, D03); using them together causes perfect multicollinearity. Latitude/longitude also identify each market exactly, so use them only where market one-hot is not used (Phase 3). With one market per region, "regional" differences are market differences.
+
+---
+
+## D06 – One Commodity Only
+
+**Decision:** The report states that commodity and category are constants (tomato, retail, PHP, KG). The real predictors are region, location and time.
+
+**Reason:** One commodity in the file, so no variation is invented.
+
+---
+
+## D07 – High Prices Kept
+
+**Decision:** Keep high prices; check them in EDA A before any removal.
+
+**Verified:** Highest values are Metro Manila 213.45 (Dec 2024), Ilocos Norte 183.75 (Jan 2025), Masbate 178.75 (Aug and Dec 2024). In the raw file `priceflag` was 730 `actual` and 10 `actual,aggregate` (averaged), all Metro Manila. The column is not in the clean file (D03), so the averaged rows can no longer be identified there.
+
+---
+
+## D08 – Shared Configuration
+
+**Decision:** Paths, column names, the market list and constants live in `src/config.py`; other files import from it.
+
+**Added in Phase 1:** `KEEP_COLUMNS`, `EXPECTED_ROWS`, `FIRST_MONTH`, `LAST_MONTH`, `REGION_ID_COLUMNS`, `COORDINATE_COLUMNS`, plus aliases from the team plan (`RAW_FILE`, `INTERIM_FILE`, `PROCESSED_FILE`, `TARGET`). Old names are unchanged.
+
+---
+
+## D09 – Split Date Provisional
+
+**Decision:** `TEST_START = "2025-07-01"` (test 2025-07 to 2026-06) is a placeholder. The final split and `price_lag12` are decided at the Nov 7 gate after EDA C, and never changed after seeing test results.
+
+---
+
+## Status of Phase 1
+
+Cleaning and validation are complete: `data/interim/tomato_clean.csv` has 740 rows and 7 columns, identical to `coconut_clean.csv`. SKILL.md section 2 and README.md are updated to match. Open: phases.md / team plan PDF (raw file name, `market_id`, cleaning wording) and confirm everyone can run `python -m src.data_loader`.
