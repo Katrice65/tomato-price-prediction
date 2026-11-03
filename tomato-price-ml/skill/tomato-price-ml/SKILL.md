@@ -1,6 +1,6 @@
 ---
 name: tomato-price-ml
-description: Project rules for the "Predicting Food Commodity Prices in the Philippines Using Regional and Temporal Features" thesis/project, specifically TOMATO retail prices (WFP data, 740 rows, 10 markets expected, May 2020 - Jun 2026) using Random Forest Regressor and Linear Regression in Python (pandas, scikit-learn, matplotlib/seaborn). Use this skill whenever the user mentions tomato prices, Philippines food prices, WFP/HDX price data, regional or temporal price features, Random Forest vs Linear Regression for prices, or asks for code, EDA, features, evaluation, plots, or report text for this project, even if they do not say "skill" or "tomato" explicitly.
+description: Project rules for the "Predicting Food Commodity Prices in the Philippines Using Regional and Temporal Features" thesis/project, specifically TOMATO retail prices (WFP data, 740 rows, 10 markets, May 2020 - Jun 2026) using Random Forest Regressor and Linear Regression in Python (pandas, scikit-learn, matplotlib/seaborn). Use this skill whenever the user mentions tomato prices, Philippines food prices, WFP/HDX price data, regional or temporal price features, Random Forest vs Linear Regression for prices, or asks for code, EDA, features, evaluation, plots, or report text for this project, even if they do not say "skill" or "tomato" explicitly.
 ---
 
 # Tomato Price Prediction (Philippines) - Project Skill
@@ -12,20 +12,20 @@ This is the second attempt. The first project (coconut) failed: no model beat th
 - Goal: predict monthly retail price of tomato (PHP per KG) by market and date.
 - Algorithms: Linear Regression (interpretable baseline) and Random Forest Regressor. Always also report a naive baseline (last month's price in the same market).
 - Tools: Python, pandas, scikit-learn, matplotlib, seaborn, joblib. No other ML libraries unless the user asks.
-- Raw file: `data/raw/tomato_prices_raw.csv` (never edit it).
+- Raw file: `data/raw/tomato_retail_price_2020_2026.csv` (never edit it).
 - Team: 3 members. Roles, phases and deadline (Nov 15, 2026) are in `docu.md`; step-by-step phase instructions are in `phases.md`.
 - Repo structure is fixed: `data/`, `models/`, `notebooks/`, `reports/`, `skill/`, `src/`, `state/`, `decisions_log.md`, `docu.md`.
 
 ## 2. Dataset facts
-Items marked **(verify)** are expected from the WFP format and the row count, and must be confirmed in `01_eda_A`. Do not state them in the report as verified until the notebook confirms them.
-- 740 rows, May 2020 to Jun 2026 = 74 months. 740 / 74 = 10, so 10 markets x 74 months is expected **(verify)**.
-- Expected: no missing values, no duplicates, no gaps **(verify)**.
-- Expected constant columns to DROP: category, commodity, commodity_id, unit, priceflag, pricetype, currency **(verify)**.
-- `usdprice` is price / FX rate: DROP it (target leakage). `Unnamed:` columns are junk: DROP.
-- Expected usable columns: date, admin1 (region), admin2 (province), market, latitude, longitude, price (target) **(verify)**.
-- `admin1`, `admin2`, `market_id` and `market` are expected to be 1:1 duplicates. Use ONE encoding of region **(verify)**.
+All facts below were verified by `python -m src.data_loader` (Phase 1, see `decisions_log.md` D01-D05).
+- Raw file: 740 rows, 14 columns. 10 markets x 74 months (May 15, 2020 - Jun 15, 2026), one market per region, no gaps. Prices: PHP 18.75 - 213.45 per KG.
+- No missing values, no duplicates, no zero or negative prices.
+- The clean file `data/interim/tomato_clean.csv` has 740 rows and the same 7 columns as `coconut_clean.csv`: `date, admin1, admin2, market, latitude, longitude, price` (target).
+- Removed from the raw file: `usdprice` (price / FX rate, target leakage), the constant columns (category, commodity, commodity_id, unit, pricetype, currency), and `market_id`, `priceflag`, `year`, `month`, `quarter`, `lag_1m`, `lag_2m`. Calendar features and lags are built in `src/features.py` (Phase 3), not taken from the raw file.
+- `admin1`, `admin2` and `market` are 1:1 duplicates (10 values each). Use ONE encoding of region (`market`). `latitude`/`longitude` also identify each market exactly (10 unique pairs).
 - The title mentions "commodity type and category". With one commodity these are constants. State this honestly in the report; the real predictors are region, location and time.
-- Do NOT assume tomato behaves like coconut. Step-like prices, seasonality, trend and jump size must be measured in EDA, not copied from the coconut project.
+- Highest prices: Metro Manila 213.45 (Dec 2024), Ilocos Norte 183.75 (Jan 2025), Masbate 178.75. They are kept; check them in EDA A.
+- Do NOT assume tomato behaves like coconut. Step-like prices, seasonality, trend and jump size must be measured in EDA, not copied from the coconut project. (First look: only 22 of 730 monthly changes are zero; EDA B measures this properly.)
 
 ## 3. Workflow (5 phases, follow in order)
 1. **Phase 1, Clean** -> `src/data_loader.py` -> `data/interim/tomato_clean.csv`
@@ -78,7 +78,7 @@ Items marked **(verify)** are expected from the WFP format and the row count, an
 ## 6. Output format when prompted
 - Code: complete runnable Python, PEP8, docstring on each function, grouped by the workflow phase, with the file path it belongs to as a comment on top.
 - Results: a small markdown table (model | MAE | RMSE | R2) first, then 3-5 sentence interpretation.
-- Report text: Introduction, Data, Methodology, Results, Discussion, Limitations, Conclusion. Limitations must mention the sample size (740 rows), 10 markets only (if verified), price behaviour found in EDA, and no external drivers (weather, typhoons, fuel, transport costs, supply shocks).
+- Report text: Introduction, Data, Methodology, Results, Discussion, Limitations, Conclusion. Limitations must mention the sample size (740 rows), 10 markets only, price behaviour found in EDA, and no external drivers (weather, typhoons, fuel, transport costs, supply shocks).
 - Always state which phase of the workflow the answer belongs to.
 
 ## 7. Optional extensions (only if the user asks)

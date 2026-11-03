@@ -12,12 +12,14 @@ INTERIM_DATA_DIR = DATA_DIR / "interim"
 PROCESSED_DATA_DIR = DATA_DIR / "processed"
 
 # Dataset paths
-RAW_DATA_PATH = (
-    RAW_DATA_DIR / "tomato_retail_prices_2020_2026 - Sheet1.csv"
-)
-
+RAW_DATA_PATH = RAW_DATA_DIR / "tomato_retail_price_2020_2026.csv"
 CLEAN_DATA_PATH = INTERIM_DATA_DIR / "tomato_clean.csv"
 FEATURES_DATA_PATH = PROCESSED_DATA_DIR / "tomato_features.csv"
+
+# Short aliases used in the team plan (phases.md) - same paths as above
+RAW_FILE = RAW_DATA_PATH
+INTERIM_FILE = CLEAN_DATA_PATH
+PROCESSED_FILE = FEATURES_DATA_PATH
 
 # Output directories
 MODELS_DIR = PROJECT_ROOT / "models"
@@ -28,27 +30,48 @@ TABLES_DIR = REPORTS_DIR / "tables"
 # Dataset columns
 DATE_COLUMN = "date"
 TARGET_COLUMN = "price"
-REGION_COLUMN = "market"  # ONE region column only (admin1/admin2/market are 1:1)
+TARGET = TARGET_COLUMN  # alias used in the team plan
+MARKET_COLUMN = "market"
 
-# Columns to remove (columns that do not exist in the file are skipped)
-# usdprice = price / exchange rate (target leakage)
-# market_id = duplicate of market (perfect multicollinearity)
-DROP_COLUMNS = ["usdprice", "market_id"]
+# Markets in the raw file: one per region, each with all 74 months (D02)
+SELECTED_MARKETS = [
+    "Metro Manila",     # National Capital region
+    "Ilocos Norte",     # Region I
+    "Batangas",         # Region IV-A
+    "Masbate",          # Region V
+    "Iloilo",           # Region VI
+    "Cebu",             # Region VII
+    "Eastern Samar",    # Region VIII
+    "Basilan",          # Autonomous region in Muslim Mindanao
+    "Lanao del Norte",  # Region X
+    "Davao del Sur",    # Region XI
+]
+EXPECTED_MONTHS = 74           # May 2020 - Jun 2026
+FIRST_MONTH = "2020-05"
+LAST_MONTH = "2026-06"
+EXPECTED_ROWS = len(SELECTED_MARKETS) * EXPECTED_MONTHS  # 740
 
-# Columns kept after cleaning (expected, checked in EDA A)
-USABLE_COLUMNS = [
+# Columns kept in tomato_clean.csv, in this order (same as coconut_clean.csv, D03).
+# Every other raw column is removed in clean().
+KEEP_COLUMNS = [
     "date", "admin1", "admin2", "market", "latitude", "longitude", "price",
 ]
+
+# Columns that describe the same place (D05): must map 1:1 to market
+REGION_ID_COLUMNS = ["admin1", "admin2"]
+COORDINATE_COLUMNS = ["latitude", "longitude"]
+
+# Columns that must never be in the clean file (target leakage)
+DROP_COLUMNS = ["usdprice"]
 
 # Columns used for sorting
 SORT_COLUMNS = ["market", "date"]
 
-# Split and modelling (used from Phase 3 onward)
+# Modelling settings (used from Phase 3 onward)
 RANDOM_STATE = 42
-TEST_START = "2025-07-01"  # proposed; confirm at the Nov 7 meeting
-N_SPLITS = 5               # TimeSeriesSplit folds, training set only
-LAGS = [1, 3]              # add 12 only if EDA C supports it
-ROLL_WINDOW = 3
+N_SPLITS = 5  # TimeSeriesSplit folds, training set only
+# PROVISIONAL (team plan). Final split is decided at the Nov 7 gate (D09).
+TEST_START = "2025-07-01"
 
 # Plots
 DPI = 150

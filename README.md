@@ -31,9 +31,9 @@ Python packages (`requirements.txt`):
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate'
-python -m src.data_loader        # creates data/interim/tomato_clean.csv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+python -m src.data_loader        # creates data/interim/tomato_clean.csv
 ```
 
 ---
@@ -51,11 +51,11 @@ data/raw     data/interim        market, calendar) evaluate)        saved models
 
 | Folder / file | Role |
 |---|---|
-| `data/raw/` | untouched HDX file. Never edit. |
-| `data/interim/` | cleaned tomato-only csv |
+| `data/raw/` | untouched file `tomato_retail_price_2020_2026.csv` (14 columns). Never edit. |
+| `data/interim/` | `tomato_clean.csv`: 740 rows, 7 columns (see below) |
 | `data/processed/` | model-ready feature table |
 | `src/config.py` | all paths and constants (`random_state=42`, test months) |
-| `src/data_loader.py` | inspect + clean |
+| `src/data_loader.py` | inspect, clean, validate |
 | `src/features.py` | build features (past data only) |
 | `src/models.py` | chronological split, train, evaluate, save |
 | `notebooks/` | `01_eda`, `02_features`, `03_modeling`, `04_results` (exploration and presentation only) |
@@ -64,6 +64,21 @@ data/raw     data/interim        market, calendar) evaluate)        saved models
 | `skill/tomato-price-ml/SKILL.md` | project rules for Claude |
 
 Rule: logic lives in `src/`, notebooks only import and show it.
+
+### Clean data columns
+
+`tomato_clean.csv` has the same 7 columns as the coconut project's `coconut_clean.csv`:
+
+| Column | Meaning |
+|---|---|
+| `date` | 15th of each month, May 2020 to Jun 2026 (74 months) |
+| `admin1` | region |
+| `admin2` | province |
+| `market` | market name (10 markets, one per region) |
+| `latitude`, `longitude` | market location |
+| `price` | retail tomato price, PHP/kg (target) |
+
+Calendar features (year, month, t_index) and lags are built from these in `src/features.py`.
 
 ---
 
