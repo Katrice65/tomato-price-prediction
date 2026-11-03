@@ -14,8 +14,6 @@ Numbers re-checked on 3 Nov 2026 with `python -m src.data_loader` on the real ra
 
 **Output:** `data/interim/tomato_clean.csv`
 
-**Note:** the team plan PDF (phases.md) still says `tomato_prices_raw.csv`; update it to the name above.
-
 ---
 
 ## D02 – Market Selection
@@ -129,4 +127,4 @@ Also checked: columns equal `KEEP_COLUMNS`, no `usdprice`, `admin1`/`admin2` 1:1
 
 ## Status of Phase 1
 
-Cleaning and validation are complete: `data/interim/tomato_clean.csv` has 740 rows and 7 columns, identical to `coconut_clean.csv`. SKILL.md section 2 and README.md are updated to match. Open: phases.md / team plan PDF (raw file name, `market_id`, cleaning wording) and confirm everyone can run `python -m src.data_loader`.
+Cleaning and validation are complete: `data/interim/tomato_clean.csv` has 740 rows and 7 columns. SKILL.md section 2 and README.md are updated to match. Open: phases.md / team plan PDF (raw file name, `market_id`, cleaning wording) and confirm everyone can run `python -m src.data_loader`.
