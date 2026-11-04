@@ -129,34 +129,30 @@ Also checked: columns equal `KEEP_COLUMNS`, no `usdprice`, `admin1`/`admin2` 1:1
 **Decision:** `TEST_START = "2025-07-01"` (test 2025-07 to 2026-06) is a placeholder. The final split and `price_lag12` are decided at the Nov 7 gate after EDA C, and never changed after seeing test results.
 
 ---
-## D10 – Partial Years Compared Like-for-Like
+## D10 – EDA C: Time Patterns and Naive Baseline
 
-**Decision:** 2020 (8 mo., May to Dec) and 2026 (6 mo., Jan to Jun) are labelled as partial and are not compared directly with full years. Comparisons use the same calendar months: Jan to Jun (2021 to 2026), Jul to Dec (2020 to 2025) and May to Jun (2020 to 2026).
+**Decision:** Treat seasonality as present and propose `price_lag12` as a candidate feature. The yes/no is decided at the Nov 7 gate using validation results inside the training period only, never the test set (D09). The naive MAE of PHP 12.398/kg is the number all models must beat. The split was not changed because of any test-period result below.
 
-**Reason:** Jul to Dec is higher than Jan to Jun in all five complete years (2021 to 2025), so a mean that lacks Jan to Apr or Jul to Dec is biased by the calendar alone.
+**Seasonality (training period, price minus market-year mean):** highest in January (+PHP 21.28/kg) and December (+19.96), lowest in April (-16.80). The year x month heatmap shows average prices also differ across years ([name the high/low years from the heatmap]).
 
-**Where:** `notebooks/01_eda_A_data_check_and_trends.ipynb` (Part 3), `reports/tables/a_yearly_mean.csv`, `reports/figures/a_yearly_mean.png`.
+**Autocorrelation (pooled over 10 markets, lags in months):** lag 1 = 0.747, lag 2 = 0.406, lag 3 = 0.194, lag 6 = 0.099, lag 12 = 0.401. The rise at lag 12 after the dip at lag 6 is consistent with a yearly pattern, though part of it may come from the upward price trend found in EDA B. Per-market values: `c_lag_correlation.csv`.
 
+**Month-to-month change:** 730 valid changes: 355 increases, 353 decreases, 22 unchanged (3.0%). Mean absolute change PHP 14.37/kg, median 9.00, largest 151.87.
+
+**Naive baseline ("price = last month's price, same market"):** test 2025-07 to 2026-06, 120 rows. MAE 12.398, RMSE 18.185, R² 0.520. This is lower than the whole-period mean absolute change of 14.37.
+
+**Range check:** no test row exceeds its market's training maximum; all 10 test maxima are below their training maxima. The Dec 2024 – Jan 2025 spikes (D07) raised the training maxima.
+
+**Feature proposal:**
+- Add month features (form decided in Phase 3) because of the Dec–Jan / April pattern.
+- Test `price_lag12` as a candidate. Cost: first 12 months per market lost, training rows 590 -> 500 (test stays 120).
+- Redundancy plan: month features and `price_lag12` overlap in seasonal information. Compare (a) month only, (b) lag12 only, (c) both, on validation, and keep the simplest set that is not worse.
+- Retain `price_lag12` only if it lowers validation error and the team approves at the Nov 7 gate.
+
+**Files:** `notebooks/01_eda_C_time_patterns_and_baseline.ipynb`; figures c_seasonality.png, c_year_month_heatmap.png, c_lag_correlation.png, c_change_distribution.png in `reports/figures/`; tables c_seasonality.csv, c_lag_correlation.csv, c_monthly_changes.csv, c_change_summary.csv, c_naive_baseline.csv, c_range_check.csv in `reports/tables/`.
+
+**Status:** EDA C complete. Final split dates and `price_lag12` decision pending the Nov 7 gate.
 ---
-
-## D11 – Jump and Crash Definition
-
-**Decision:** A jump or crash is a month-on-month % change in the all-market mean beyond +/- 2 standard deviations of all such changes (threshold +/- 35.2%). Result: 3 jumps (Nov 2020, Jul 2024, Nov 2024) and 1 crash (Feb 2025).
-
-**Reason:** A simple, repeatable rule based on the data's own volatility (SD of monthly change = 17.6%). The 2 SD cut-off is a team choice and is set in Part 6 of the notebook. Member C's per-market jump counts should state whether they use the same rule.
-
-**Where:** `notebooks/01_eda_A_data_check_and_trends.ipynb` (Part 6), `reports/tables/a_trend_summary.csv`.
-
----
-
-## D12 – Seasonality Passed to EDA C
-
-**Decision:** No seasonal feature or `price_lag12` is added on EDA A evidence alone. Member C tests seasonality per market before the Nov 7 gate (see D09).
-
-**Reason:** Jul to Dec was above Jan to Jun in 5 of 5 complete years, but this uses only the all-market mean and 5 years.
-
-**Where:** `notebooks/01_eda_A_data_check_and_trends.ipynb` (Part 3); carried to `01_eda_C_*.ipynb`.
-
 ## Status of Phase 1
 
 Cleaning and validation are complete: `data/interim/tomato_clean.csv` has 740 rows and 7 columns. SKILL.md section 2 and README.md are updated to match. Open: phases.md / team plan PDF (raw file name, `market_id`, cleaning wording) and confirm everyone can run `python -m src.data_loader`.
