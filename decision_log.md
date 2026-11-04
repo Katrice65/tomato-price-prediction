@@ -167,7 +167,7 @@ Also checked: columns equal `KEEP_COLUMNS`, no `usdprice`, `admin1`/`admin2` 1:1
 
 Keep the simplest set that is not worse. This is decided together with the month vs `price_lag12` comparison (D10). No winner is chosen here.
 
-**Where:** `src/features.py` (`add_time_features`, `check_t_index_redundancy`); `notebooks/02_features.ipynb` Part 1.
+**Where:** `src/features.py` (`add_time_features`, `check_t_index_redundancy`); `notebooks/02_features.ipynb` The Part 1.
 
 ---
 ---
