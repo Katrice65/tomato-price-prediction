@@ -171,6 +171,46 @@ Keep the simplest set that is not worse. This is decided together with the month
 
 ---
 ---
+## D11 – EDA B: Tomato Prices Are Not Step-Like
+
+**Decision:** Treat tomato prices as changing every month. Do not copy the coconut "step-like prices" conclusion (SKILL.md section 5).
+
+**Verified (EDA B, Part 3):** 22 of 730 month-to-month changes (3.0%) are exactly zero. Cebu, Ilocos Norte, Iloilo and Metro Manila never repeat a price; Basilan repeats most (11 months, 15.1%, median change PHP 3.12/kg). Median absolute change PHP 9.00/kg, mean 14.37. For six of ten markets the largest one-month move is a drop in Feb 2025 (Ilocos Norte -151.87).
+
+**Where:** `notebooks/01_eda_B_regional_differences.ipynb` (Part 3), `reports/tables/b_step_behaviour.csv`, `reports/figures/b_step_behaviour.png`.
+
+---
+## D12 – EDA B: Market Is the Region Feature; Lat/Lon Not Used With It
+
+**Decision:** `market` (one-hot) is the region feature. Latitude and longitude are not used together with it (supports D05).
+
+**Reason:** Market medians run from PHP 51.26 (Ilocos Norte) to 96.76 (Basilan), a gap of about 45.5; CV from 0.19 (Basilan) to 0.57 (Ilocos Norte). So market identity carries information. Location does not explain the level: Spearman -0.01 (latitude) and -0.21 (longitude) against mean price, n = 10, so "no evidence", not "proven no effect". Lat/lon identify each market exactly, so they only repeat it.
+
+**Also measured (no decision, for Phase 3 and the report):** rank stability between consecutive years averages 0.65 (0.39 to 0.89; 2020 and 2026 are partial years); trend is positive in all 10 markets, mean +PHP 6.33/kg per year, 9 of 10 significant at 5% (Ilocos Norte +2.54, p = 0.29). The p-values are optimistic because prices are autocorrelated (lag 1 = 0.747, D10).
+
+**Where:** `notebooks/01_eda_B_regional_differences.ipynb` (Parts 1, 4, 5, 6), `reports/tables/b_market_summary.csv`, `b_rank_by_year.csv`, `b_rank_spearman.csv`, `b_trend_per_market.csv`, `reports/figures/b_boxplot_by_market.png`, `b_location_vs_price.png`, `b_trend_per_market.png`.
+
+---
+## D13 – Phase 3: Region Encoding (Member B)
+
+**Decision:** `add_region_features()` drops `admin1` and `admin2` and keeps `market`, `latitude`, `longitude`. `market` is one-hot encoded inside the model Pipeline (training rows only). Latitude/longitude are not used in any model that has the market one-hot.
+
+**Reason:** `admin1`, `admin2` and `market` are 1:1 (D05); coordinates give one unique pair per market (10 pairs, D04), so they repeat the market. EDA B found no relation between location and price level (D12). The function stops with an error if a market has more than one lat/lon pair.
+
+**Where:** `add_region_features()` in `src/features.py`; `notebooks/02_features.ipynb` Part 2.
+
+---
+## D14 – Phase 3: National Features (Member B)
+
+**Decision:** `add_national_features()` adds `national_lag1` (mean over markets of `price_lag1` in the same month) and `gap_national` (`price_lag1` minus `national_lag1`). It needs `price_lag1`, so `build_features()` calls `add_lag_features()` first.
+
+**Reason:** the 10 markets move together (the Aug 2024 - Feb 2025 spike, EDA A and D07) and differ in level by up to about PHP 45.5/kg (EDA B), so last month's national average and a market's distance from it are usable signals. Only previous-month prices are used, so the current price is never a feature.
+
+**Note:** `gap_national = price_lag1 - national_lag1`, so the three are collinear. Linear Regression should not use all three together; compare feature sets in Phase 4 and log the choice.
+
+**Where:** `add_national_features()` in `src/features.py`; leakage checks in `notebooks/02_features.ipynb` Part 2c.
+
+---
 ## Status of Phase 1
 
 Cleaning and validation are complete: `data/interim/tomato_clean.csv` has 740 rows and 7 columns. SKILL.md section 2 and README.md are updated to match. Open: phases.md / team plan PDF (raw file name, `market_id`, cleaning wording) and confirm everyone can run `python -m src.data_loader`.
@@ -182,3 +222,10 @@ Cleaning and validation are complete: `data/interim/tomato_clean.csv` has 740 ro
 ## Status of Phase 3, Member A
 
 add_time_features() and the t_index redundancy check are written (D11). Open: run them on tomato_clean.csv, fill in the printed values in D11, and complete notebooks/02_features.ipynb Part 1.
+## Status of Phase 2, EDA B
+
+`01_eda_B_regional_differences.ipynb` is complete: 15 of 15 checks pass, 4 figures in `reports/figures/` and 5 tables in `reports/tables/`. Decisions D11 and D12 logged. Awaiting review by Member C (review policy). Open: the "[name the high/low years from the heatmap]" placeholder in D10 (EDA C) is still unfilled.
+
+## Status of Phase 3, Member B
+
+`add_region_features()` and `add_national_features()` are in `src/features.py` and passed tests on a synthetic 10 x 74 table (national_lag1 matches an independent rebuild, gaps sum to 0 per month, changing a current price does not change its row, 710 rows remain after dropping NaN). `02_features.ipynb` Part 2 is written but has not been run on the real clean file yet. D13 and D14 logged. Open: `config.py` feature lists need the Phase 3 update (Member A).
