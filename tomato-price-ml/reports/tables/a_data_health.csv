@@ -1,0 +1,16 @@
+check,passed
+Row count is 740,True
+"Column count is 7 (date, admin1, admin2, market, latitude, longitude, price)",True
+No missing values,True
+No fully duplicated rows,True
+"No duplicated (market, month) pairs",True
+No constant columns,True
+All prices > 0,True
+date parsed as datetime,True
+Every date falls on the 15th,True
+10 markets,True
+74 distinct months (May 2020 to Jun 2026),True
+Month-by-market grid complete (every cell = 1),True
+"admin1, admin2, market are 1:1 duplicates",True
+latitude/longitude identify each market (10 unique pairs),True
+Price range inside PHP 18.75 to 213.45,True

@@ -109,6 +109,7 @@ Also checked: columns equal `KEEP_COLUMNS`, no `usdprice`, `admin1`/`admin2` 1:1
 
 **Verified:** Highest values are Metro Manila 213.45 (Dec 2024), Ilocos Norte 183.75 (Jan 2025), Masbate 178.75 (Aug and Dec 2024). In the raw file `priceflag` was 730 `actual` and 10 `actual,aggregate` (averaged), all Metro Manila. The column is not in the clean file (D03), so the averaged rows can no longer be identified there.
 
+**EDA A result:** All six top prices fall between Aug 2024 and Jan 2025. In each case the other nine markets were also 34% to 59% above their own +/- 3 month level, so these are part of a market-wide spike, not entry errors. Ilocos Norte Jan 2025 is the most market-specific (+160% against its own neighbours, +50% for the others, from a low base of 70.6). All are kept. Where: `notebooks/01_eda_A_data_check_and_trends.ipynb` (Part 6), `reports/tables/a_top_price_check.csv`.
 ---
 
 ## D08 – Shared Configuration
@@ -128,7 +129,38 @@ Also checked: columns equal `KEEP_COLUMNS`, no `usdprice`, `admin1`/`admin2` 1:1
 **Decision:** `TEST_START = "2025-07-01"` (test 2025-07 to 2026-06) is a placeholder. The final split and `price_lag12` are decided at the Nov 7 gate after EDA C, and never changed after seeing test results.
 
 ---
+## D10 – Partial Years Compared Like-for-Like
+
+**Decision:** 2020 (8 mo., May to Dec) and 2026 (6 mo., Jan to Jun) are labelled as partial and are not compared directly with full years. Comparisons use the same calendar months: Jan to Jun (2021 to 2026), Jul to Dec (2020 to 2025) and May to Jun (2020 to 2026).
+
+**Reason:** Jul to Dec is higher than Jan to Jun in all five complete years (2021 to 2025), so a mean that lacks Jan to Apr or Jul to Dec is biased by the calendar alone.
+
+**Where:** `notebooks/01_eda_A_data_check_and_trends.ipynb` (Part 3), `reports/tables/a_yearly_mean.csv`, `reports/figures/a_yearly_mean.png`.
+
+---
+
+## D11 – Jump and Crash Definition
+
+**Decision:** A jump or crash is a month-on-month % change in the all-market mean beyond +/- 2 standard deviations of all such changes (threshold +/- 35.2%). Result: 3 jumps (Nov 2020, Jul 2024, Nov 2024) and 1 crash (Feb 2025).
+
+**Reason:** A simple, repeatable rule based on the data's own volatility (SD of monthly change = 17.6%). The 2 SD cut-off is a team choice and is set in Part 6 of the notebook. Member C's per-market jump counts should state whether they use the same rule.
+
+**Where:** `notebooks/01_eda_A_data_check_and_trends.ipynb` (Part 6), `reports/tables/a_trend_summary.csv`.
+
+---
+
+## D12 – Seasonality Passed to EDA C
+
+**Decision:** No seasonal feature or `price_lag12` is added on EDA A evidence alone. Member C tests seasonality per market before the Nov 7 gate (see D09).
+
+**Reason:** Jul to Dec was above Jan to Jun in 5 of 5 complete years, but this uses only the all-market mean and 5 years.
+
+**Where:** `notebooks/01_eda_A_data_check_and_trends.ipynb` (Part 3); carried to `01_eda_C_*.ipynb`.
 
 ## Status of Phase 1
 
 Cleaning and validation are complete: `data/interim/tomato_clean.csv` has 740 rows and 7 columns. SKILL.md section 2 and README.md are updated to match. Open: phases.md / team plan PDF (raw file name, `market_id`, cleaning wording) and confirm everyone can run `python -m src.data_loader`.
+
+## Status of Phase 2, EDA A
+
+`01_eda_A_data_check_and_trends.ipynb` is complete: 15 of 15 health checks pass, 6 figures in `reports/figures/` and 5 tables in `reports/tables/`. All-market mean rose from PHP 53.71 (May 2020) to 83.01 (Jun 2026), +54.5%, with a minimum of 46.25 (Apr 2021) and a maximum of 160.86 (Jan 2025).

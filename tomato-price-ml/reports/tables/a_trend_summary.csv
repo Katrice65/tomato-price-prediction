@@ -1,0 +1,16 @@
+metric,date,value
+Start (all-market mean),May 2020,53.71
+End (all-market mean),Jun 2026,83.006
+Change start to end (PHP/kg),,29.296
+Change start to end (%),,54.54477750884379
+Linear trend (PHP/kg per year),,6.333599249158593
+R2 of linear trend,,0.23206493572758505
+Minimum all-market mean (PHP/kg),Apr 2021,46.248999999999995
+Maximum all-market mean (PHP/kg),Jan 2025,160.85899999999998
+Max minus min (PHP/kg),,114.60999999999999
+Std of month-on-month change (%),,17.622380212328085
+"Jump / crash threshold (+/- %, 2 SD)",,35.24476042465617
+Number of jumps,,3.0
+Number of crashes,,1.0
+Largest monthly rise (%),Jul 2024,52.22914009951738
+Largest monthly fall (%),Feb 2025,-40.00024866497988
