@@ -1,0 +1,11 @@
+market,train_max_price,test_max_price,test_rows_above_train_max,total_test_rows
+Metro Manila,213.45,152.08,0,12
+Ilocos Norte,183.75,105.0,0,12
+Batangas,175.0,137.5,0,12
+Masbate,178.75,158.75,0,12
+Iloilo,173.0,138.75,0,12
+Cebu,163.75,150.75,0,12
+Eastern Samar,164.13,132.88,0,12
+Basilan,150.71,117.14,0,12
+Lanao del Norte,126.75,115.0,0,12
+Davao del Sur,159.5,98.75,0,12
