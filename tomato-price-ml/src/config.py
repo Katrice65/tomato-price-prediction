@@ -7,6 +7,16 @@ teammates' files (features.py, lr_model.py, rf_model.py, evaluate.py) importable
 from datetime import date, timedelta
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[1]
+CLEAN_CSV = ROOT / "data" / "interim" / "tomato_clean.csv"
+START_YEAR = 2020
+START_MONTH = 5  # t_index = 0 at 2020-05
+RANDOM_STATE = 42
+
+# Two proposed time-feature sets (decision to be logged)
+TIME_SET_A = ["year", "month", "month_sin", "month_cos", "t_index"]
+TIME_SET_B = ["month_sin", "month_cos", "t_index"]
+
 # ---- Project directory -------------------------------------------------------
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
@@ -132,3 +142,4 @@ def ensure_dirs():
         TABLES_DIR,
     ):
         folder.mkdir(parents=True, exist_ok=True)
+

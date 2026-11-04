@@ -152,6 +152,24 @@ Also checked: columns equal `KEEP_COLUMNS`, no `usdprice`, `admin1`/`admin2` 1:1
 **Files:** `notebooks/01_eda_C_time_patterns_and_baseline.ipynb`; figures c_seasonality.png, c_year_month_heatmap.png, c_lag_correlation.png, c_change_distribution.png in `reports/figures/`; tables c_seasonality.csv, c_lag_correlation.csv, c_monthly_changes.csv, c_change_summary.csv, c_naive_baseline.csv, c_range_check.csv in `reports/tables/`.
 
 **Status:** EDA C complete. Final split dates and `price_lag12` decision pending the Nov 7 gate.
+
+## D11 – Time Features and t_index Redundancy (Phase 3, Member A)
+
+**Decision:** Build `year`, `month`, `month_sin`, `month_cos` and `t_index` in `add_time_features()`. `t_index` = months since `BASE_MONTH` (2020-05), range 0–73 on the clean file.
+
+**Verified:** `t_index = 12*(year-2020) + (month-5)` holds exactly (`identity_holds = True`, all 740 rows). Regression `t_index ~ year + month` gives R² = 1.0, coefficient for year 12.0, coefficient for month 1.0, intercept -24245 (printed values differ from these only by floating-point noise, about 1e-12). `t_index` runs 0 to 73.
+
+**Why it matters:** `year`, `month` and `t_index` are perfectly collinear. This makes Linear Regression coefficients unreliable. Random Forest is not hurt.
+
+**Feature sets for Phase 4 (compared on validation inside the training period only, never on test, D09):**
+- Set A: `year`, `month`, `month_sin`, `month_cos`, `t_index`
+- Set B: `month_sin`, `month_cos`, `t_index` (no `year` / `month`)
+
+Keep the simplest set that is not worse. This is decided together with the month vs `price_lag12` comparison (D10). No winner is chosen here.
+
+**Where:** `src/features.py` (`add_time_features`, `check_t_index_redundancy`); `notebooks/02_features.ipynb` Part 1.
+
+---
 ---
 ## Status of Phase 1
 
@@ -160,3 +178,7 @@ Cleaning and validation are complete: `data/interim/tomato_clean.csv` has 740 ro
 ## Status of Phase 2, EDA A
 
 `01_eda_A_data_check_and_trends.ipynb` is complete: 15 of 15 health checks pass, 6 figures in `reports/figures/` and 5 tables in `reports/tables/`. All-market mean rose from PHP 53.71 (May 2020) to 83.01 (Jun 2026), +54.5%, with a minimum of 46.25 (Apr 2021) and a maximum of 160.86 (Jan 2025).
+
+## Status of Phase 3, Member A
+
+add_time_features() and the t_index redundancy check are written (D11). Open: run them on tomato_clean.csv, fill in the printed values in D11, and complete notebooks/02_features.ipynb Part 1.
