@@ -1,0 +1,2 @@
+selected_lr,rf_standard_max_depth,rf_standard_min_samples_leaf,rf_residual_max_depth,rf_residual_min_samples_leaf,hybrid_weight_naive,hybrid_weight_best_lr,training_rows,test_rows
+LR_no_year_month,5,5,3,5,0.5,0.5,590,120

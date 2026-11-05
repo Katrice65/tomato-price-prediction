@@ -1,24 +1,24 @@
 feature,coefficient
-num__year,4.035472240176955
-num__month,-0.411666862330033
-num__month_sin,-4.545195449069742
-num__month_cos,5.770087294686281
-num__t_index,4.1148573829151385
-num__price_lag1,-4.352854327378257
-num__price_lag2,-7.213697419260473
-num__price_lag3,0.5474163099584964
-num__price_roll3_mean,-4.253604152618358
-num__dev_roll3,-1.140094761511717
-num__momentum,3.987952351489038
-num__national_lag1,-3.1455183598940732
-num__gap_national,-3.0343935556317483
-cat__market_Basilan,8.561390191713175
-cat__market_Batangas,5.45092500659503
-cat__market_Cebu,1.9186574349972991
-cat__market_Davao del Sur,-15.370674588019211
-cat__market_Eastern Samar,0.6112964264311967
-cat__market_Ilocos Norte,-11.420365195260567
-cat__market_Iloilo,3.211263249236983
-cat__market_Lanao del Norte,-4.959554425609262
-cat__market_Masbate,9.809073292974192
-cat__market_Metro Manila,2.187988606941169
+num__year,4.035472240176959
+num__month,-0.4116668623300459
+num__month_sin,-4.545195449069764
+num__month_cos,5.770087294686297
+num__t_index,4.114857382915133
+num__price_lag1,-4.352854327378261
+num__price_lag2,-7.213697419260472
+num__price_lag3,0.5474163099585027
+num__price_roll3_mean,-4.253604152618359
+num__dev_roll3,-1.1400947615117165
+num__momentum,3.987952351489036
+num__national_lag1,-3.1455183598940772
+num__gap_national,-3.0343935556317465
+cat__market_Basilan,8.561390191713178
+cat__market_Batangas,5.450925006595036
+cat__market_Cebu,1.9186574349973067
+cat__market_Davao del Sur,-15.370674588019215
+cat__market_Eastern Samar,0.6112964264311942
+cat__market_Ilocos Norte,-11.420365195260588
+cat__market_Iloilo,3.211263249236981
+cat__market_Lanao del Norte,-4.959554425609268
+cat__market_Masbate,9.809073292974201
+cat__market_Metro Manila,2.187988606941167

@@ -1,3 +1,2 @@
-model,MAE,RMSE,R2
-naive (last month),12.397,18.185,0.52
-rf_standard,13.644,18.345,0.511
+Model,MAE,RMSE,R2,Beats naive?
+RF Standard,13.643955785416741,18.34541508628778,0.5111737792797457,no
