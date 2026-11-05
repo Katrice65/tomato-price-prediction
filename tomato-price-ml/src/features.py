@@ -181,3 +181,31 @@ def check_t_index_redundancy(df):
         "intercept": float(model.intercept_),
         "identity_holds": bool((identity == df["t_index"]).all()),
     }
+
+
+
+def build_features(df):
+    """
+    Build and save the complete tomato feature dataset.
+
+    Processing order:
+    lag -> region -> national -> time -> drop NaN -> save.
+    """
+
+    result = add_lag_features(df)
+    result = add_region_features(result)
+    result = add_national_features(result)
+    result = add_time_features(result)
+
+    # Remove rows with unavailable historical features
+    result = result.dropna().reset_index(drop=True)
+
+    # Keep the agreed output columns
+    result = result[config.OUTPUT_COLUMNS].copy()
+
+    # Save the feature dataset
+    config.ensure_dirs()
+    result.to_csv(config.FEATURES_DATA_PATH, index=False)
+
+    return result
+
