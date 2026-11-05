@@ -1,0 +1,11 @@
+market,train_max,test_max,max_pred_Naive (last month),max_pred_Linear Regression,max_pred_Linear Regression (no year/month)
+Basilan,150.71,117.14,117.14,125.792,126.079
+Batangas,175.0,137.5,137.5,143.291,142.848
+Cebu,163.75,150.75,150.75,140.618,139.963
+Davao del Sur,159.5,98.75,98.75,109.089,108.379
+Eastern Samar,164.13,132.88,132.88,130.046,129.435
+Ilocos Norte,183.75,105.0,105.0,116.813,117.291
+Iloilo,173.0,138.75,138.75,135.133,134.536
+Lanao del Norte,126.75,115.0,115.0,126.082,125.365
+Masbate,178.75,158.75,158.75,146.304,145.752
+Metro Manila,213.45,152.08,152.08,148.128,147.793
