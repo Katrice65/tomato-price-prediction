@@ -110,6 +110,7 @@ Also checked: columns equal `KEEP_COLUMNS`, no `usdprice`, `admin1`/`admin2` 1:1
 **Verified:** Highest values are Metro Manila 213.45 (Dec 2024), Ilocos Norte 183.75 (Jan 2025), Masbate 178.75 (Aug and Dec 2024). In the raw file `priceflag` was 730 `actual` and 10 `actual,aggregate` (averaged), all Metro Manila. The column is not in the clean file (D03), so the averaged rows can no longer be identified there.
 
 **EDA A result:** All six top prices fall between Aug 2024 and Jan 2025. In each case the other nine markets were also 34% to 59% above their own +/- 3 month level, so these are part of a market-wide spike, not entry errors. Ilocos Norte Jan 2025 is the most market-specific (+160% against its own neighbours, +50% for the others, from a low base of 70.6). All are kept. Where: `notebooks/01_eda_A_data_check_and_trends.ipynb` (Part 6), `reports/tables/a_top_price_check.csv`.
+
 ---
 
 ## D08 – Shared Configuration
@@ -129,6 +130,7 @@ Also checked: columns equal `KEEP_COLUMNS`, no `usdprice`, `admin1`/`admin2` 1:1
 **Decision:** `TEST_START = "2025-07-01"` (test 2025-07 to 2026-06) is a placeholder. The final split and `price_lag12` are decided at the Nov 7 gate after EDA C, and never changed after seeing test results.
 
 ---
+
 ## D10 – EDA C: Time Patterns and Naive Baseline
 
 **Decision:** Treat seasonality as present and propose `price_lag12` as a candidate feature. The yes/no is decided at the Nov 7 gate using validation results inside the training period only, never the test set (D09). The naive MAE of PHP 12.398/kg is the number all models must beat. The split was not changed because of any test-period result below.
@@ -152,7 +154,9 @@ Also checked: columns equal `KEEP_COLUMNS`, no `usdprice`, `admin1`/`admin2` 1:1
 **Files:** `notebooks/01_eda_C_time_patterns_and_baseline.ipynb`; figures c_seasonality.png, c_year_month_heatmap.png, c_lag_correlation.png, c_change_distribution.png in `reports/figures/`; tables c_seasonality.csv, c_lag_correlation.csv, c_monthly_changes.csv, c_change_summary.csv, c_naive_baseline.csv, c_range_check.csv in `reports/tables/`.
 
 **Status:** EDA C complete. Final split dates and `price_lag12` decision pending the Nov 7 gate.
+
 ---
+
 ## D11 – EDA B: Tomato Prices Are Not Step-Like
 
 **Decision:** Treat tomato prices as changing every month. Do not copy the coconut "step-like prices" conclusion (SKILL.md section 5).
@@ -162,6 +166,7 @@ Also checked: columns equal `KEEP_COLUMNS`, no `usdprice`, `admin1`/`admin2` 1:1
 **Where:** `notebooks/01_eda_B_regional_differences.ipynb` (Part 3), `reports/tables/b_step_behaviour.csv`, `reports/figures/b_step_behaviour.png`.
 
 ---
+
 ## D12 – EDA B: Market Is the Region Feature; Lat/Lon Not Used With It
 
 **Decision:** `market` (one-hot) is the region feature. Latitude and longitude are not used together with it (supports D05).
@@ -173,6 +178,7 @@ Also checked: columns equal `KEEP_COLUMNS`, no `usdprice`, `admin1`/`admin2` 1:1
 **Where:** `notebooks/01_eda_B_regional_differences.ipynb` (Parts 1, 4, 5, 6), `reports/tables/b_market_summary.csv`, `b_rank_by_year.csv`, `b_rank_spearman.csv`, `b_trend_per_market.csv`, `reports/figures/b_boxplot_by_market.png`, `b_location_vs_price.png`, `b_trend_per_market.png`.
 
 ---
+
 ## D13 – Phase 3: Region Encoding (Member B)
 
 **Decision:** `add_region_features()` drops `admin1` and `admin2` and keeps `market`, `latitude`, `longitude`. `market` is one-hot encoded inside the model Pipeline (training rows only). Latitude/longitude are not used in any model that has the market one-hot.
@@ -182,6 +188,7 @@ Also checked: columns equal `KEEP_COLUMNS`, no `usdprice`, `admin1`/`admin2` 1:1
 **Where:** `add_region_features()` in `src/features.py`; `notebooks/02_features.ipynb` Part 2.
 
 ---
+
 ## D14 – Phase 3: National Features (Member B)
 
 **Decision:** `add_national_features()` adds `national_lag1` (mean over markets of `price_lag1` in the same month) and `gap_national` (`price_lag1` minus `national_lag1`). It needs `price_lag1`, so `build_features()` calls `add_lag_features()` first.
@@ -193,6 +200,27 @@ Also checked: columns equal `KEEP_COLUMNS`, no `usdprice`, `admin1`/`admin2` 1:1
 **Where:** `add_national_features()` in `src/features.py`; leakage checks in `notebooks/02_features.ipynb` Part 2c.
 
 ---
+
+## D15 – Phase 3: Time Features and t_index Redundancy (Member A)
+
+**Decision:** `add_time_features()` builds `year`, `month`, `month_sin`, `month_cos` and `t_index` from `date` only. `t_index` = months since `BASE_MONTH` (2020-05): 0 for 2020-05, 73 for 2026-06 on the clean file (3 to 73 in the final feature file after the first 3 months per market are dropped).
+
+**Verified (real clean file, 740 rows):** `t_index = 12*(year-2020) + (month-5)` holds exactly (`identity_holds = True`). Regression `t_index ~ year + month` gives R² = 1.0, coefficient for year 12, for month 1, intercept -24245 (printed values differ only by floating-point noise, about 1e-12).
+
+**Why it matters:** `year`, `month` and `t_index` are perfectly collinear, so Linear Regression coefficients on all three are unreliable. Random Forest is not hurt.
+
+**Feature sets for Phase 4 (compared on validation data inside the training period only, never on test, D09):**
+- Set A: `year`, `month`, `month_sin`, `month_cos`, `t_index` (`TIME_FEATURES_A`)
+- Set B: `month_sin`, `month_cos`, `t_index`, no `year` / `month` (`TIME_FEATURES_B`)
+
+Keep the simplest set that is not worse. This is decided together with the month vs `price_lag12` comparison (D10). No winner is chosen here; Set A is only the provisional default in `NUMERIC_FEATURES`.
+
+**Config update (handoff from Member B):** `src/config.py` feature lists updated to the Phase 3 plan. `latitude` and `longitude` are removed from `NUMERIC_FEATURES` (they repeat the market one-hot, D13); `price_lag2`, `dev_roll3`, `momentum`, `national_lag1` and `gap_national` are added. `OUTPUT_COLUMNS` now has 18 columns and still keeps latitude/longitude in the table for models without the market one-hot. New lists: `TIME_FEATURES_A`, `TIME_FEATURES_B`, `LAG_FEATURES`, `NATIONAL_FEATURES`.
+
+**Where:** `add_time_features()` and `check_t_index_redundancy()` in `src/features.py`; `TIME_FEATURES_*` and the feature lists in `src/config.py`; `notebooks/02_features.ipynb` Part 1.
+
+---
+
 ## Status of Phase 1
 
 Cleaning and validation are complete: `data/interim/tomato_clean.csv` has 740 rows and 7 columns. SKILL.md section 2 and README.md are updated to match. Open: phases.md / team plan PDF (raw file name, `market_id`, cleaning wording) and confirm everyone can run `python -m src.data_loader`.
@@ -207,4 +235,8 @@ Cleaning and validation are complete: `data/interim/tomato_clean.csv` has 740 ro
 
 ## Status of Phase 3, Member B
 
-`add_region_features()` and `add_national_features()` are in `src/features.py` and passed tests on a synthetic 10 x 74 table (national_lag1 matches an independent rebuild, gaps sum to 0 per month, changing a current price does not change its row, 710 rows remain after dropping NaN). `02_features.ipynb` Part 2 is written but has not been run on the real clean file yet. D13 and D14 logged. Open: `config.py` feature lists need the Phase 3 update (Member A).
+`add_region_features()` and `add_national_features()` are in `src/features.py` and passed tests on a synthetic 10 x 74 table (national_lag1 matches an independent rebuild, gaps sum to 0 per month, changing a current price does not change its row, 710 rows remain after dropping NaN). `02_features.ipynb` Part 2 is written but has not been run on the real clean file yet. D13 and D14 logged. The `config.py` feature-list update is done by Member A (D15).
+
+## Status of Phase 3, Member A
+
+`add_time_features()` and `check_t_index_redundancy()` are in `src/features.py` and checked on the real clean file (740 rows, `t_index` 0 to 73, R² = 1.0). `src/config.py` feature lists updated (D15). `02_features.ipynb` Part 1 is written. D15 logged. Open: run the notebook top to bottom on the real file, then commit and push.

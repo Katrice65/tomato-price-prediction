@@ -76,25 +76,41 @@ TEST_END = "2026-06-30"
 # Last day of training = the day before the test period starts
 TRAIN_END = (date.fromisoformat(TEST_START) - timedelta(days=1)).isoformat()
 
-# ---- Feature table format (Phase 3; agreed format from the team's features.py) ---
+# ---- Feature table format (Phase 3; updated to the Phase 3 plan, D15) ------------
 BASE_MONTH = FIRST_MONTH       # t_index = months since this month
 LAG_DROP_MONTHS = 3            # price_lag3 drops each market's first 3 months
                                # (becomes 12 only if price_lag12 is added)
 
 # market is the ONLY region column (admin1/admin2 are duplicates of it, D05).
 CATEGORICAL_FEATURES = ["market"]          # one-hot inside the Pipeline
-NUMERIC_FEATURES = [
-    "latitude", "longitude",
-    "year", "month", "month_sin", "month_cos", "t_index",
-    "price_lag1", "price_lag3", "price_roll3_mean",
+
+# Time features (Member A, D15). Set A and Set B are compared in Phase 4 on
+# validation data only; the winner is logged then. Until then Set A is the
+# provisional default in NUMERIC_FEATURES.
+TIME_FEATURES_A = ["year", "month", "month_sin", "month_cos", "t_index"]
+TIME_FEATURES_B = ["month_sin", "month_cos", "t_index"]   # no year / month
+
+# Lag features per market (Member C): previous months only, never the current price
+LAG_FEATURES = [
+    "price_lag1", "price_lag2", "price_lag3",
+    "price_roll3_mean", "dev_roll3", "momentum",
 ]
+
+# National features (Member B, D14). gap_national = price_lag1 - national_lag1,
+# so the trio is collinear for Linear Regression; compare sets in Phase 4.
+NATIONAL_FEATURES = ["national_lag1", "gap_national"]
+
+# latitude / longitude are NOT numeric model features here: they repeat the
+# market one-hot (D05, D13). They stay in the table for models without it.
+NUMERIC_FEATURES = TIME_FEATURES_A + LAG_FEATURES + NATIONAL_FEATURES
 FEATURES = CATEGORICAL_FEATURES + NUMERIC_FEATURES
 
-OUTPUT_COLUMNS = [
-    "date", "market", "latitude", "longitude", "price",
-    "year", "month", "month_sin", "month_cos", "t_index",
-    "price_lag1", "price_lag3", "price_roll3_mean",
-]
+OUTPUT_COLUMNS = (
+    ["date", "market", "latitude", "longitude", "price"]
+    + TIME_FEATURES_A
+    + LAG_FEATURES
+    + NATIONAL_FEATURES
+)
 
 # Expected sizes of the features file, derived so they cannot drift (710 / 590 / 120)
 EXPECTED_FEATURE_ROWS = EXPECTED_MARKETS * (EXPECTED_MONTHS - LAG_DROP_MONTHS)

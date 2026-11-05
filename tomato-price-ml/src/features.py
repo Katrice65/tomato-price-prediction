@@ -1,6 +1,8 @@
 """Build the tomato feature table."""
 
+import numpy as np
 import pandas as pd
+from sklearn.linear_model import LinearRegression
 
 from src import config
 
@@ -114,3 +116,68 @@ def add_national_features(df):
     result["gap_national"] = result["price_lag1"] - result["national_lag1"]
 
     return result
+
+
+def add_time_features(df, date_col=config.DATE_COLUMN):
+    """
+    Add calendar and time-trend features from the date (Phase 3, Member A).
+
+    Adds ``year``, ``month``, ``month_sin``, ``month_cos`` and ``t_index``.
+    ``t_index`` counts months since ``config.BASE_MONTH`` (2020-05 -> 0,
+    2026-06 -> 73) and is an exact linear function of year and month:
+    t_index = 12 * (year - base.year) + (month - base.month).
+    Only the date is used, never the price, so there is no target leakage.
+
+    Args:
+        df: DataFrame with a date column (string or datetime).
+        date_col: Name of the date column.
+
+    Returns:
+        A copy of df with the five new columns; the input is not modified.
+    """
+
+    base = pd.Period(config.BASE_MONTH, freq="M")
+
+    result = df.copy()
+    result[date_col] = pd.to_datetime(result[date_col])
+
+    result["year"] = result[date_col].dt.year
+    result["month"] = result[date_col].dt.month
+    result["month_sin"] = np.sin(2 * np.pi * result["month"] / 12)
+    result["month_cos"] = np.cos(2 * np.pi * result["month"] / 12)
+    result["t_index"] = (
+        12 * (result["year"] - base.year) + (result["month"] - base.month)
+    )
+
+    return result
+
+
+def check_t_index_redundancy(df):
+    """
+    Show that t_index is a linear function of year and month (Member A).
+
+    Fits LinearRegression(t_index ~ year + month) and checks the exact
+    identity row by row. Used in notebooks/02_features.ipynb Part 1 and
+    logged in D15.
+
+    Args:
+        df: DataFrame already passed through add_time_features.
+
+    Returns:
+        Dict with r2, coef_year, coef_month, intercept and identity_holds.
+    """
+
+    base = pd.Period(config.BASE_MONTH, freq="M")
+
+    inputs, target = df[["year", "month"]], df["t_index"]
+    model = LinearRegression().fit(inputs, target)
+
+    identity = 12 * (df["year"] - base.year) + (df["month"] - base.month)
+
+    return {
+        "r2": float(model.score(inputs, target)),
+        "coef_year": float(model.coef_[0]),
+        "coef_month": float(model.coef_[1]),
+        "intercept": float(model.intercept_),
+        "identity_holds": bool((identity == df["t_index"]).all()),
+    }
