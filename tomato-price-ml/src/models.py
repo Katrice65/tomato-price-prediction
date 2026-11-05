@@ -42,6 +42,10 @@ RF_GRID = {
     "m__min_samples_leaf": [1, 3, 5],
 }
 
+RF_RESIDUAL_GRID = {
+    "max_depth": [3, 5],
+    "min_samples_leaf": [5, 10],
+}
 
 class ResidualRegressor(BaseEstimator, RegressorMixin):
     """Predict the change from last month, then add last month's price back.
@@ -292,5 +296,155 @@ def run():
     print("\nA model that does not beat naive MAE must be reported as such.")
 
 
+def build_rf_residual(max_depth=5, min_samples_leaf=5):
+    """Build a shallow RF residual model."""
+
+    pipe, features = make_rf()
+
+    forest = pipe.named_steps["m"]
+    forest.set_params(
+        max_depth=max_depth,
+        min_samples_leaf=min_samples_leaf,
+    )
+
+    return ResidualRegressor(pipe), features
+
+
+def tune_rf_residual(folds):
+    """Select RF residual settings using the two validation years only."""
+
+    from itertools import product
+
+    rows = []
+
+    for depth, leaf in product(
+        RF_RESIDUAL_GRID["max_depth"],
+        RF_RESIDUAL_GRID["min_samples_leaf"],
+    ):
+        fold_maes = []
+
+        for fit_part, val_part in folds:
+            model, features = build_rf_residual(depth, leaf)
+
+            model.fit(
+                fit_part[features],
+                fit_part[config.TARGET_COLUMN],
+            )
+
+            predictions = model.predict(val_part[features])
+
+            mae = mean_absolute_error(
+                val_part[config.TARGET_COLUMN],
+                predictions,
+            )
+
+            fold_maes.append(mae)
+
+        rows.append({
+            "max_depth": depth,
+            "min_samples_leaf": leaf,
+            "Validation_1_MAE": fold_maes[0],
+            "Validation_2_MAE": fold_maes[1],
+            "Mean_Validation_MAE": np.mean(fold_maes),
+        })
+
+    return (
+        pd.DataFrame(rows)
+        .sort_values("Mean_Validation_MAE")
+        .reset_index(drop=True)
+    )
+
+
+def train_final_rf_residual(train, best_params):
+    """Train the selected RF residual model on all training data."""
+
+    model, features = build_rf_residual(
+        max_depth=int(best_params["max_depth"]),
+        min_samples_leaf=int(best_params["min_samples_leaf"]),
+    )
+
+    model.fit(
+        train[features],
+        train[config.TARGET_COLUMN],
+    )
+
+    return model, features
+
+
+
+def evaluate_rf_residual(model, data, features):
+    """Evaluate RF residual overall and per market."""
+
+    from src.evaluate import evaluate_predictions
+
+    predictions = model.predict(data[features])
+
+    overall, per_market = evaluate_predictions(
+        data,
+        predictions,
+        "RF Residual",
+    )
+
+    return overall, per_market, predictions
+
+
+def run_final_rf_residual():
+    """Train and evaluate the final RF residual model."""
+
+    config.ensure_dirs()
+
+    df = load_features()
+    train, test = chrono_split(df)
+
+    from src.split import validation_folds
+
+    folds = validation_folds(df)
+
+    # Select the best parameters using validation results.
+    validation_results = tune_rf_residual(folds)
+    best_params = validation_results.iloc[0]
+
+    print("\nSelected RF Residual parameters:")
+    print(best_params.to_string())
+
+    # Train final model on all training data.
+    model, features = train_final_rf_residual(train, best_params)
+
+    # Evaluate once on the test set.
+    overall, per_market, predictions = evaluate_rf_residual(
+        model,
+        test,
+        features,
+    )
+
+    print("\nRF RESIDUAL TEST RESULTS")
+    print(pd.DataFrame([overall]).to_string(index=False))
+
+    print("\nRF RESIDUAL PER-MARKET RESULTS")
+    print(per_market.to_string(index=False))
+
+    # Save model.
+    joblib.dump(
+        model,
+        config.MODELS_DIR / "rf_residual.joblib",
+    )
+
+    # Save overall metrics.
+    pd.DataFrame([overall]).to_csv(
+        config.TABLES_DIR / "rf_residual_metrics.csv",
+        index=False,
+    )
+
+    # Save per-market metrics.
+    per_market.to_csv(
+        config.TABLES_DIR / "rf_residual_per_market_metrics.csv",
+        index=False,
+    )
+
+    print("\nRF Residual training completed successfully.")
+    print("Model saved: models/rf_residual.joblib")
+    print("Metrics saved in reports/tables/")
+
+
 if __name__ == "__main__":
-    run()
+    run_final_rf_residual()
