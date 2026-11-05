@@ -1,0 +1,31 @@
+model,market,MAE,RMSE,R2,naive_MAE,beats_naive
+Naive (last month),Basilan,2.382,3.824,-0.697,2.382,False
+Naive (last month),Batangas,12.917,18.849,0.319,12.917,False
+Naive (last month),Cebu,15.171,20.362,0.206,15.171,False
+Naive (last month),Davao del Sur,11.021,14.914,0.11,11.021,False
+Naive (last month),Eastern Samar,14.23,15.927,0.106,14.23,False
+Naive (last month),Ilocos Norte,17.395,22.013,0.293,17.395,False
+Naive (last month),Iloilo,10.333,17.08,-0.449,10.333,False
+Naive (last month),Lanao del Norte,10.728,14.623,0.212,10.728,False
+Naive (last month),Masbate,12.917,18.426,0.321,12.917,False
+Naive (last month),Metro Manila,16.879,26.773,0.43,16.879,False
+Linear Regression,Basilan,8.833,10.708,-12.301,2.382,False
+Linear Regression,Batangas,15.768,18.827,0.321,12.917,False
+Linear Regression,Cebu,17.817,20.797,0.171,15.171,False
+Linear Regression,Davao del Sur,14.402,16.601,-0.102,11.021,False
+Linear Regression,Eastern Samar,12.878,15.495,0.154,14.23,True
+Linear Regression,Ilocos Norte,24.199,27.258,-0.083,17.395,False
+Linear Regression,Iloilo,12.205,16.886,-0.417,10.333,False
+Linear Regression,Lanao del Norte,16.999,19.102,-0.345,10.728,False
+Linear Regression,Masbate,15.972,18.097,0.345,12.917,False
+Linear Regression,Metro Manila,17.545,21.723,0.625,16.879,False
+Linear Regression (no year/month),Basilan,8.588,10.6,-12.032,2.382,False
+Linear Regression (no year/month),Batangas,15.909,18.78,0.324,12.917,False
+Linear Regression (no year/month),Cebu,18.027,20.887,0.164,15.171,False
+Linear Regression (no year/month),Davao del Sur,14.485,16.82,-0.131,11.021,False
+Linear Regression (no year/month),Eastern Samar,12.777,15.554,0.147,14.23,True
+Linear Regression (no year/month),Ilocos Norte,23.858,27.031,-0.065,17.395,False
+Linear Regression (no year/month),Iloilo,12.324,16.847,-0.41,10.333,False
+Linear Regression (no year/month),Lanao del Norte,17.022,19.2,-0.359,10.728,False
+Linear Regression (no year/month),Masbate,15.907,18.009,0.351,12.917,False
+Linear Regression (no year/month),Metro Manila,17.627,21.563,0.631,16.879,False
