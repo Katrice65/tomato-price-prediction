@@ -86,14 +86,18 @@ CATEGORICAL_FEATURES = ["market"]          # one-hot inside the Pipeline
 NUMERIC_FEATURES = [
     "latitude", "longitude",
     "year", "month", "month_sin", "month_cos", "t_index",
-    "price_lag1", "price_lag3", "price_roll3_mean",
+    "price_lag1", "price_lag2", "price_lag3",
+    "price_roll3_mean", "dev_roll3", "momentum",
+    "national_lag1", "gap_national",
 ]
 FEATURES = CATEGORICAL_FEATURES + NUMERIC_FEATURES
 
 OUTPUT_COLUMNS = [
     "date", "market", "latitude", "longitude", "price",
     "year", "month", "month_sin", "month_cos", "t_index",
-    "price_lag1", "price_lag3", "price_roll3_mean",
+    "price_lag1", "price_lag2", "price_lag3",
+    "price_roll3_mean", "dev_roll3", "momentum",
+    "national_lag1", "gap_national",
 ]
 
 # Expected sizes of the features file, derived so they cannot drift (710 / 590 / 120)

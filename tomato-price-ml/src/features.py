@@ -52,3 +52,104 @@ def add_lag_features(df):
     )
 
     return result
+
+
+def add_region_features(df):
+    """
+    Keep market as the only region identifier,
+    together with latitude and longitude.
+    """
+
+    result = df.copy()
+
+    columns_to_drop = [
+        col for col in config.REGION_ID_COLUMNS
+        if col in result.columns
+    ]
+
+    result = result.drop(columns=columns_to_drop)
+
+    return result
+
+
+def add_national_features(df):
+    """
+    Calculate the previous month's national average
+    and each market's difference from that average.
+    """
+
+    result = df.copy()
+
+    result["national_lag1"] = (
+        result.groupby(config.DATE_COLUMN)["price_lag1"]
+        .transform("mean")
+    )
+
+    result["gap_national"] = (
+        result["price_lag1"] - result["national_lag1"]
+    )
+
+    return result
+
+
+def add_time_features(df):
+    """
+    Create calendar and trend features from the date column.
+    t_index counts months since BASE_MONTH (May 2020).
+    """
+
+    import numpy as np
+
+    result = df.copy()
+
+    result[config.DATE_COLUMN] = pd.to_datetime(
+        result[config.DATE_COLUMN]
+    )
+
+    result["year"] = result[config.DATE_COLUMN].dt.year
+    result["month"] = result[config.DATE_COLUMN].dt.month
+
+    result["month_sin"] = np.sin(
+        2 * np.pi * result["month"] / 12
+    )
+
+    result["month_cos"] = np.cos(
+        2 * np.pi * result["month"] / 12
+    )
+
+    base_year, base_month = map(
+        int, config.BASE_MONTH.split("-")
+    )
+
+    result["t_index"] = (
+        (result["year"] - base_year) * 12
+        + (result["month"] - base_month)
+    )
+
+    return result
+
+
+def build_features(df):
+    """
+    Build the complete feature dataset.
+
+    Applies lag, region, national, and time features
+    in the order specified in the team plan.
+    """
+
+    result = add_lag_features(df)
+    result = add_region_features(result)
+    result = add_national_features(result)
+    result = add_time_features(result)
+
+    # Remove rows with missing lag features.
+    result = result.dropna().reset_index(drop=True)
+
+    # Keep only the agreed output columns.
+    result = result[config.OUTPUT_COLUMNS]
+
+    # Save the processed feature dataset.
+    config.ensure_dirs()
+    result.to_csv(config.FEATURES_DATA_PATH, index=False)
+
+    return result

@@ -153,6 +153,42 @@ Also checked: columns equal `KEEP_COLUMNS`, no `usdprice`, `admin1`/`admin2` 1:1
 
 **Status:** EDA C complete. Final split dates and `price_lag12` decision pending the Nov 7 gate.
 ---
+
+## D11 – Phase 3 Feature Engineering and Validation
+
+**Decision:** Build the feature dataset using historical price, regional, national, and calendar features. Do not include `price_lag12`.
+
+**Feature Engineering:**
+- Implemented `add_lag_features()`.
+- Implemented `add_region_features()`.
+- Implemented `add_national_features()`.
+- Implemented `add_time_features()`.
+- Implemented `build_features()`.
+
+**Output:** `data/processed/tomato_features.csv`
+
+**Verified results:**
+- Original clean dataset: 740 rows.
+- Final feature dataset: 710 rows and 18 columns.
+- Missing values: 0.
+- Duplicate market-date records: 0.
+- `t_index`: 3 to 73.
+
+**Chronological Splits:**
+- Validation 1: 350 training / 120 validation rows.
+- Validation 2: 470 training / 120 validation rows.
+- Final split: 590 training / 120 test rows.
+
+**Leakage Checks:** All five required checks passed.
+
+**Final Validation:** All nine feature dataset validation checks passed.
+
+**Notebook:** `notebooks/02_features.ipynb`
+
+**Status:** Phase 3 feature engineering, splitting, and validation completed. Ready for the next modeling stage, subject to the team's final encoding and feature decisions.
+
+---
+
 ## Status of Phase 1
 
 Cleaning and validation are complete: `data/interim/tomato_clean.csv` has 740 rows and 7 columns. SKILL.md section 2 and README.md are updated to match. Open: phases.md / team plan PDF (raw file name, `market_id`, cleaning wording) and confirm everyone can run `python -m src.data_loader`.
