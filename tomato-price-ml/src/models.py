@@ -423,12 +423,13 @@ def run_final_rf_residual():
     print("\nRF RESIDUAL PER-MARKET RESULTS")
     print(per_market.to_string(index=False))
 
+
     # Save model.
     joblib.dump(
         model,
         config.MODELS_DIR / "rf_residual.joblib",
     )
-
+    
     # Save overall metrics.
     pd.DataFrame([overall]).to_csv(
         config.TABLES_DIR / "rf_residual_metrics.csv",
