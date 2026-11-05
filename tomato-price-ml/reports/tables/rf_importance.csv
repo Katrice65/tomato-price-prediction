@@ -1,0 +1,24 @@
+feature,importance,group
+price_lag1,0.6252,price_lag1
+momentum,0.1189,momentum
+dev_roll3,0.0792,dev_roll3
+t_index,0.0692,t_index
+month_sin,0.0197,month_sin
+month_cos,0.0149,month_cos
+price_roll3_mean,0.0141,price_roll3_mean
+price_lag3,0.0103,price_lag3
+gap_national,0.0102,gap_national
+month,0.009,month
+price_lag2,0.0086,price_lag2
+national_lag1,0.0081,national_lag1
+year,0.0037,year
+market_Ilocos Norte,0.0033,market (one-hot)
+market_Davao del Sur,0.0021,market (one-hot)
+market_Basilan,0.0013,market (one-hot)
+market_Metro Manila,0.0007,market (one-hot)
+market_Batangas,0.0007,market (one-hot)
+market_Masbate,0.0003,market (one-hot)
+market_Cebu,0.0002,market (one-hot)
+market_Lanao del Norte,0.0001,market (one-hot)
+market_Eastern Samar,0.0001,market (one-hot)
+market_Iloilo,0.0,market (one-hot)

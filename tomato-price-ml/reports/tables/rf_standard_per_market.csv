@@ -1,0 +1,11 @@
+market,n,MAE,RMSE,R2,naive_MAE,beats_naive
+Basilan,12,4.377,5.679,-2.741,2.382,False
+Batangas,12,14.455,17.587,0.407,12.917,False
+Cebu,12,14.02,18.456,0.347,15.171,True
+Davao del Sur,12,16.079,17.986,-0.294,11.021,False
+Eastern Samar,12,13.743,16.962,-0.014,14.23,True
+Ilocos Norte,12,22.216,30.806,-0.384,17.395,False
+Iloilo,12,11.596,16.424,-0.34,10.333,False
+Lanao del Norte,12,15.527,18.82,-0.306,10.728,False
+Masbate,12,8.92,12.059,0.709,12.917,True
+Metro Manila,12,15.505,18.809,0.719,16.879,True

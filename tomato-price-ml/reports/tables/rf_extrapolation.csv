@@ -1,0 +1,11 @@
+market,train_max,test_max,pred_max,test_above_train_max,pred_above_train_max
+Basilan,150.71,117.14,109.62,False,False
+Batangas,175.0,137.5,140.97,False,False
+Cebu,163.75,150.75,131.76,False,False
+Davao del Sur,159.5,98.75,121.63,False,False
+Eastern Samar,164.13,132.88,138.97,False,False
+Ilocos Norte,183.75,105.0,147.76,False,False
+Iloilo,173.0,138.75,127.32,False,False
+Lanao del Norte,126.75,115.0,127.07,False,True
+Masbate,178.75,158.75,142.42,False,False
+Metro Manila,213.45,152.08,158.77,False,False
