@@ -1,0 +1,6 @@
+Model,Val 1 MAE,Val 2 MAE,Test MAE,Test RMSE,Test R2,Markets beating naive (of 10),Beats naive on test MAE?
+Naive (last month),13.6,27.146,12.397,18.185,0.52,-,-
+Linear Regression on change,13.628,22.15,15.652,18.97,0.477,1,no
+RF standard on price,13.991,23.752,13.644,18.345,0.511,4,no
+RF residual on change,13.545,23.642,14.092,18.062,0.526,4,no
+Hybrid (50/50 naive + best model),12.225,23.056,12.036,16.464,0.606,5,yes
