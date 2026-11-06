@@ -17,3 +17,19 @@ jupyter lab
 - `reports/` figures, tables, final paper | `skill/` Claude skill for this project
 
 See `skill/tomato-price-ml/SKILL.md` for the workflow and rules.
+
+## Forecast the next month
+
+From the `tomato-price-ml` directory, run:
+
+```bash
+python predict_next_month.py
+```
+
+The script predicts the month after the latest month in
+`data/processed/tomato_features.csv` for every market. It retrains the naive,
+Linear Regression, Random Forest, and hybrid models using all available
+feature rows, then writes `reports/tables/forecast_next_month.csv`. The
+Random Forest settings are selected with chronological cross-validation.
+This is a forecast, not an accuracy test; compare it with actual prices once
+they become available.
