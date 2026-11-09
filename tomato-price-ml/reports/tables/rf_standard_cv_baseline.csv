@@ -1,0 +1,10 @@
+params,std_test_score,rank_test_score,cv_mae
+"{'m__max_depth': 10, 'm__min_samples_leaf': 1}",4.410989884634079,1,13.95457278251961
+"{'m__max_depth': 10, 'm__min_samples_leaf': 3}",4.346792755402957,2,13.960211683287403
+"{'m__max_depth': None, 'm__min_samples_leaf': 3}",4.359637606905344,3,13.973080025749638
+"{'m__max_depth': None, 'm__min_samples_leaf': 1}",4.531562289853988,4,14.010011836734696
+"{'m__max_depth': None, 'm__min_samples_leaf': 5}",4.385696007834863,5,14.031336875663575
+"{'m__max_depth': 10, 'm__min_samples_leaf': 5}",4.389263624755501,6,14.032000388865134
+"{'m__max_depth': 5, 'm__min_samples_leaf': 5}",4.377039902920152,7,14.045743478065111
+"{'m__max_depth': 5, 'm__min_samples_leaf': 3}",4.355961456097201,8,14.05322421201378
+"{'m__max_depth': 5, 'm__min_samples_leaf': 1}",4.502925160831228,9,14.117540161129147

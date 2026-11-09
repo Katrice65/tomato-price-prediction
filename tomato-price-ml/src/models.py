@@ -31,6 +31,10 @@ from src import config
 
 LAG_COLUMN = "price_lag1"
 
+EXPERIMENT_SUFFIX = (
+    "typhoon" if config.USE_TYPHOON else "baseline"
+)
+
 # latitude/longitude repeat the market one-hot (D05), so they are left out.
 USE_LAT_LON = False
 
@@ -83,16 +87,20 @@ def load_features():
 
     df = pd.read_csv(config.FEATURES_DATA_PATH, parse_dates=[config.DATE_COLUMN])
 
+    model_numeric = config.NUMERIC_FEATURES + (
+    config.TYPHOON_FEATURES if config.USE_TYPHOON else []
+)
+
     needed = (
-        [config.DATE_COLUMN, config.MARKET_COLUMN, config.TARGET_COLUMN]
-        + config.NUMERIC_FEATURES
-    )
+    [config.DATE_COLUMN, config.MARKET_COLUMN, config.TARGET_COLUMN]
+    + model_numeric
+)
     missing = [c for c in needed if c not in df.columns]
     if missing:
         raise ValueError(f"Feature table is missing columns: {missing}")
 
     # No leakage: the naive baseline and the residual model need price_lag1.
-    df = df.dropna(subset=config.NUMERIC_FEATURES).reset_index(drop=True)
+    df = df.dropna(subset=model_numeric).reset_index(drop=True)
     return df
 
 
@@ -117,12 +125,25 @@ def chrono_split(df):
 
 
 def numeric_columns(exclude=()):
-    """Numeric features from the config, minus latitude/longitude if unused."""
+    """Numeric features from config, including typhoon features when enabled."""
 
     skip = set(exclude)
+
     if not USE_LAT_LON:
         skip |= set(config.COORDINATE_COLUMNS)
-    return [c for c in config.NUMERIC_FEATURES if c not in skip]
+
+    columns = [
+        c for c in config.NUMERIC_FEATURES
+        if c not in skip
+    ]
+
+    if config.USE_TYPHOON:
+        columns += [
+            c for c in config.TYPHOON_FEATURES
+            if c not in skip and c not in columns
+        ]
+
+    return columns
 
 
 # ---------------------------------------------------------------- models
@@ -249,14 +270,25 @@ def run():
         pipe, cols = make_lr(exclude)
         pipe.fit(train[cols], train[target])
         predictions[name] = pipe.predict(test[cols])
-        joblib.dump(pipe, config.MODELS_DIR / f"{file}.joblib")
+
+        joblib.dump(
+            pipe,
+            config.MODELS_DIR / f"{file}_{EXPERIMENT_SUFFIX}.joblib"
+        )
 
     # Random Forest standard (tuned on train only)
     pipe, cols = make_rf()
     rf_std, cv_std = tune(pipe, RF_GRID, train, cols)
     predictions["RF standard"] = rf_std.predict(test[cols])
-    joblib.dump(rf_std, config.MODELS_DIR / "rf_standard.joblib")
-    cv_std.to_csv(config.TABLES_DIR / "rf_standard_cv.csv", index=False)
+
+    joblib.dump(
+        rf_std,
+        config.MODELS_DIR / f"rf_standard_{EXPERIMENT_SUFFIX}.joblib"
+    )
+    cv_std.to_csv(
+        config.TABLES_DIR / f"rf_standard_cv_{EXPERIMENT_SUFFIX}.csv",
+        index=False
+    )
 
     # Random Forest residual (tuned on train only)
     pipe, cols = make_rf()
@@ -264,8 +296,15 @@ def run():
     grid = {f"estimator__{k}": v for k, v in RF_GRID.items()}
     rf_res, cv_res = tune(residual, grid, train, cols)
     predictions["RF residual"] = rf_res.predict(test[cols])
-    joblib.dump(rf_res, config.MODELS_DIR / "rf_residual.joblib")
-    cv_res.to_csv(config.TABLES_DIR / "rf_residual_cv.csv", index=False)
+
+    joblib.dump(
+        rf_res,
+        config.MODELS_DIR / f"rf_residual_{EXPERIMENT_SUFFIX}.joblib"
+    )
+    cv_res.to_csv(
+        config.TABLES_DIR / f"rf_residual_cv_{EXPERIMENT_SUFFIX}.csv",
+        index=False
+    )
 
     # Tables
     rows = [{"Model": n, **score(test[target], p)}
@@ -281,19 +320,16 @@ def run():
             .lt(by_market["Naive (last month)"], axis=0).sum())
     extrap = extrapolation_table(train, test, predictions)
 
-    overall.to_csv(config.TABLES_DIR / "results_overall.csv", index=False)
-    by_market.round(3).to_csv(config.TABLES_DIR / "results_per_market_mae.csv")
-    extrap.round(3).to_csv(config.TABLES_DIR / "extrapolation.csv")
-
-    print("\n" + overall.to_markdown(index=False))
-    print("\nMAE per market (PHP/kg):")
-    print(by_market.round(2).to_markdown())
-    print("\nMarkets (out of "
-          f"{by_market.shape[0]}) where each model beats naive:")
-    print(wins.to_string())
-    print("\nExtrapolation check:")
-    print(extrap.round(2).to_markdown())
-    print("\nA model that does not beat naive MAE must be reported as such.")
+    overall.to_csv(
+        config.TABLES_DIR / f"results_overall_{EXPERIMENT_SUFFIX}.csv",
+        index=False
+    )
+    by_market.round(3).to_csv(
+        config.TABLES_DIR / f"results_per_market_mae_{EXPERIMENT_SUFFIX}.csv"
+    )
+    extrap.round(3).to_csv(
+        config.TABLES_DIR / f"extrapolation_{EXPERIMENT_SUFFIX}.csv"
+    )
 
 
 def build_rf_residual(max_depth=5, min_samples_leaf=5):
@@ -427,25 +463,25 @@ def run_final_rf_residual():
     # Save model.
     joblib.dump(
         model,
-        config.MODELS_DIR / "rf_residual.joblib",
+        config.MODELS_DIR / f"rf_residual_final_{EXPERIMENT_SUFFIX}.joblib",
     )
-    
+
     # Save overall metrics.
     pd.DataFrame([overall]).to_csv(
-        config.TABLES_DIR / "rf_residual_metrics.csv",
+        config.TABLES_DIR / f"rf_residual_metrics_{EXPERIMENT_SUFFIX}.csv",
         index=False,
     )
 
     # Save per-market metrics.
     per_market.to_csv(
-        config.TABLES_DIR / "rf_residual_per_market_metrics.csv",
+        config.TABLES_DIR / f"rf_residual_per_market_metrics_{EXPERIMENT_SUFFIX}.csv",
         index=False,
     )
 
-    print("\nRF Residual training completed successfully.")
-    print("Model saved: models/rf_residual.joblib")
+    print(f"\nRF Residual {EXPERIMENT_SUFFIX} training completed successfully.")
+    print(f"Model saved: models/rf_residual_final_{EXPERIMENT_SUFFIX}.joblib")
     print("Metrics saved in reports/tables/")
 
 
 if __name__ == "__main__":
-    run_final_rf_residual()
+    run()

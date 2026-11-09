@@ -1,0 +1,6 @@
+Model,MAE,RMSE,R2,Beats naive?
+Naive (last month),12.397,18.185,0.52,-
+Linear Regression,16.626,20.339,0.399,no
+Linear Regression (no year/month),16.592,20.113,0.412,no
+RF standard,12.232,16.955,0.582,yes
+RF residual,13.824,18.241,0.517,no
