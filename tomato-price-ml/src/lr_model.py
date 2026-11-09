@@ -39,6 +39,10 @@ def build_lr_pipeline(exclude=(), ridge=False, alpha=1.0):
     """Build a Linear Regression or Ridge pipeline with one-hot market encoding."""
 
     numeric = [c for c in config.NUMERIC_FEATURES if c not in set(exclude)]
+
+    if config.USE_TYPHOON:
+        numeric += config.TYPHOON_FEATURES
+
     estimator = Ridge(alpha=alpha, random_state=config.RANDOM_STATE) if ridge else LinearRegression()
 
     preprocessor = ColumnTransformer(

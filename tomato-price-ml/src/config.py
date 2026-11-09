@@ -21,6 +21,15 @@ RAW_DATA_PATH = RAW_DATA_DIR / "tomato_retail_price_2020_2026.csv"
 CLEAN_DATA_PATH = INTERIM_DATA_DIR / "tomato_clean.csv"
 FEATURES_DATA_PATH = PROCESSED_DATA_DIR / "tomato_features.csv"
 
+STORM_FILE = RAW_DATA_DIR / "ibtracs_philippines_unique_storms_2020_2026.csv"
+
+USE_TYPHOON = True
+
+TYPHOON_FEATURES = [
+    "storm_lag1",
+    "storm_lag2",
+    "storm_roll3",
+]
 # ---- Output directories ------------------------------------------------------
 MODELS_DIR = PROJECT_ROOT / "models"
 REPORTS_DIR = PROJECT_ROOT / "reports"
@@ -103,13 +112,18 @@ NATIONAL_FEATURES = ["national_lag1", "gap_national"]
 # latitude / longitude are NOT numeric model features here: they repeat the
 # market one-hot (D05, D13). They stay in the table for models without it.
 NUMERIC_FEATURES = TIME_FEATURES_A + LAG_FEATURES + NATIONAL_FEATURES
-FEATURES = CATEGORICAL_FEATURES + NUMERIC_FEATURES
+FEATURES = (
+    CATEGORICAL_FEATURES
+    + NUMERIC_FEATURES
+    + (TYPHOON_FEATURES if USE_TYPHOON else [])
+)
 
 OUTPUT_COLUMNS = (
     ["date", "market", "latitude", "longitude", "price"]
     + TIME_FEATURES_A
     + LAG_FEATURES
     + NATIONAL_FEATURES
+    + (TYPHOON_FEATURES if USE_TYPHOON else [])
 )
 
 # Expected sizes of the features file, derived so they cannot drift (710 / 590 / 120)
