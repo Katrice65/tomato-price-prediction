@@ -221,6 +221,36 @@ Keep the simplest set that is not worse. This is decided together with the month
 
 ---
 
+## D17 – Phase 4: Extra Mean-Reversion Features Tested, Not Adopted
+
+**Decision:** Do not add `dev_roll6` or `vol_roll6` to the feature set. `src/features.py`, `src/config.py` and the saved models are unchanged.
+
+**Why tested:** no single algorithm beat the naive baseline on the test year (see the proposed D16 in `04_results.ipynb`), so two extra signals for spike reversal were checked: `dev_roll6` (last month's price minus the market's mean of the last 6 months) and `vol_roll6` (standard deviation of the same 6 months). Both use previous months only (shift before rolling), so the current price is never used.
+
+**Duplicates found:** three other candidates were identical to features that already exist (maximum absolute difference 0.0): `price_diff1` = `momentum`, `nat_lag1` = `national_lag1`, `gap_nat` = `gap_national`. They were not tested again. `dev_roll6` is correlated 0.80 with the existing `dev_roll3`.
+
+**Method:** the two expanding-window validation folds from `04_results.ipynb` (Val 1 = 2023-07 to 2024-06, Val 2 = 2024-07 to 2025-06). The test year was not used. Settings as in `04_results.ipynb`: Linear Regression on change without `year` and `month`, RF standard `max_depth=5, min_samples_leaf=5`, RF residual `max_depth=3, min_samples_leaf=5`, 300 trees, `random_state=42`. Rows with a missing new value were removed for both feature sets, so training rows fall from 590 to 560 (fit parts 320 and 440 rows instead of 350 and 470). With all rows kept, the script reproduces the `04_results.ipynb` validation numbers (naive 13.600 / 27.146, Linear Regression mean 17.889, RF residual Val 1 13.545).
+
+**Result (validation MAE, PHP/kg):**
+
+| Model | Features | Val 1 | Val 2 | Mean |
+|---|---|---:|---:|---:|
+| Naive (last month) | - | 13.600 | 27.146 | 20.373 |
+| Linear Regression on change | base | 14.571 | 22.274 | 18.423 |
+| Linear Regression on change | base + new | 16.869 | 23.105 | 19.987 |
+| RF standard on price | base | 14.065 | 23.834 | 18.949 |
+| RF standard on price | base + new | 14.001 | 24.839 | 19.420 |
+| RF residual on change | base | 13.512 | 23.564 | 18.538 |
+| RF residual on change | base + new | 13.240 | 23.466 | 18.353 |
+
+Linear Regression got worse (+1.56 on the mean), RF standard got worse (+0.47), and RF residual improved by 0.19. That is a gain for one model out of three, from one validation period, with fewer training rows, so it is not treated as a real improvement. The features are not added. The report should say that additional mean-reversion and volatility features were tested and gave no consistent gain.
+
+**Note on how this was run:** the comparison was run in a separate Python environment on the project's `tomato_clean.csv` and `tomato_features.csv`, because the author's laptop blocks pandas and scikit-learn (Windows Application Control). It should be re-run on a team machine to confirm the numbers before they are quoted in the final report.
+
+**Where:** `reports/tables/meanrev_validation_compare.csv`. Experiment code (not used by any model): `src/meanrev_features.py`, `src/compare_meanrev.py`.
+
+---
+
 ## Status of Phase 1
 
 Cleaning and validation are complete: `data/interim/tomato_clean.csv` has 740 rows and 7 columns. SKILL.md section 2 and README.md are updated to match. Open: phases.md / team plan PDF (raw file name, `market_id`, cleaning wording) and confirm everyone can run `python -m src.data_loader`.
@@ -240,3 +270,7 @@ Cleaning and validation are complete: `data/interim/tomato_clean.csv` has 740 ro
 ## Status of Phase 3, Member A
 
 `add_time_features()` and `check_t_index_redundancy()` are in `src/features.py` and checked on the real clean file (740 rows, `t_index` 0 to 73, R² = 1.0). `src/config.py` feature lists updated (D15). `02_features.ipynb` Part 1 is written. D15 logged. Open: run the notebook top to bottom on the real file, then commit and push.
+
+## Status of Phase 4, extra-feature experiment
+
+Extra mean-reversion features (`dev_roll6`, `vol_roll6`) tested on the validation folds and not adopted (D17). Feature set and saved models unchanged. Open: D16 (final comparison and verdict, proposed in `04_results.ipynb`) is not in this log yet; Member A or C should paste it in. Confirm the D17 numbers on a team machine.
