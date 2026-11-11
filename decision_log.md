@@ -220,12 +220,53 @@ Keep the simplest set that is not worse. This is decided together with the month
 **Where:** `add_time_features()` and `check_t_index_redundancy()` in `src/features.py`; `TIME_FEATURES_*` and the feature lists in `src/config.py`; `notebooks/02_features.ipynb` Part 1.
 
 ---
+## D16 – Phase 4: Final Comparison and Verdict
+
+**Decision:** Report naive, Linear Regression on change (without `year` and `month`), RF standard on price, RF residual on change and the 50/50 hybrid on the same 120 test rows (2025-07 to 2026-06), all with the three typhoon features (D18). State that the gain over naive is small and not shown to be reliable.
+
+**Test results (PHP/kg):**
+
+| Model | MAE | RMSE | R² | MASE | Bias | Markets beating naive (of 10) |
+|---|---:|---:|---:|---:|---:|---:|
+| Naive (last month) | 12.397 | 18.185 | 0.520 | 0.821 | -0.121 | - |
+| Linear Regression on change | 16.592 | 20.113 | 0.412 | 1.099 | +13.290 | 1 |
+| RF standard on price | 11.995 | 16.616 | 0.599 | 0.795 | +2.249 | 4 |
+| RF residual on change | 13.186 | 17.465 | 0.557 | 0.873 | +6.892 | 4 |
+| Hybrid (50/50 naive + Linear Regression) | 11.989 | 16.207 | 0.618 | 0.794 | +6.585 | 7 |
+
+**Validation MAE used for selection (settings fixed on the two folds, test not used):**
+
+| Model | Val 1 | Val 2 | Mean |
+|---|---:|---:|---:|
+| Naive (last month) | 13.600 | 27.146 | 20.373 |
+| Linear Regression on change | 12.923 | 20.462 | 16.693 |
+| RF standard on price | 14.067 | 23.831 | 18.949 |
+| RF residual on change | 13.554 | 23.618 | 18.586 |
+| Hybrid | 11.990 | 22.552 | 17.271 |
+
+**Hybrid rule:** weights fixed at 0.5 / 0.5 before the test results were seen; the partner is the algorithm with the lowest mean validation MAE (Linear Regression, 16.693). Nothing was tuned and the bias was not corrected, because that would use test information.
+
+**Findings:**
+- RF standard and the hybrid beat naive on test MAE by about 0.40 and 0.41 PHP/kg (3.2% and 3.3%). RF residual and Linear Regression do not.
+- The hybrid is the only model that beats naive in all three periods (Val 1, Val 2, test). It wins in 7 of 10 markets and 8 of 12 months.
+- Validation did not predict the test ranking: Linear Regression had the lowest mean validation MAE of the algorithms and the worst test MAE. RF standard lost to naive in Val 1 (14.067 vs 13.600) and was not the validation choice. On validation, Linear Regression alone was ahead of the hybrid in Val 2 and on the mean.
+- The hybrid over-forecasts on average (+6.585 PHP/kg, inherited from Linear Regression's +13.290).
+
+**Verdict:** narrowly, and not reliably. A small improvement over naive is possible, especially when blended with naive, but one 120-row test year (12 months of 10 markets that move together) does not prove it. No significance test was run.
+
+**Cross-checks:** `python -m src.evaluate` reproduces the notebook's test MAE, RMSE, R² and per-market beats-naive results (run on 11 Nov 2026). The notebook's checks pass, including a leakage check that rebuilds `price_lag1`, `price_lag3` and `price_roll3_mean` from the prices (680 of 710 rows verifiable).
+
+**Caveats:** one test year; per-market results rest on 12 months each; several feature sets were compared on the same two validation folds (D17, D18).
+
+**Where:** `notebooks/04_results.ipynb`; `src/evaluate.py`; `reports/tables/final_model_comparison.csv`, `final_per_market_comparison.csv`, `results_table.csv`.
+
+---
 
 ## D17 – Phase 4: Extra Mean-Reversion Features Tested, Not Adopted
 
-**Decision:** Do not add `dev_roll6` or `vol_roll6` to the feature set. `src/features.py`, `src/config.py` and the saved models are unchanged.
+**Decision:** Do not add `dev_roll6` or `vol_roll6` to the feature set. `src/features.py`, `src/config.py` and the saved models are unchanged (at the time of this experiment; typhoon features were adopted afterwards, D18).
 
-**Why tested:** no single algorithm beat the naive baseline on the test year (see the proposed D16 in `04_results.ipynb`), so two extra signals for spike reversal were checked: `dev_roll6` (last month's price minus the market's mean of the last 6 months) and `vol_roll6` (standard deviation of the same 6 months). Both use previous months only (shift before rolling), so the current price is never used.
+**Why tested:** no single algorithm beat the naive baseline on the test year in the run without typhoon features (see D16 in `04_results.ipynb`), so two extra signals for spike reversal were checked: `dev_roll6` (last month's price minus the market's mean of the last 6 months) and `vol_roll6` (standard deviation of the same 6 months). Both use previous months only (shift before rolling), so the current price is never used.
 
 **Duplicates found:** three other candidates were identical to features that already exist (maximum absolute difference 0.0): `price_diff1` = `momentum`, `nat_lag1` = `national_lag1`, `gap_nat` = `gap_national`. They were not tested again. `dev_roll6` is correlated 0.80 with the existing `dev_roll3`.
 
@@ -251,6 +292,30 @@ Linear Regression got worse (+1.56 on the mean), RF standard got worse (+0.47), 
 
 ---
 
+## D18 – Phase 4: Typhoon Features Adopted
+
+**Decision:** `USE_TYPHOON = True` in `src/config.py`. Linear Regression and both Random Forests use three extra features: `storm_lag1`, `storm_lag2`, `storm_roll3`. Each market is mapped to Luzon, Visayas or Mindanao, and the features count storms affecting that island group in the previous one, two and three months (`add_typhoon_features()` in `src/features.py`). Only previous months are used, so the current month is never a feature. The feature table has 710 rows and 21 columns.
+
+**Rule (set before the run, validation only):** adopt typhoon only if the typhoon hybrid has a lower validation MAE than the baseline hybrid in both validation years by more than 0.05 PHP/kg (`hybrid_typhoon.py`).
+
+**Result:**
+
+| Hybrid | Val 1 | Val 2 | Mean val |
+|---|---:|---:|---:|
+| Baseline (no typhoon) | 12.225 | 23.056 | 17.640 |
+| With typhoon | 11.990 | 22.552 | 17.271 |
+| Change | -0.235 | -0.504 | -0.369 |
+
+Both years pass the 0.05 threshold, so typhoon is adopted. The baseline hybrid reproduced the earlier numbers exactly (Val 1 12.225, Val 2 23.056, test 12.036), so the comparison is like for like.
+
+**Honest reading:** on validation the gain comes mostly from Linear Regression (mean 17.889 → 16.693); the Random Forests show no meaningful change. On test the picture is mixed: Linear Regression got worse (15.652 → 16.592) while RF standard (13.644 → 11.995), RF residual (14.092 → 13.186) and the hybrid (12.036 → 11.989) improved. Validation did not predict these test changes, so they are not evidence of a typhoon effect. The without-typhoon test numbers are for comparison only and were not used to decide.
+
+**Source:** storm file `data/raw/ibtracs_philippines_unique_storms_2020_2026.csv`. The citation and who prepared it still need to be confirmed and written in the README.
+
+**Where:** `src/config.py`, `src/features.py`, `hybrid_typhoon.py`, `reports/tables/hybrid_typhoon_comparison.csv`, `hybrid_typhoon_models_alone.csv`.
+
+---
+
 ## Status of Phase 1
 
 Cleaning and validation are complete: `data/interim/tomato_clean.csv` has 740 rows and 7 columns. SKILL.md section 2 and README.md are updated to match. Open: phases.md / team plan PDF (raw file name, `market_id`, cleaning wording) and confirm everyone can run `python -m src.data_loader`.
@@ -271,6 +336,6 @@ Cleaning and validation are complete: `data/interim/tomato_clean.csv` has 740 ro
 
 `add_time_features()` and `check_t_index_redundancy()` are in `src/features.py` and checked on the real clean file (740 rows, `t_index` 0 to 73, R² = 1.0). `src/config.py` feature lists updated (D15). `02_features.ipynb` Part 1 is written. D15 logged. Open: run the notebook top to bottom on the real file, then commit and push.
 
-## Status of Phase 4, extra-feature experiment
+## Status of Phase 4
 
-Extra mean-reversion features (`dev_roll6`, `vol_roll6`) tested on the validation folds and not adopted (D17). Feature set and saved models unchanged. Open: D16 (final comparison and verdict, proposed in `04_results.ipynb`) is not in this log yet; Member A or C should paste it in. Confirm the D17 numbers on a team machine.
+Typhoon features adopted by the validation rule (D18); final comparison and verdict in D16; extra mean-reversion features tested and not adopted (D17). `04_results.ipynb` runs top to bottom with all checks passing, and `python -m src.evaluate` reproduces its test numbers. Open: confirm the D17 numbers on a team machine; name the source of the storm file in the README; state in the report how many feature sets were compared on the two validation folds; the other `03_modeling_*` notebooks still show the run without typhoon features unless re-run.
