@@ -1,0 +1,4 @@
+Hybrid version,Best model (by val),Val 1,Val 2,Mean val,Test MAE,Test RMSE,Test R2,Markets beating naive (of 10)
+Naive (last month),-,13.6,27.146,20.373,12.397,18.185,0.52,-
+Hybrid - A main (no external),LR on change,12.225,23.056,17.64,12.036,16.464,0.606,5
+Hybrid - B typhoon,LR on change,11.99,22.552,17.271,11.989,16.207,0.618,7

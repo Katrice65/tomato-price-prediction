@@ -1,4 +1,3 @@
-
 """Integrated Phase 4 training workflow.
 
 Uses validation folds for model selection and trains final models
@@ -54,13 +53,9 @@ def main():
             fit_part = make_change_target(fit_part)
             val_part = make_change_target(val_part)
 
-            numeric = [
-                col for col in config.NUMERIC_FEATURES
-                if col not in set(exclude)
-            ]
-            lr_features = numeric + config.CATEGORICAL_FEATURES
-
-            model, _ = build_lr_pipeline(exclude=exclude)
+            # Feature list comes from the pipeline builder, so storm
+            # columns are included automatically when USE_TYPHOON is True.
+            model, lr_features = build_lr_pipeline(exclude=exclude)
             model.fit(fit_part[lr_features], fit_part["price_change"])
 
             predicted = (
@@ -131,13 +126,7 @@ def main():
         ("lr", ()),
         ("lr_no_year_month", ("year", "month")),
     ]:
-        numeric = [
-            col for col in config.NUMERIC_FEATURES
-            if col not in set(exclude)
-        ]
-        lr_features = numeric + config.CATEGORICAL_FEATURES
-
-        model, _ = build_lr_pipeline(exclude=exclude)
+        model, lr_features = build_lr_pipeline(exclude=exclude)
         model.fit(train_lr[lr_features], train_lr["price_change"])
 
         joblib.dump(model, config.MODELS_DIR / f"{name}.joblib")
