@@ -7,6 +7,98 @@ from sklearn.linear_model import LinearRegression
 from src import config
 
 
+MARKET_TO_ISLAND = {
+    "Metro Manila": "Luzon",
+    "Batangas": "Luzon",
+    "Ilocos Norte": "Luzon",
+    "Masbate": "Luzon",
+    "Cebu": "Visayas",
+    "Iloilo": "Visayas",
+    "Eastern Samar": "Visayas",
+    "Basilan": "Mindanao",
+    "Davao del Sur": "Mindanao",
+    "Lanao del Norte": "Mindanao",
+}
+
+
+def add_typhoon_features(df, storms):
+    """Add past-month typhoon counts per island group."""
+
+    rows = []
+
+    for _, s in storms.iterrows():
+        groups = [
+            g.strip()
+            for g in s["AFFECTED_ISLAND_GROUPS"].split(",")
+        ]
+
+        for month in pd.period_range(
+            s["STORM_START_DATE"],
+            s["STORM_END_DATE"],
+            freq="M"
+        ):
+            for group in groups:
+                rows.append({
+                    "month": month,
+                    "island_group": group
+                })
+
+    counts = (
+        pd.DataFrame(rows)
+        .groupby(["month", "island_group"])
+        .size()
+        .rename("n")
+    )
+
+    full = pd.MultiIndex.from_product(
+        [
+            pd.period_range("2020-05", "2026-10", freq="M"),
+            ["Luzon", "Visayas", "Mindanao"]
+        ],
+        names=["month", "island_group"]
+    )
+
+    t = (
+        counts.reindex(full, fill_value=0)
+        .reset_index()
+        .sort_values(["island_group", "month"])
+    )
+
+    grouped = t.groupby("island_group")["n"]
+
+    t["storm_lag1"] = grouped.shift(1)
+    t["storm_lag2"] = grouped.shift(2)
+
+    t["storm_roll3"] = grouped.transform(
+        lambda x: x.shift(1).rolling(3, min_periods=3).sum()
+    )
+
+    t = t.drop(columns="n")
+
+    out = df.copy()
+    out["month"] = out["date"].dt.to_period("M")
+    out["island_group"] = out["market"].map(MARKET_TO_ISLAND)
+
+    assert out["island_group"].notna().all(), (
+        out.loc[out["island_group"].isna(), "market"].unique()
+    )
+
+    original_rows = len(out)
+
+    out = out.merge(
+        t,
+        on=["month", "island_group"],
+        how="left"
+    )
+
+    assert len(out) == original_rows, "Merge changed the row count"
+
+    return out.drop(columns=["month", "island_group"]).assign(
+    month=df["date"].dt.month
+)
+
+
+
 def add_lag_features(df):
     """
     Add past-price features separately for each market.
@@ -197,6 +289,13 @@ def build_features(df):
     result = add_national_features(result)
     result = add_time_features(result)
 
+    if config.USE_TYPHOON:
+         storms = pd.read_csv(
+        config.STORM_FILE,
+        parse_dates=["STORM_START_DATE", "STORM_END_DATE"]
+         )
+         result = add_typhoon_features(result, storms)
+
     # Remove rows with unavailable historical features
     result = result.dropna().reset_index(drop=True)
 
@@ -209,3 +308,10 @@ def build_features(df):
 
     return result
 
+if __name__ == "__main__":
+    df = pd.read_csv(config.CLEAN_DATA_PATH, parse_dates=["date"])
+    result = build_features(df)
+
+    print("Feature dataset successfully built!")
+    print("Rows:", len(result))
+    print("Columns:", result.columns.tolist())

@@ -1,4 +1,3 @@
-
 """Final evaluation workflow for all Phase 4 tomato price models."""
 
 import joblib
@@ -9,7 +8,7 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
 from src import config
 from src.models import load_features, numeric_columns
-from src.lr_model import make_change_target
+from src.lr_model import build_lr_pipeline, make_change_target
 from src.split import chronological_split, validation_folds
 
 
@@ -130,10 +129,9 @@ def run():
     ]:
         model = joblib.load(config.MODELS_DIR / filename)
 
-        features = [
-            col for col in config.NUMERIC_FEATURES
-            if col not in set(exclude)
-        ] + config.CATEGORICAL_FEATURES
+        # Same feature list the model was trained with (includes storm
+        # columns when USE_TYPHOON is True).
+        _, features = build_lr_pipeline(exclude=exclude)
 
         delta = model.predict(test_lr[features])
         predictions[name] = (

@@ -37,7 +37,15 @@ def build_rf_standard(max_depth=5, min_samples_leaf=5, numeric_features=None):
         An unfitted sklearn Pipeline.
     """
 
-    numeric = list(numeric_features or config.NUMERIC_FEATURES)
+    numeric = list(
+        config.NUMERIC_FEATURES if numeric_features is None else numeric_features
+    )
+
+    if config.USE_TYPHOON:
+        numeric += [
+            feature for feature in config.TYPHOON_FEATURES
+            if feature not in numeric
+        ]
 
     prep = ColumnTransformer(
         [
@@ -49,6 +57,7 @@ def build_rf_standard(max_depth=5, min_samples_leaf=5, numeric_features=None):
             ("numeric", "passthrough", numeric),
         ]
     )
+
     forest = RandomForestRegressor(
         n_estimators=N_ESTIMATORS,
         max_depth=max_depth,
@@ -56,6 +65,7 @@ def build_rf_standard(max_depth=5, min_samples_leaf=5, numeric_features=None):
         random_state=config.RANDOM_STATE,
         n_jobs=-1,
     )
+
     return Pipeline([("prep", prep), ("rf", forest)])
 
 

@@ -1,0 +1,7 @@
+set,model,Val 1,Val 2,Mean val,Test MAE
+A main (no external),LR on change,13.628,22.15,17.889,15.652
+A main (no external),RF standard on price,13.974,23.765,18.869,13.629
+A main (no external),RF residual on change,13.545,23.642,18.593,14.092
+B typhoon,LR on change,12.923,20.462,16.693,16.592
+B typhoon,RF standard on price,14.052,23.848,18.95,11.986
+B typhoon,RF residual on change,13.554,23.618,18.586,13.186

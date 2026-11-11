@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 
 from src import config
+from src.features import add_typhoon_features
 from src.lr_model import fit_and_predict, make_change_target
 from src.models import (
     NO_YEAR_MONTH,
@@ -70,6 +71,13 @@ def build_next_month_features(data):
     new["t_index"] = (
         12 * (new["year"] - base.year) + (new["month"] - base.month)
     )
+
+    if config.USE_TYPHOON:
+        storms = pd.read_csv(
+            config.STORM_FILE,
+            parse_dates=["STORM_START_DATE", "STORM_END_DATE"],
+        )
+        new = add_typhoon_features(new, storms)
 
     return new, next_date
 
