@@ -252,11 +252,11 @@ Keep the simplest set that is not worse. This is decided together with the month
 - Validation did not predict the test ranking: Linear Regression had the lowest mean validation MAE of the algorithms and the worst test MAE. RF standard lost to naive in Val 1 (14.067 vs 13.600) and was not the validation choice. On validation, Linear Regression alone was ahead of the hybrid in Val 2 and on the mean.
 - The hybrid over-forecasts on average (+6.585 PHP/kg, inherited from Linear Regression's +13.290).
 
-**Verdict:** narrowly, and not reliably. A small improvement over naive is possible, especially when blended with naive, but one 120-row test year (12 months of 10 markets that move together) does not prove it. No significance test was run.
+**Verdict:** narrowly, and not reliably. A small improvement over naive is possible, especially when blended with naive, but one 120-row test year (12 months of 10 markets that move together) does not prove it. A paired bootstrap over the 12 test months (D19) gives a 95% CI of PHP -2.258 to 3.117/kg for the Hybrid’s improvement over naive, which includes zero.
 
 **Cross-checks:** `python -m src.evaluate` reproduces the notebook's test MAE, RMSE, R² and per-market beats-naive results (run on 11 Nov 2026). The notebook's checks pass, including a leakage check that rebuilds `price_lag1`, `price_lag3` and `price_roll3_mean` from the prices (680 of 710 rows verifiable).
 
-**Caveats:** one test year; per-market results rest on 12 months each; several feature sets were compared on the same two validation folds (D17, D18).
+**Caveats:** one test year; per-market results rest on 12 months each; several feature sets were compared on the same two validation folds (D17, D18); the bootstrap (D19) uses only 12 test months; the rolling-origin check (D20) uses three validation folds and does not include the test year.
 
 **Where:** `notebooks/04_results.ipynb`; `src/evaluate.py`; `reports/tables/final_model_comparison.csv`, `final_per_market_comparison.csv`, `results_table.csv`.
 
@@ -316,6 +316,49 @@ Both years pass the 0.05 threshold, so typhoon is adopted. The baseline hybrid r
 
 ---
 
+## D19 – Phase 4: Bootstrap Check of Hybrid vs. Naive
+
+**Decision:** Report a paired bootstrap as a supplementary uncertainty check on the Hybrid's test improvement over the Naive baseline. Do not treat the observed improvement as conclusive evidence of superiority.
+
+**Method:** Paired bootstrap, 10,000 repetitions, random seed 42, resampling the 12 monthly test periods (2025-07 to 2026-06) rather than individual rows, because the 10 markets move together within a month. For each month, improvement = Naive MAE minus Hybrid MAE; positive means the Hybrid is better.
+
+**Result:**
+- Mean monthly MAE improvement: PHP 0.408/kg (equals the test MAE difference in D16, 12.397 - 11.989).
+- 95% bootstrap confidence interval: PHP -2.258 to 3.117/kg.
+- Share of bootstrap samples with a positive improvement: 61.8% (this is not a p-value).
+
+**Interpretation:** The Hybrid beats naive in 8 of 12 months (D16), so the direction is positive, but the 95% interval includes zero. The data do not show that the improvement is consistent across months. Treat the result cautiously because it rests on only 12 test months.
+
+**Where:** `notebooks/04_results.ipynb`, section "Bootstrap Check: Hybrid vs. Naive".
+
+---
+
+## D20 – Phase 4: Rolling-Origin Evaluation
+
+**Decision:** Report a rolling-origin comparison as a stability check on the final comparison (D16). Use it descriptively; it does not change the model choice.
+
+**Method:** Three expanding-window folds, each 120 rows (12 months x 10 markets), with the same fixed settings as `04_results.ipynb` (typhoon features, D18) and no retuning. The hybrid partner is Linear Regression on change in every fold, as selected in D16.
+
+| Fold | Validation period | Training rows | Naive MAE | Hybrid MAE | Naive minus Hybrid |
+|---|---|---:|---:|---:|---:|
+| 1 | 2022-07 to 2023-06 | 230 | 10.185 | 9.019 | +1.166 |
+| 2 | 2023-07 to 2024-06 | 350 | 13.600 | 11.990 | +1.610 |
+| 3 | 2024-07 to 2025-06 | 470 | 27.146 | 22.552 | +4.594 |
+
+**Average MAE across folds (PHP/kg):** Linear Regression 14.358, Hybrid 14.520, RF residual 15.498, RF standard 15.772, Naive 16.977.
+
+**Findings:**
+- The Hybrid beats naive in all 3 folds. RF standard loses to naive in Fold 2 (14.067 vs 13.600); RF residual beats it there only by 0.046.
+- The advantage grows with volatility: the naive MAE rises from 10.2 to 13.6 to 27.1, and the Hybrid's gain rises from 1.2 to 1.6 to 4.6. Models still win slightly in the calmest fold, so the data support "small gains in calm periods, larger gains in volatile ones", not "models lose in calm periods".
+- Linear Regression has the lowest average MAE (14.358, Hybrid 14.520), but it is the worst model on the test year (D16), so it is not used alone.
+
+**Caveats:** Folds 2 and 3 are the same periods as Val 1 and Val 2 in D16, and the settings and hybrid partner were chosen on them, so only Fold 1 is new. Three folds are too few for a significance claim. The test year (D16) is not one of the folds.
+
+**Where:** `notebooks/04_results.ipynb` (rolling-origin section).
+
+---
+
+
 ## Status of Phase 1
 
 Cleaning and validation are complete: `data/interim/tomato_clean.csv` has 740 rows and 7 columns. SKILL.md section 2 and README.md are updated to match. Open: phases.md / team plan PDF (raw file name, `market_id`, cleaning wording) and confirm everyone can run `python -m src.data_loader`.
@@ -338,4 +381,4 @@ Cleaning and validation are complete: `data/interim/tomato_clean.csv` has 740 ro
 
 ## Status of Phase 4
 
-Typhoon features adopted by the validation rule (D18); final comparison and verdict in D16; extra mean-reversion features tested and not adopted (D17). `04_results.ipynb` runs top to bottom with all checks passing, and `python -m src.evaluate` reproduces its test numbers. Open: confirm the D17 numbers on a team machine; name the source of the storm file in the README; state in the report how many feature sets were compared on the two validation folds; the other `03_modeling_*` notebooks still show the run without typhoon features unless re-run.
+Typhoon features adopted by the validation rule (D18); final comparison and verdict in D16; extra mean-reversion features tested and not adopted (D17); bootstrap check of Hybrid vs. Naive added (D19); rolling-origin evaluation completed (D20). `04_results.ipynb` runs with all checks passing, including the bootstrap and rolling-origin evaluations, and `python -m src.evaluate` reproduces its test numbers. Open: confirm the D17 numbers on a team machine; name the source of the storm file in the README; state in the report how many feature sets were compared on the two validation folds; the other `03_modeling_*` notebooks still show the run without typhoon features unless re-run.
