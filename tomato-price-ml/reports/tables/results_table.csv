@@ -1,6 +1,6 @@
-Model,Val 1 MAE,Val 2 MAE,Test MAE,Test RMSE,Test R2,Markets beating naive (of 10),Beats naive on test MAE?
-Naive (last month),13.6,27.146,12.397,18.185,0.52,-,-
-Linear Regression on change,13.628,22.15,15.652,18.97,0.477,1,no
-RF standard on price,13.991,23.752,13.644,18.345,0.511,4,no
-RF residual on change,13.545,23.642,14.092,18.062,0.526,4,no
-Hybrid (50/50 naive + best model),12.225,23.056,12.036,16.464,0.606,5,yes
+Model,Val 1 MAE,Val 2 MAE,Test MAE,Test RMSE,Test R2,Test MASE,Test bias,Markets beating naive (of 10),Beats naive on test MAE?
+Naive (last month),13.6,27.146,12.397,18.185,0.52,0.821,-0.121,-,-
+Linear Regression on change,12.923,20.462,16.592,20.113,0.412,1.099,13.29,1,no
+RF standard on price,14.067,23.831,11.995,16.616,0.599,0.795,2.249,4,yes
+RF residual on change,13.554,23.618,13.186,17.465,0.557,0.873,6.892,4,no
+Hybrid (50/50 naive + best model),11.99,22.552,11.989,16.207,0.618,0.794,6.585,7,yes
