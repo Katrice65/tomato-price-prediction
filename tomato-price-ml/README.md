@@ -33,3 +33,11 @@ feature rows, then writes `reports/tables/forecast_next_month.csv`. The
 Random Forest settings are selected with chronological cross-validation.
 This is a forecast, not an accuracy test; compare it with actual prices once
 they become available.
+
+## Data Sources
+
+1. **Tomato Price Data:** World Food Programme (WFP), Food Prices for Philippines, obtained from the Humanitarian Data Exchange (HDX). The dataset contains monthly tomato retail prices from May 2020 to June 2026.
+
+2. **Typhoon Data:** International Best Track Archive for Climate Stewardship (IBTrACS), provided by NOAA's National Centers for Environmental Information (NCEI). The storm records were used to construct historical monthly typhoon count features for the selected Philippine island groups.
+
+   Source: [NOAA IBTrACS](https://www.ncei.noaa.gov/products/international-best-track-archive)
