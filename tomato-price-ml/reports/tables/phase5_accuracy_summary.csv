@@ -1,0 +1,6 @@
+Model,Val 1 MAE,Val 2 MAE,Test MAE,Test RMSE,Test R2,Markets beating naive (of 10),Error accuracy
+Naive (last month),13.600,27.146,12.397,18.185,0.520,-,85.6
+Linear Regression on change,12.923,20.462,16.592,20.113,0.412,1/10,78.7
+RF standard on price,14.067,23.831,11.995,16.616,0.599,4/10,85.7
+RF residual on change,13.554,23.618,13.186,17.465,0.557,4/10,83.4
+Hybrid (50/50 naive + Linear Regression),11.990,22.552,11.989,16.207,0.618,7/10,85.1
