@@ -4,7 +4,9 @@ Run from the tomato-price-ml directory:
     python predict_next_month.py
 
 All model variants are retrained on the complete feature dataset. The
-Random Forests select their settings with chronological TimeSeriesSplit CV.
+Random Forests use the settings selected for the paper on the two validation
+folds (read from reports/tables/training_metadata.csv): RF standard depth 5,
+leaf 5; RF residual depth 3, leaf 5. No new tuning is done here.
 The hybrid combines the last-month baseline with the validated LR
 no-year/month change model.
 """
@@ -17,12 +19,10 @@ from src.features import add_typhoon_features
 from src.lr_model import fit_and_predict, make_change_target
 from src.models import (
     NO_YEAR_MONTH,
-    RF_GRID,
     ResidualRegressor,
     load_features,
     make_lr,
     make_rf,
-    tune,
 )
 
 
@@ -82,6 +82,18 @@ def build_next_month_features(data):
     return new, next_date
 
 
+def paper_rf_settings():
+    """Random Forest settings chosen on the validation folds (the paper's settings)."""
+
+    meta = pd.read_csv(config.TABLES_DIR / "training_metadata.csv").iloc[0]
+    return {
+        "standard": (int(meta["rf_standard_max_depth"]),
+                     int(meta["rf_standard_min_samples_leaf"])),
+        "residual": (int(meta["rf_residual_max_depth"]),
+                     int(meta["rf_residual_min_samples_leaf"])),
+    }
+
+
 def forecast(data):
     """Fit every project model and return next-month prices by market."""
 
@@ -101,21 +113,23 @@ def forecast(data):
         model.fit(training[features], training[config.TARGET_COLUMN])
         predictions[name] = model.predict(future[features])
 
-    rf_template, rf_features = make_rf()
-    rf_standard, _ = tune(rf_template, RF_GRID, training, rf_features)
+    settings = paper_rf_settings()
+
+    rf_standard, rf_features = make_rf()
+    depth, leaf = settings["standard"]
+    rf_standard.named_steps["m"].set_params(
+        max_depth=depth, min_samples_leaf=leaf
+    )
+    rf_standard.fit(training[rf_features], training[config.TARGET_COLUMN])
     predictions["rf_standard"] = rf_standard.predict(future[rf_features])
 
-    residual_template = ResidualRegressor(rf_template)
-    residual_grid = {
-        f"estimator__{name}": values
-        for name, values in RF_GRID.items()
-    }
-    rf_residual, _ = tune(
-        residual_template,
-        residual_grid,
-        training,
-        rf_features,
+    residual_pipe, _ = make_rf()
+    depth, leaf = settings["residual"]
+    residual_pipe.named_steps["m"].set_params(
+        max_depth=depth, min_samples_leaf=leaf
     )
+    rf_residual = ResidualRegressor(residual_pipe)
+    rf_residual.fit(training[rf_features], training[config.TARGET_COLUMN])
     predictions["rf_residual"] = rf_residual.predict(future[rf_features])
 
     hybrid_training = make_change_target(training)

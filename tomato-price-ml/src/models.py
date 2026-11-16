@@ -183,7 +183,12 @@ def make_rf():
 
 
 def tune(estimator, grid, train, features):
-    """Grid search with TimeSeriesSplit on the training set only."""
+    """Legacy grid search with TimeSeriesSplit on the training set only.
+
+    The reported results do not use this function. They use the two
+    expanding-window validation folds (split.validation_folds) with
+    tune_rf_standard / tune_rf_residual.
+    """
 
     search = GridSearchCV(
         estimator,

@@ -6,6 +6,11 @@ Predict the monthly retail price of tomatoes (PHP/kg) per market.
 - **Algorithms:** Linear Regression and Random Forest Regressor
 
 Data: WFP Food Prices for Philippines (HDX), tomato subset, 2020 to 2026 - https://data.humdata.org/dataset/wfp-food-prices-for-philippines
+(source file `tomato_retail_prices_2020-05_2026-06_.xlsx`, accessed Nov 2026; not included in this repo because of its size. `python -m src.market_completeness` rebuilds the market-completeness table from it.)
+
+Storm records: `data/raw/ibtracs_philippines_unique_storms_2020_2026.csv`, described as derived from NOAA IBTrACS. TO CONFIRM: who prepared the file and the exact citation.
+
+Model selection: Random Forest settings and feature choices are made on two expanding-window validation folds inside the training period (`src/split.py`), never on the test year.
 
 ---
 
@@ -23,7 +28,7 @@ Python packages (`requirements.txt`):
 | Package | Used for |
 |---|---|
 | pandas, numpy | load, clean, feature building |
-| scikit-learn | models, pipelines, metrics, TimeSeriesSplit |
+| scikit-learn | models, pipelines, metrics |
 | matplotlib, seaborn | plots |
 | joblib | save/load models |
 | tabulate | print markdown tables |

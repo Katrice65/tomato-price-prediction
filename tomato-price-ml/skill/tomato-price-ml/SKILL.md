@@ -40,7 +40,7 @@ All facts below were verified by `python -m src.data_loader` (Phase 1, see `deci
    - Chronological split. Proposed: train 2020-05 .. 2025-06, test 2025-07 .. 2026-06 (12 months). Confirm in `decisions_log.md` before modelling. Never `train_test_split(shuffle=True)`.
 4. **Phase 4, Train and evaluate**
    - Models: naive baseline, Linear Regression, RF standard (predicts price), **RF residual (predicts price - price_lag1, adds lag back)**.
-   - Tune RF only with `TimeSeriesSplit` on the training set.
+   - Tune RF only on the two expanding-window validation folds inside the training period (`split.validation_folds`).
    - Evaluate on test: MAE, RMSE, R2 overall AND per market. Plot actual vs predicted per market.
    - Interpret: LR coefficients, RF `feature_importances_`, extrapolation check.
 5. **Phase 5, Results, report, documentation**
