@@ -382,3 +382,7 @@ Cleaning and validation are complete: `data/interim/tomato_clean.csv` has 740 ro
 ## Status of Phase 4
 
 Typhoon features adopted by the validation rule (D18); final comparison and verdict in D16; extra mean-reversion features tested and not adopted (D17); bootstrap check of Hybrid vs. Naive added (D19); rolling-origin evaluation completed (D20). `04_results.ipynb` runs with all checks passing, including the bootstrap and rolling-origin evaluations, and `python -m src.evaluate` reproduces its test numbers. Open: confirm the D17 numbers on a team machine; name the source of the storm file in the README; state in the report how many feature sets were compared on the two validation folds; the other `03_modeling_*` notebooks still show the run without typhoon features unless re-run.
+
+## Status of Phase 5 (Reviewing and Replacing old data)
+
+ check_rf_importance.py is currently in src/. It works with python -m src.check_rf_importance. Unblock-File on .venv resolved the Application Control block on the author’s laptop
