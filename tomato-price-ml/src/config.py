@@ -77,7 +77,10 @@ LAST_MONTH = "2026-06"
 
 # ---- Modelling settings (used from Phase 3 onward) ------------------------------
 RANDOM_STATE = 42
-N_SPLITS = 5  # TimeSeriesSplit folds, training set only
+# Legacy setting: used only by models.tune() (GridSearchCV with TimeSeriesSplit).
+# The reported results do NOT use it. Settings in the paper are chosen on the two
+# expanding-window validation folds from split.validation_folds().
+N_SPLITS = 5
 
 # PROVISIONAL (team plan). Final split is decided at the Nov 7 gate (D09).
 TEST_START = "2025-07-01"
@@ -105,8 +108,11 @@ LAG_FEATURES = [
     "price_roll3_mean", "dev_roll3", "momentum",
 ]
 
-# National features (Member B, D14). gap_national = price_lag1 - national_lag1,
-# so the trio is collinear for Linear Regression; compare sets in Phase 4.
+# National features (Member B, D14). gap_national = price_lag1 - national_lag1.
+# The 8 lag and cross-market columns (LAG_FEATURES + NATIONAL_FEATURES) are exact
+# linear combinations of price_lag1, price_lag2, price_lag3 and national_lag1
+# (rank 4 of 8, checked on the training rows). The models still fit, but individual
+# Linear Regression coefficients are not interpretable (see D24).
 NATIONAL_FEATURES = ["national_lag1", "gap_national"]
 
 # latitude / longitude are NOT numeric model features here: they repeat the

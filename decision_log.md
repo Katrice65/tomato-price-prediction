@@ -24,6 +24,8 @@ Numbers re-checked on 3 Nov 2026 with `python -m src.data_loader` on the real ra
 
 **Rule:** 4 Luzon, 3 Visayas, 3 Mindanao regions; in each, the complete market whose average price is closest to the region's median.
 
+**Not recorded (TO CONFIRM):** how the 10 regions were chosen from all regions that have a complete market. Write the reason here, or state that the list was fixed by hand. The list is hard-coded in `SELECTED_MARKETS` in `src/config.py`. The 97 / 63 counts come from the WFP Excel file, which is not in the repo because of its size; `python -m src.market_completeness <excel file>` rebuilds `reports/tables/market_completeness.csv` from it so the selection can be checked.
+
 | Region | Market |
 |---|---|
 | National Capital region | Metro Manila |
@@ -133,15 +135,15 @@ Also checked: columns equal `KEEP_COLUMNS`, no `usdprice`, `admin1`/`admin2` 1:1
 
 ## D10 – EDA C: Time Patterns and Naive Baseline
 
-**Decision:** Treat seasonality as present and propose `price_lag12` as a candidate feature. The yes/no is decided at the Nov 7 gate using validation results inside the training period only, never the test set (D09). The naive MAE of PHP 12.398/kg is the number all models must beat. The split was not changed because of any test-period result below.
+**Decision:** Treat seasonality as present and propose `price_lag12` as a candidate feature. The yes/no is decided at the Nov 7 gate using validation results inside the training period only, never the test set (D09). The naive MAE of PHP 12.397/kg is the number all models must beat. The split was not changed because of any test-period result below.
 
-**Seasonality (training period, price minus market-year mean):** highest in January (+PHP 21.28/kg) and December (+19.96), lowest in April (-16.80). The year x month heatmap shows average prices also differ across years ([name the high/low years from the heatmap]).
+**Seasonality (training rows, 2020-08 to 2025-06, price minus market-year mean):** highest in January (+PHP 18.90/kg), December (+18.48) and November (+17.62), lowest in April (-18.62) and May (-17.53). This replaces the first version, which used all 74 months (see D21). The year x month heatmap (all 74 months) shows average prices also differ across years: the yearly mean is highest in 2024 (PHP 101.76/kg) and lowest in 2021 (PHP 67.50/kg); 2020 and 2026 are partial years.
 
 **Autocorrelation (pooled over 10 markets, lags in months):** lag 1 = 0.747, lag 2 = 0.406, lag 3 = 0.194, lag 6 = 0.099, lag 12 = 0.401. The rise at lag 12 after the dip at lag 6 is consistent with a yearly pattern, though part of it may come from the upward price trend found in EDA B. Per-market values: `c_lag_correlation.csv`.
 
 **Month-to-month change:** 730 valid changes: 355 increases, 353 decreases, 22 unchanged (3.0%). Mean absolute change PHP 14.37/kg, median 9.00, largest 151.87.
 
-**Naive baseline ("price = last month's price, same market"):** test 2025-07 to 2026-06, 120 rows. MAE 12.398, RMSE 18.185, R² 0.520. This is lower than the whole-period mean absolute change of 14.37.
+**Naive baseline ("price = last month's price, same market"):** test 2025-07 to 2026-06, 120 rows. MAE 12.397, RMSE 18.185, R² 0.520. This is lower than the whole-period mean absolute change of 14.37.
 
 **Range check:** no test row exceeds its market's training maximum; all 10 test maxima are below their training maxima. The Dec 2024 – Jan 2025 spikes (D07) raised the training maxima.
 
@@ -268,6 +270,8 @@ Keep the simplest set that is not worse. This is decided together with the month
 
 **Why tested:** no single algorithm beat the naive baseline on the test year in the run without typhoon features (see D16 in `04_results.ipynb`), so two extra signals for spike reversal were checked: `dev_roll6` (last month's price minus the market's mean of the last 6 months) and `vol_roll6` (standard deviation of the same 6 months). Both use previous months only (shift before rolling), so the current price is never used.
 
+**Disclosure for the report:** the idea of looking for more features followed a test-year result (no algorithm beat naive in the run without typhoon features). Adoption rules used validation only, but the report states this order of events (Limitations; D22).
+
 **Duplicates found:** three other candidates were identical to features that already exist (maximum absolute difference 0.0): `price_diff1` = `momentum`, `nat_lag1` = `national_lag1`, `gap_nat` = `gap_national`. They were not tested again. `dev_roll6` is correlated 0.80 with the existing `dev_roll3`.
 
 **Method:** the two expanding-window validation folds from `04_results.ipynb` (Val 1 = 2023-07 to 2024-06, Val 2 = 2024-07 to 2025-06). The test year was not used. Settings as in `04_results.ipynb`: Linear Regression on change without `year` and `month`, RF standard `max_depth=5, min_samples_leaf=5`, RF residual `max_depth=3, min_samples_leaf=5`, 300 trees, `random_state=42`. Rows with a missing new value were removed for both feature sets, so training rows fall from 590 to 560 (fit parts 320 and 440 rows instead of 350 and 470). With all rows kept, the script reproduces the `04_results.ipynb` validation numbers (naive 13.600 / 27.146, Linear Regression mean 17.889, RF residual Val 1 13.545).
@@ -310,7 +314,7 @@ Both years pass the 0.05 threshold, so typhoon is adopted. The baseline hybrid r
 
 **Honest reading:** on validation the gain comes mostly from Linear Regression (mean 17.889 → 16.693); the Random Forests show no meaningful change. On test the picture is mixed: Linear Regression got worse (15.652 → 16.592) while RF standard (13.644 → 11.995), RF residual (14.092 → 13.186) and the hybrid (12.036 → 11.989) improved. Validation did not predict these test changes, so they are not evidence of a typhoon effect. The without-typhoon test numbers are for comparison only and were not used to decide.
 
-**Source:** storm file `data/raw/ibtracs_philippines_unique_storms_2020_2026.csv`. The citation and who prepared it still need to be confirmed and written in the README.
+**Source:** storm file `data/raw/ibtracs_philippines_unique_storms_2020_2026.csv`. The citation and who prepared it still need to be confirmed and written in the README (a placeholder is in `README.md`). The paper cites IBTrACS [2], [3]; keep that only after the source is confirmed.
 
 **Where:** `src/config.py`, `src/features.py`, `hybrid_typhoon.py`, `reports/tables/hybrid_typhoon_comparison.csv`, `hybrid_typhoon_models_alone.csv`.
 
@@ -359,6 +363,73 @@ Both years pass the 0.05 threshold, so typhoon is adopted. The baseline hybrid r
 ---
 
 
+## D21 – Seasonality Corrected to Training Rows
+
+**Decision:** Seasonality (`c_seasonality.csv`, Fig. 2) is measured on the training rows only, 2020-08 to 2025-06, so the test year does not inform the calendar features.
+
+**What was wrong:** the first version was computed on all 74 months (including the test year) but was labelled "training period" in D10, in the notebook and in the report draft. Cell 3 of `01_eda_C` now filters to training rows before computing the market-year means. The year x month heatmap still uses all 74 months and is descriptive only.
+
+**Corrected values (PHP/kg):**
+
+| Month | Old (all 74 months) | New (training rows) |
+|---|---|---|
+| January | +21.28 | +18.90 |
+| February | -0.61 | -1.43 |
+| March | -14.22 | -14.92 |
+| April | -16.80 | -18.62 |
+| May | -16.47 | -17.53 |
+| June | -14.32 | -13.79 |
+| July | -4.20 | +2.40 |
+| August | +2.30 | +3.97 |
+| September | +3.43 | +1.67 |
+| October | +6.90 | +3.73 |
+| November | +17.87 | +17.62 |
+| December | +19.96 | +18.48 |
+
+**Effect:** descriptive EDA only. No model, split, feature or test result changed. The pattern is the same (high in November to January, low in March to June), so adding month features (D10, D15) is still justified. January and December are nearly tied, so the report does not rank them. The first and last years are partial in the training rows (2020-08 to 2020-12 and 2025-01 to 2025-06), so their market-year means cover fewer months. The lag-12 autocorrelation and the other EDA statistics use all 74 months, and the report labels them so.
+
+**Where:** `notebooks/01_eda_C_time_patterns_and_baseline.ipynb` (cells 2, 3, 4, 6, 23, 25), `reports/tables/c_seasonality.csv`, `reports/figures/c_seasonality.png`.
+
+---
+
+## D22 – Terminology and Validation Comparisons (for the Report)
+
+**Decision:** The report compares five forecasts: the naive baseline (learns nothing), two learning algorithms (Linear Regression, and Random Forest in two variants, standard and residual), and a hybrid. The hybrid is a forecast combination, 0.5 x naive + 0.5 x LR (Eq. 3), not a separate algorithm. "Algorithm" means LR or RF; "model" or "forecast" can cover all five.
+
+**Comparisons made on the same two validation folds (state this in the report):** (1) calendar features with and without year and month (LR); (2) typhoon features on and off (D18); (3) extra mean-reversion features on and off (D17); (4) a grid of four settings (max_depth 3 or 5 and min_samples_leaf 5 or 10) for each of the two Random Forest variants. Because the same two folds are reused, small validation differences are indicative only.
+
+**Order of events to disclose:** the typhoon and mean-reversion experiments followed a run without typhoon features in which no algorithm beat naive on the test year (D16, D17). Adoption used a validation-only rule (D18), and the without-typhoon test numbers were not used to decide. The report's Limitations section states this.
+
+---
+
+## D23 – Next-Month Forecast Uses the Paper's Settings
+
+**Decision:** `src/predict_next_month.py` no longer re-tunes the Random Forests with `TimeSeriesSplit`. It reads the settings chosen on the two validation folds from `reports/tables/training_metadata.csv` (RF standard depth 5, leaf 5; RF residual depth 3, leaf 5), so the forecast uses the same settings as the report.
+
+**Effect:** `reports/tables/forecast_next_month.csv` was regenerated. The naive, Linear Regression and hybrid columns are unchanged. RF standard changed by up to 4.92 PHP/kg and RF residual by up to 1.31 PHP/kg in single markets. Test-year results are not affected.
+
+**Legacy:** `N_SPLITS` in `src/config.py` and `models.tune()` (GridSearchCV with TimeSeriesSplit) are kept but are not used for any reported result. README.md and SKILL.md now describe the two-fold validation.
+
+**Where:** `src/predict_next_month.py`, `src/config.py`, `src/models.py`, `README.md`, `skill/tomato-price-ml/SKILL.md`. New file: `src/market_completeness.py` (see D02).
+
+---
+
+## D24 – Lag and Cross-Market Features Are Exactly Collinear
+
+**Finding:** the 8 lag and cross-market columns (`price_lag1`, `price_lag2`, `price_lag3`, `price_roll3_mean`, `dev_roll3`, `momentum`, `national_lag1`, `gap_national`) span only 4 independent directions (rank 4 of 8, checked on the standardized training rows). The identities are exact:
+- `price_roll3_mean` = mean of `price_lag1`, `price_lag2`, `price_lag3`
+- `dev_roll3` = `price_lag1` - `price_roll3_mean`
+- `momentum` = `price_lag1` - `price_lag2`
+- `gap_national` = `price_lag1` - `national_lag1`
+
+**Decision:** keep the feature set as it is (fixed in D13 to D15). The models still fit and predict. Individual Linear Regression coefficients are NOT interpreted in the report. This is separate from the year / month / `t_index` collinearity in D15, which was handled by dropping year and month for LR.
+
+**Effect:** none on any result table. The Random Forests are not harmed by correlated inputs, but their importance is shared among related features, so the report reads importances by group (own history, calendar, typhoon, cross-market, market), not feature by feature.
+
+**Where it is stated in the report:** Section III.B (Features) and the Discussion (V).
+
+---
+
 ## Status of Phase 1
 
 Cleaning and validation are complete: `data/interim/tomato_clean.csv` has 740 rows and 7 columns. SKILL.md section 2 and README.md are updated to match. Open: phases.md / team plan PDF (raw file name, `market_id`, cleaning wording) and confirm everyone can run `python -m src.data_loader`.
@@ -369,7 +440,7 @@ Cleaning and validation are complete: `data/interim/tomato_clean.csv` has 740 ro
 
 ## Status of Phase 2, EDA B
 
-`01_eda_B_regional_differences.ipynb` is complete: 15 of 15 checks pass, 4 figures in `reports/figures/` and 5 tables in `reports/tables/`. Decisions D11 and D12 logged. Awaiting review by Member C (review policy). Open: the "[name the high/low years from the heatmap]" placeholder in D10 (EDA C) is still unfilled.
+`01_eda_B_regional_differences.ipynb` is complete: 15 of 15 checks pass, 4 figures in `reports/figures/` and 5 tables in `reports/tables/`. Decisions D11 and D12 logged. Awaiting review by Member C (review policy). The D10 placeholder for the high and low years is filled (2024 highest, 2021 lowest), and the seasonality table was corrected to training rows (D21).
 
 ## Status of Phase 3, Member B
 
@@ -381,7 +452,7 @@ Cleaning and validation are complete: `data/interim/tomato_clean.csv` has 740 ro
 
 ## Status of Phase 4
 
-Typhoon features adopted by the validation rule (D18); final comparison and verdict in D16; extra mean-reversion features tested and not adopted (D17); bootstrap check of Hybrid vs. Naive added (D19); rolling-origin evaluation completed (D20). `04_results.ipynb` runs with all checks passing, including the bootstrap and rolling-origin evaluations, and `python -m src.evaluate` reproduces its test numbers. Open: confirm the D17 numbers on a team machine; name the source of the storm file in the README; state in the report how many feature sets were compared on the two validation folds; the other `03_modeling_*` notebooks still show the run without typhoon features unless re-run.
+Typhoon features adopted by the validation rule (D18); final comparison and verdict in D16; extra mean-reversion features tested and not adopted (D17); bootstrap check of Hybrid vs. Naive added (D19); rolling-origin evaluation completed (D20). `04_results.ipynb` runs with all checks passing, including the bootstrap and rolling-origin evaluations, and `python -m src.evaluate` reproduces its test numbers. Open: confirm the D17 numbers on a team machine; name the source of the storm file in the README; state in the report how many comparisons were made on the two validation folds (listed in D22); the lag collinearity is recorded in D24; confirm how the 10 regions were chosen (D02) and run `src/market_completeness.py` where the Excel file is; the other `03_modeling_*` notebooks still show the run without typhoon features unless re-run.
 
 ## Status of Phase 5 (Reviewing and Replacing old data)
 
