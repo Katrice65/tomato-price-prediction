@@ -1,9 +1,11 @@
 pandas
 numpy
 scipy
-scikit-learn
+scikit-learn==1.9.1
 matplotlib
 seaborn
 joblib
 tabulate
 jupyterlab
+streamlit
+plotly

@@ -1,0 +1,721 @@
+date,market,model,actual,predicted
+2025-07-15,Basilan,Hybrid,107.14,108.3532
+2025-07-15,Basilan,RF Standard,107.14,103.5904
+2025-07-15,Basilan,RF Residual,107.14,111.8587
+2025-07-15,Basilan,Linear Regression,107.14,110.3311
+2025-07-15,Basilan,Linear Regression (no year/month),107.14,109.5665
+2025-07-15,Basilan,Naive,107.14,107.14
+2025-07-15,Batangas,Hybrid,86.38,84.121
+2025-07-15,Batangas,RF Standard,86.38,82.713
+2025-07-15,Batangas,RF Residual,86.38,88.1066
+2025-07-15,Batangas,Linear Regression,86.38,91.9161
+2025-07-15,Batangas,Linear Regression (no year/month),86.38,91.992
+2025-07-15,Batangas,Naive,86.38,76.25
+2025-07-15,Cebu,Hybrid,71.88,84.1535
+2025-07-15,Cebu,RF Standard,71.88,82.5014
+2025-07-15,Cebu,RF Residual,71.88,85.8037
+2025-07-15,Cebu,Linear Regression,71.88,94.9049
+2025-07-15,Cebu,Linear Regression (no year/month),71.88,94.5569
+2025-07-15,Cebu,Naive,71.88,73.75
+2025-07-15,Davao del Sur,Hybrid,50.13,62.5267
+2025-07-15,Davao del Sur,RF Standard,50.13,63.3289
+2025-07-15,Davao del Sur,RF Residual,50.13,67.88
+2025-07-15,Davao del Sur,Linear Regression,50.13,69.5726
+2025-07-15,Davao del Sur,Linear Regression (no year/month),50.13,69.4235
+2025-07-15,Davao del Sur,Naive,50.13,55.63
+2025-07-15,Eastern Samar,Hybrid,75.75,96.9931
+2025-07-15,Eastern Samar,RF Standard,75.75,97.3788
+2025-07-15,Eastern Samar,RF Residual,75.75,104.1085
+2025-07-15,Eastern Samar,Linear Regression,75.75,100.9044
+2025-07-15,Eastern Samar,Linear Regression (no year/month),75.75,100.4862
+2025-07-15,Eastern Samar,Naive,75.75,93.5
+2025-07-15,Ilocos Norte,Hybrid,47.5,68.537
+2025-07-15,Ilocos Norte,RF Standard,47.5,82.6045
+2025-07-15,Ilocos Norte,RF Residual,47.5,72.9123
+2025-07-15,Ilocos Norte,Linear Regression,47.5,77.0563
+2025-07-15,Ilocos Norte,Linear Regression (no year/month),47.5,77.0741
+2025-07-15,Ilocos Norte,Naive,47.5,60.0
+2025-07-15,Iloilo,Hybrid,97.5,103.4777
+2025-07-15,Iloilo,RF Standard,97.5,116.0579
+2025-07-15,Iloilo,RF Residual,97.5,109.8047
+2025-07-15,Iloilo,Linear Regression,97.5,108.5094
+2025-07-15,Iloilo,Linear Regression (no year/month),97.5,108.2054
+2025-07-15,Iloilo,Naive,97.5,98.75
+2025-07-15,Lanao del Norte,Hybrid,68.75,81.4733
+2025-07-15,Lanao del Norte,RF Standard,68.75,79.2715
+2025-07-15,Lanao del Norte,RF Residual,68.75,84.8976
+2025-07-15,Lanao del Norte,Linear Regression,68.75,84.7651
+2025-07-15,Lanao del Norte,Linear Regression (no year/month),68.75,84.1965
+2025-07-15,Lanao del Norte,Naive,68.75,78.75
+2025-07-15,Masbate,Hybrid,91.25,105.4014
+2025-07-15,Masbate,RF Standard,91.25,105.2711
+2025-07-15,Masbate,RF Residual,91.25,108.6977
+2025-07-15,Masbate,Linear Regression,91.25,108.577
+2025-07-15,Masbate,Linear Regression (no year/month),91.25,108.3028
+2025-07-15,Masbate,Naive,91.25,102.5
+2025-07-15,Metro Manila,Hybrid,68.47,77.2318
+2025-07-15,Metro Manila,RF Standard,68.47,82.1304
+2025-07-15,Metro Manila,RF Residual,68.47,81.2714
+2025-07-15,Metro Manila,Linear Regression,68.47,85.1128
+2025-07-15,Metro Manila,Linear Regression (no year/month),68.47,85.1536
+2025-07-15,Metro Manila,Naive,68.47,69.31
+2025-08-15,Basilan,Hybrid,105.71,110.4064
+2025-08-15,Basilan,RF Standard,105.71,103.1957
+2025-08-15,Basilan,RF Residual,105.71,111.6377
+2025-08-15,Basilan,Linear Regression,105.71,115.0808
+2025-08-15,Basilan,Linear Regression (no year/month),105.71,113.6729
+2025-08-15,Basilan,Naive,105.71,107.14
+2025-08-15,Batangas,Hybrid,77.5,99.6492
+2025-08-15,Batangas,RF Standard,77.5,100.2672
+2025-08-15,Batangas,RF Residual,77.5,104.6665
+2025-08-15,Batangas,Linear Regression,77.5,114.8659
+2025-08-15,Batangas,Linear Regression (no year/month),77.5,112.9185
+2025-08-15,Batangas,Naive,77.5,86.38
+2025-08-15,Cebu,Hybrid,76.25,83.242
+2025-08-15,Cebu,RF Standard,76.25,81.895
+2025-08-15,Cebu,RF Residual,76.25,83.7701
+2025-08-15,Cebu,Linear Regression,76.25,95.6825
+2025-08-15,Cebu,Linear Regression (no year/month),76.25,94.6041
+2025-08-15,Cebu,Naive,76.25,71.88
+2025-08-15,Davao del Sur,Hybrid,45.13,59.8867
+2025-08-15,Davao del Sur,RF Standard,45.13,52.7674
+2025-08-15,Davao del Sur,RF Residual,45.13,62.3837
+2025-08-15,Davao del Sur,Linear Regression,45.13,70.9138
+2025-08-15,Davao del Sur,Linear Regression (no year/month),45.13,69.6435
+2025-08-15,Davao del Sur,Naive,45.13,50.13
+2025-08-15,Eastern Samar,Hybrid,77.25,81.7652
+2025-08-15,Eastern Samar,RF Standard,77.25,78.8605
+2025-08-15,Eastern Samar,RF Residual,77.25,81.2373
+2025-08-15,Eastern Samar,Linear Regression,77.25,88.8229
+2025-08-15,Eastern Samar,Linear Regression (no year/month),77.25,87.7805
+2025-08-15,Eastern Samar,Naive,77.25,75.75
+2025-08-15,Ilocos Norte,Hybrid,45.0,61.2134
+2025-08-15,Ilocos Norte,RF Standard,45.0,57.0931
+2025-08-15,Ilocos Norte,RF Residual,45.0,66.2234
+2025-08-15,Ilocos Norte,Linear Regression,45.0,76.4372
+2025-08-15,Ilocos Norte,Linear Regression (no year/month),45.0,74.9267
+2025-08-15,Ilocos Norte,Naive,45.0,47.5
+2025-08-15,Iloilo,Hybrid,96.0,100.5179
+2025-08-15,Iloilo,RF Standard,96.0,97.4842
+2025-08-15,Iloilo,RF Residual,96.0,102.382
+2025-08-15,Iloilo,Linear Regression,96.0,104.5691
+2025-08-15,Iloilo,Linear Regression (no year/month),96.0,103.5357
+2025-08-15,Iloilo,Naive,96.0,97.5
+2025-08-15,Lanao del Norte,Hybrid,61.88,76.436
+2025-08-15,Lanao del Norte,RF Standard,61.88,78.6761
+2025-08-15,Lanao del Norte,RF Residual,61.88,79.6069
+2025-08-15,Lanao del Norte,Linear Regression,61.88,85.5284
+2025-08-15,Lanao del Norte,Linear Regression (no year/month),61.88,84.1221
+2025-08-15,Lanao del Norte,Naive,61.88,68.75
+2025-08-15,Masbate,Hybrid,92.5,100.849
+2025-08-15,Masbate,RF Standard,92.5,92.411
+2025-08-15,Masbate,RF Residual,92.5,101.1051
+2025-08-15,Masbate,Linear Regression,92.5,112.1884
+2025-08-15,Masbate,Linear Regression (no year/month),92.5,110.448
+2025-08-15,Masbate,Naive,92.5,91.25
+2025-08-15,Metro Manila,Hybrid,84.94,84.1674
+2025-08-15,Metro Manila,RF Standard,84.94,87.0467
+2025-08-15,Metro Manila,RF Residual,84.94,86.9177
+2025-08-15,Metro Manila,Linear Regression,84.94,101.774
+2025-08-15,Metro Manila,Linear Regression (no year/month),84.94,99.8648
+2025-08-15,Metro Manila,Naive,84.94,68.47
+2025-09-15,Basilan,Hybrid,108.57,111.1099
+2025-09-15,Basilan,RF Standard,108.57,102.2389
+2025-09-15,Basilan,RF Residual,108.57,110.1474
+2025-09-15,Basilan,Linear Regression,108.57,118.006
+2025-09-15,Basilan,Linear Regression (no year/month),108.57,116.5099
+2025-09-15,Basilan,Naive,108.57,105.71
+2025-09-15,Batangas,Hybrid,118.75,96.9835
+2025-09-15,Batangas,RF Standard,118.75,92.2384
+2025-09-15,Batangas,RF Residual,118.75,92.4825
+2025-09-15,Batangas,Linear Regression,118.75,118.8337
+2025-09-15,Batangas,Linear Regression (no year/month),118.75,116.4671
+2025-09-15,Batangas,Naive,118.75,77.5
+2025-09-15,Cebu,Hybrid,88.75,89.1275
+2025-09-15,Cebu,RF Standard,88.75,82.2776
+2025-09-15,Cebu,RF Residual,88.75,88.2114
+2025-09-15,Cebu,Linear Regression,88.75,103.3575
+2025-09-15,Cebu,Linear Regression (no year/month),88.75,102.0049
+2025-09-15,Cebu,Naive,88.75,76.25
+2025-09-15,Davao del Sur,Hybrid,62.25,58.6672
+2025-09-15,Davao del Sur,RF Standard,62.25,50.6252
+2025-09-15,Davao del Sur,RF Residual,62.25,57.38
+2025-09-15,Davao del Sur,Linear Regression,62.25,73.6109
+2025-09-15,Davao del Sur,Linear Regression (no year/month),62.25,72.2044
+2025-09-15,Davao del Sur,Naive,62.25,45.13
+2025-09-15,Eastern Samar,Hybrid,96.13,88.2756
+2025-09-15,Eastern Samar,RF Standard,96.13,82.2701
+2025-09-15,Eastern Samar,RF Residual,96.13,89.075
+2025-09-15,Eastern Samar,Linear Regression,96.13,100.9534
+2025-09-15,Eastern Samar,Linear Regression (no year/month),96.13,99.3012
+2025-09-15,Eastern Samar,Naive,96.13,77.25
+2025-09-15,Ilocos Norte,Hybrid,65.0,68.1203
+2025-09-15,Ilocos Norte,RF Standard,65.0,53.7969
+2025-09-15,Ilocos Norte,RF Residual,65.0,66.3727
+2025-09-15,Ilocos Norte,Linear Regression,65.0,93.948
+2025-09-15,Ilocos Norte,Linear Regression (no year/month),65.0,91.2407
+2025-09-15,Ilocos Norte,Naive,65.0,45.0
+2025-09-15,Iloilo,Hybrid,98.25,101.1992
+2025-09-15,Iloilo,RF Standard,98.25,97.0443
+2025-09-15,Iloilo,RF Residual,98.25,100.7504
+2025-09-15,Iloilo,Linear Regression,98.25,107.8661
+2025-09-15,Iloilo,Linear Regression (no year/month),98.25,106.3985
+2025-09-15,Iloilo,Naive,98.25,96.0
+2025-09-15,Lanao del Norte,Hybrid,71.88,74.5825
+2025-09-15,Lanao del Norte,RF Standard,71.88,75.9971
+2025-09-15,Lanao del Norte,RF Residual,71.88,74.0453
+2025-09-15,Lanao del Norte,Linear Regression,71.88,88.79
+2025-09-15,Lanao del Norte,Linear Regression (no year/month),71.88,87.285
+2025-09-15,Lanao del Norte,Naive,71.88,61.88
+2025-09-15,Masbate,Hybrid,102.5,110.7614
+2025-09-15,Masbate,RF Standard,102.5,98.643
+2025-09-15,Masbate,RF Residual,102.5,105.0445
+2025-09-15,Masbate,Linear Regression,102.5,131.8265
+2025-09-15,Masbate,Linear Regression (no year/month),102.5,129.0228
+2025-09-15,Masbate,Naive,102.5,92.5
+2025-09-15,Metro Manila,Hybrid,132.87,105.0365
+2025-09-15,Metro Manila,RF Standard,132.87,115.2315
+2025-09-15,Metro Manila,RF Residual,132.87,106.467
+2025-09-15,Metro Manila,Linear Regression,132.87,127.7867
+2025-09-15,Metro Manila,Linear Regression (no year/month),132.87,125.1331
+2025-09-15,Metro Manila,Naive,132.87,84.94
+2025-10-15,Basilan,Hybrid,108.57,115.9434
+2025-10-15,Basilan,RF Standard,108.57,103.2442
+2025-10-15,Basilan,RF Residual,108.57,113.5436
+2025-10-15,Basilan,Linear Regression,108.57,123.8528
+2025-10-15,Basilan,Linear Regression (no year/month),108.57,123.3168
+2025-10-15,Basilan,Naive,108.57,108.57
+2025-10-15,Batangas,Hybrid,121.25,138.224
+2025-10-15,Batangas,RF Standard,121.25,150.3087
+2025-10-15,Batangas,RF Residual,121.25,142.026
+2025-10-15,Batangas,Linear Regression,121.25,159.233
+2025-10-15,Batangas,Linear Regression (no year/month),121.25,157.6979
+2025-10-15,Batangas,Naive,121.25,118.75
+2025-10-15,Cebu,Hybrid,100.0,102.8931
+2025-10-15,Cebu,RF Standard,100.0,100.388
+2025-10-15,Cebu,RF Residual,100.0,105.2933
+2025-10-15,Cebu,Linear Regression,100.0,117.6635
+2025-10-15,Cebu,Linear Regression (no year/month),100.0,117.0361
+2025-10-15,Cebu,Naive,100.0,88.75
+2025-10-15,Davao del Sur,Hybrid,76.25,76.2735
+2025-10-15,Davao del Sur,RF Standard,76.25,79.9802
+2025-10-15,Davao del Sur,RF Residual,76.25,74.8951
+2025-10-15,Davao del Sur,Linear Regression,76.25,90.817
+2025-10-15,Davao del Sur,Linear Regression (no year/month),76.25,90.2969
+2025-10-15,Davao del Sur,Naive,76.25,62.25
+2025-10-15,Eastern Samar,Hybrid,115.5,108.1502
+2025-10-15,Eastern Samar,RF Standard,115.5,118.596
+2025-10-15,Eastern Samar,RF Residual,115.5,112.9009
+2025-10-15,Eastern Samar,Linear Regression,115.5,120.9227
+2025-10-15,Eastern Samar,Linear Regression (no year/month),115.5,120.1703
+2025-10-15,Eastern Samar,Naive,115.5,96.13
+2025-10-15,Ilocos Norte,Hybrid,97.5,90.4569
+2025-10-15,Ilocos Norte,RF Standard,97.5,106.2558
+2025-10-15,Ilocos Norte,RF Residual,97.5,89.988
+2025-10-15,Ilocos Norte,Linear Regression,97.5,117.1327
+2025-10-15,Ilocos Norte,Linear Regression (no year/month),97.5,115.9138
+2025-10-15,Ilocos Norte,Naive,97.5,65.0
+2025-10-15,Iloilo,Hybrid,99.5,107.4632
+2025-10-15,Iloilo,RF Standard,99.5,97.8394
+2025-10-15,Iloilo,RF Residual,99.5,107.2527
+2025-10-15,Iloilo,Linear Regression,99.5,117.4572
+2025-10-15,Iloilo,Linear Regression (no year/month),99.5,116.6764
+2025-10-15,Iloilo,Naive,99.5,98.25
+2025-10-15,Lanao del Norte,Hybrid,83.75,86.6017
+2025-10-15,Lanao del Norte,RF Standard,83.75,82.5302
+2025-10-15,Lanao del Norte,RF Residual,83.75,84.0964
+2025-10-15,Lanao del Norte,Linear Regression,83.75,101.8454
+2025-10-15,Lanao del Norte,Linear Regression (no year/month),83.75,101.3234
+2025-10-15,Lanao del Norte,Naive,83.75,71.88
+2025-10-15,Masbate,Hybrid,110.0,123.9266
+2025-10-15,Masbate,RF Standard,110.0,120.4469
+2025-10-15,Masbate,RF Residual,110.0,122.2552
+2025-10-15,Masbate,Linear Regression,110.0,146.55
+2025-10-15,Masbate,Linear Regression (no year/month),110.0,145.3531
+2025-10-15,Masbate,Naive,110.0,102.5
+2025-10-15,Metro Manila,Hybrid,137.44,147.0891
+2025-10-15,Metro Manila,RF Standard,137.44,161.7742
+2025-10-15,Metro Manila,RF Residual,137.44,152.7707
+2025-10-15,Metro Manila,Linear Regression,137.44,162.5451
+2025-10-15,Metro Manila,Linear Regression (no year/month),137.44,161.3083
+2025-10-15,Metro Manila,Naive,137.44,132.87
+2025-11-15,Basilan,Hybrid,108.57,116.5664
+2025-11-15,Basilan,RF Standard,108.57,105.5523
+2025-11-15,Basilan,RF Residual,108.57,116.2121
+2025-11-15,Basilan,Linear Regression,108.57,123.2363
+2025-11-15,Basilan,Linear Regression (no year/month),108.57,124.5628
+2025-11-15,Basilan,Naive,108.57,108.57
+2025-11-15,Batangas,Hybrid,133.0,134.8892
+2025-11-15,Batangas,RF Standard,133.0,124.3218
+2025-11-15,Batangas,RF Residual,133.0,129.408
+2025-11-15,Batangas,Linear Regression,133.0,147.6982
+2025-11-15,Batangas,Linear Regression (no year/month),133.0,148.5285
+2025-11-15,Batangas,Naive,133.0,121.25
+2025-11-15,Cebu,Hybrid,97.5,113.3324
+2025-11-15,Cebu,RF Standard,97.5,111.2216
+2025-11-15,Cebu,RF Residual,97.5,116.372
+2025-11-15,Cebu,Linear Regression,97.5,125.7144
+2025-11-15,Cebu,Linear Regression (no year/month),97.5,126.6649
+2025-11-15,Cebu,Naive,97.5,100.0
+2025-11-15,Davao del Sur,Hybrid,65.0,85.9566
+2025-11-15,Davao del Sur,RF Standard,65.0,86.6327
+2025-11-15,Davao del Sur,RF Residual,65.0,91.259
+2025-11-15,Davao del Sur,Linear Regression,65.0,94.1116
+2025-11-15,Davao del Sur,Linear Regression (no year/month),65.0,95.6633
+2025-11-15,Davao del Sur,Naive,65.0,76.25
+2025-11-15,Eastern Samar,Hybrid,100.75,124.2214
+2025-11-15,Eastern Samar,RF Standard,100.75,128.5445
+2025-11-15,Eastern Samar,RF Residual,100.75,130.5032
+2025-11-15,Eastern Samar,Linear Regression,100.75,132.0155
+2025-11-15,Eastern Samar,Linear Regression (no year/month),100.75,132.9428
+2025-11-15,Eastern Samar,Naive,100.75,115.5
+2025-11-15,Ilocos Norte,Hybrid,83.75,116.4734
+2025-11-15,Ilocos Norte,RF Standard,83.75,154.3194
+2025-11-15,Ilocos Norte,RF Residual,83.75,123.9173
+2025-11-15,Ilocos Norte,Linear Regression,83.75,135.0051
+2025-11-15,Ilocos Norte,Linear Regression (no year/month),83.75,135.4468
+2025-11-15,Ilocos Norte,Naive,83.75,97.5
+2025-11-15,Iloilo,Hybrid,100.75,111.5354
+2025-11-15,Iloilo,RF Standard,100.75,101.0425
+2025-11-15,Iloilo,RF Residual,100.75,114.1904
+2025-11-15,Iloilo,Linear Regression,100.75,122.78
+2025-11-15,Iloilo,Linear Regression (no year/month),100.75,123.5709
+2025-11-15,Iloilo,Naive,100.75,99.5
+2025-11-15,Lanao del Norte,Hybrid,78.13,95.8969
+2025-11-15,Lanao del Norte,RF Standard,78.13,100.3877
+2025-11-15,Lanao del Norte,RF Residual,78.13,98.3881
+2025-11-15,Lanao del Norte,Linear Regression,78.13,106.5718
+2025-11-15,Lanao del Norte,Linear Regression (no year/month),78.13,108.0438
+2025-11-15,Lanao del Norte,Naive,78.13,83.75
+2025-11-15,Masbate,Hybrid,116.88,130.7811
+2025-11-15,Masbate,RF Standard,116.88,121.5883
+2025-11-15,Masbate,RF Residual,116.88,131.0056
+2025-11-15,Masbate,Linear Regression,116.88,151.1548
+2025-11-15,Masbate,Linear Regression (no year/month),116.88,151.5622
+2025-11-15,Masbate,Naive,116.88,110.0
+2025-11-15,Metro Manila,Hybrid,129.88,143.9212
+2025-11-15,Metro Manila,RF Standard,129.88,126.9897
+2025-11-15,Metro Manila,RF Residual,129.88,132.0535
+2025-11-15,Metro Manila,Linear Regression,129.88,149.6062
+2025-11-15,Metro Manila,Linear Regression (no year/month),129.88,150.4025
+2025-11-15,Metro Manila,Naive,129.88,137.44
+2025-12-15,Basilan,Hybrid,108.57,118.2776
+2025-12-15,Basilan,RF Standard,108.57,105.7017
+2025-12-15,Basilan,RF Residual,108.57,119.2949
+2025-12-15,Basilan,Linear Regression,108.57,124.7332
+2025-12-15,Basilan,Linear Regression (no year/month),108.57,127.9852
+2025-12-15,Basilan,Naive,108.57,108.57
+2025-12-15,Batangas,Hybrid,128.75,134.1715
+2025-12-15,Batangas,RF Standard,128.75,130.5444
+2025-12-15,Batangas,RF Residual,128.75,129.6883
+2025-12-15,Batangas,Linear Regression,128.75,130.7945
+2025-12-15,Batangas,Linear Regression (no year/month),128.75,135.343
+2025-12-15,Batangas,Naive,128.75,133.0
+2025-12-15,Cebu,Hybrid,106.88,110.3866
+2025-12-15,Cebu,RF Standard,106.88,101.8582
+2025-12-15,Cebu,RF Residual,106.88,111.2225
+2025-12-15,Cebu,Linear Regression,106.88,119.9855
+2025-12-15,Cebu,Linear Regression (no year/month),106.88,123.2731
+2025-12-15,Cebu,Naive,106.88,97.5
+2025-12-15,Davao del Sur,Hybrid,60.0,75.3048
+2025-12-15,Davao del Sur,RF Standard,60.0,80.1208
+2025-12-15,Davao del Sur,RF Residual,60.0,83.1567
+2025-12-15,Davao del Sur,Linear Regression,60.0,82.0473
+2025-12-15,Davao del Sur,Linear Regression (no year/month),60.0,85.6095
+2025-12-15,Davao del Sur,Naive,60.0,65.0
+2025-12-15,Eastern Samar,Hybrid,108.88,109.3009
+2025-12-15,Eastern Samar,RF Standard,108.88,100.1432
+2025-12-15,Eastern Samar,RF Residual,108.88,108.0491
+2025-12-15,Eastern Samar,Linear Regression,108.88,114.4633
+2025-12-15,Eastern Samar,Linear Regression (no year/month),108.88,117.8517
+2025-12-15,Eastern Samar,Naive,108.88,100.75
+2025-12-15,Ilocos Norte,Hybrid,105.0,88.6549
+2025-12-15,Ilocos Norte,RF Standard,105.0,104.9144
+2025-12-15,Ilocos Norte,RF Residual,105.0,102.5251
+2025-12-15,Ilocos Norte,Linear Regression,105.0,88.3193
+2025-12-15,Ilocos Norte,Linear Regression (no year/month),105.0,93.5599
+2025-12-15,Ilocos Norte,Naive,105.0,83.75
+2025-12-15,Iloilo,Hybrid,113.75,113.8093
+2025-12-15,Iloilo,RF Standard,113.75,102.3693
+2025-12-15,Iloilo,RF Residual,113.75,114.4725
+2025-12-15,Iloilo,Linear Regression,113.75,123.7686
+2025-12-15,Iloilo,Linear Regression (no year/month),113.75,126.8685
+2025-12-15,Iloilo,Naive,113.75,100.75
+2025-12-15,Lanao del Norte,Hybrid,73.75,90.4822
+2025-12-15,Lanao del Norte,RF Standard,73.75,82.3525
+2025-12-15,Lanao del Norte,RF Residual,73.75,94.704
+2025-12-15,Lanao del Norte,Linear Regression,73.75,99.3088
+2025-12-15,Lanao del Norte,Linear Regression (no year/month),73.75,102.8344
+2025-12-15,Lanao del Norte,Naive,73.75,78.13
+2025-12-15,Masbate,Hybrid,138.75,125.3265
+2025-12-15,Masbate,RF Standard,138.75,119.9623
+2025-12-15,Masbate,RF Residual,138.75,135.1726
+2025-12-15,Masbate,Linear Regression,138.75,128.9876
+2025-12-15,Masbate,Linear Regression (no year/month),138.75,133.773
+2025-12-15,Masbate,Naive,138.75,116.88
+2025-12-15,Metro Manila,Hybrid,152.08,126.4541
+2025-12-15,Metro Manila,RF Standard,152.08,121.933
+2025-12-15,Metro Manila,RF Residual,152.08,117.4888
+2025-12-15,Metro Manila,Linear Regression,152.08,118.4494
+2025-12-15,Metro Manila,Linear Regression (no year/month),152.08,123.0282
+2025-12-15,Metro Manila,Naive,152.08,129.88
+2026-01-15,Basilan,Hybrid,110.0,119.9978
+2026-01-15,Basilan,RF Standard,110.0,105.6451
+2026-01-15,Basilan,RF Residual,110.0,119.2085
+2026-01-15,Basilan,Linear Regression,110.0,136.2257
+2026-01-15,Basilan,Linear Regression (no year/month),110.0,131.4257
+2026-01-15,Basilan,Naive,110.0,108.57
+2026-01-15,Batangas,Hybrid,137.5,124.2866
+2026-01-15,Batangas,RF Standard,137.5,106.9536
+2026-01-15,Batangas,RF Residual,137.5,117.0885
+2026-01-15,Batangas,Linear Regression,137.5,123.3703
+2026-01-15,Batangas,Linear Regression (no year/month),137.5,119.8233
+2026-01-15,Batangas,Naive,137.5,128.75
+2026-01-15,Cebu,Hybrid,143.5,120.3758
+2026-01-15,Cebu,RF Standard,143.5,106.7226
+2026-01-15,Cebu,RF Residual,143.5,117.8595
+2026-01-15,Cebu,Linear Regression,143.5,138.942
+2026-01-15,Cebu,Linear Regression (no year/month),143.5,133.8717
+2026-01-15,Cebu,Naive,143.5,106.88
+2026-01-15,Davao del Sur,Hybrid,98.75,74.8495
+2026-01-15,Davao del Sur,RF Standard,98.75,90.3443
+2026-01-15,Davao del Sur,RF Residual,98.75,79.0456
+2026-01-15,Davao del Sur,Linear Regression,98.75,94.5901
+2026-01-15,Davao del Sur,Linear Regression (no year/month),98.75,89.699
+2026-01-15,Davao del Sur,Naive,98.75,60.0
+2026-01-15,Eastern Samar,Hybrid,132.88,120.5339
+2026-01-15,Eastern Samar,RF Standard,132.88,106.3844
+2026-01-15,Eastern Samar,RF Residual,132.88,119.8021
+2026-01-15,Eastern Samar,Linear Regression,132.88,137.5031
+2026-01-15,Eastern Samar,Linear Regression (no year/month),132.88,132.1877
+2026-01-15,Eastern Samar,Naive,132.88,108.88
+2026-01-15,Ilocos Norte,Hybrid,87.5,104.8989
+2026-01-15,Ilocos Norte,RF Standard,87.5,120.4457
+2026-01-15,Ilocos Norte,RF Residual,87.5,121.9116
+2026-01-15,Ilocos Norte,Linear Regression,87.5,108.8041
+2026-01-15,Ilocos Norte,Linear Regression (no year/month),87.5,104.7978
+2026-01-15,Ilocos Norte,Naive,87.5,105.0
+2026-01-15,Iloilo,Hybrid,138.75,126.2281
+2026-01-15,Iloilo,RF Standard,138.75,115.1598
+2026-01-15,Iloilo,RF Residual,138.75,124.7585
+2026-01-15,Iloilo,Linear Regression,138.75,143.7534
+2026-01-15,Iloilo,Linear Regression (no year/month),138.75,138.7062
+2026-01-15,Iloilo,Naive,138.75,113.75
+2026-01-15,Lanao del Norte,Hybrid,115.0,89.4762
+2026-01-15,Lanao del Norte,RF Standard,115.0,96.1573
+2026-01-15,Lanao del Norte,RF Residual,115.0,90.8319
+2026-01-15,Lanao del Norte,Linear Regression,115.0,109.999
+2026-01-15,Lanao del Norte,Linear Regression (no year/month),115.0,105.2024
+2026-01-15,Lanao del Norte,Naive,115.0,73.75
+2026-01-15,Masbate,Hybrid,158.75,138.348
+2026-01-15,Masbate,RF Standard,158.75,130.2064
+2026-01-15,Masbate,RF Residual,158.75,143.0794
+2026-01-15,Masbate,Linear Regression,158.75,141.62
+2026-01-15,Masbate,Linear Regression (no year/month),158.75,137.9459
+2026-01-15,Masbate,Naive,158.75,138.75
+2026-01-15,Metro Manila,Hybrid,146.01,142.5979
+2026-01-15,Metro Manila,RF Standard,146.01,128.8693
+2026-01-15,Metro Manila,RF Residual,146.01,135.1058
+2026-01-15,Metro Manila,Linear Regression,146.01,137.2031
+2026-01-15,Metro Manila,Linear Regression (no year/month),146.01,133.1158
+2026-01-15,Metro Manila,Naive,146.01,152.08
+2026-02-15,Basilan,Hybrid,117.14,118.2934
+2026-02-15,Basilan,RF Standard,117.14,102.8704
+2026-02-15,Basilan,RF Residual,117.14,119.006
+2026-02-15,Basilan,Linear Regression,117.14,128.039
+2026-02-15,Basilan,Linear Regression (no year/month),117.14,126.5868
+2026-02-15,Basilan,Naive,117.14,110.0
+2026-02-15,Batangas,Hybrid,93.75,131.5169
+2026-02-15,Batangas,RF Standard,93.75,101.4472
+2026-02-15,Batangas,RF Residual,93.75,121.2939
+2026-02-15,Batangas,Linear Regression,93.75,127.108
+2026-02-15,Batangas,Linear Regression (no year/month),93.75,125.5338
+2026-02-15,Batangas,Naive,93.75,137.5
+2026-02-15,Cebu,Hybrid,150.75,144.6107
+2026-02-15,Cebu,RF Standard,150.75,131.0506
+2026-02-15,Cebu,RF Residual,150.75,151.9175
+2026-02-15,Cebu,Linear Regression,150.75,147.1972
+2026-02-15,Cebu,Linear Regression (no year/month),150.75,145.7213
+2026-02-15,Cebu,Naive,150.75,143.5
+2026-02-15,Davao del Sur,Hybrid,98.75,105.6928
+2026-02-15,Davao del Sur,RF Standard,98.75,123.6982
+2026-02-15,Davao del Sur,RF Residual,98.75,115.4031
+2026-02-15,Davao del Sur,Linear Regression,98.75,114.3492
+2026-02-15,Davao del Sur,Linear Regression (no year/month),98.75,112.6355
+2026-02-15,Davao del Sur,Naive,98.75,98.75
+2026-02-15,Eastern Samar,Hybrid,107.25,134.5104
+2026-02-15,Eastern Samar,RF Standard,107.25,118.064
+2026-02-15,Eastern Samar,RF Residual,107.25,141.8304
+2026-02-15,Eastern Samar,Linear Regression,107.25,137.5807
+2026-02-15,Eastern Samar,Linear Regression (no year/month),107.25,136.1408
+2026-02-15,Eastern Samar,Naive,107.25,132.88
+2026-02-15,Ilocos Norte,Hybrid,33.75,85.3192
+2026-02-15,Ilocos Norte,RF Standard,33.75,85.6597
+2026-02-15,Ilocos Norte,RF Residual,33.75,95.0475
+2026-02-15,Ilocos Norte,Linear Regression,33.75,84.0921
+2026-02-15,Ilocos Norte,Linear Regression (no year/month),33.75,83.1383
+2026-02-15,Ilocos Norte,Naive,33.75,87.5
+2026-02-15,Iloilo,Hybrid,89.5,139.9243
+2026-02-15,Iloilo,RF Standard,89.5,124.9854
+2026-02-15,Iloilo,RF Residual,89.5,144.0738
+2026-02-15,Iloilo,Linear Regression,89.5,142.4663
+2026-02-15,Iloilo,Linear Regression (no year/month),89.5,141.0986
+2026-02-15,Iloilo,Naive,89.5,138.75
+2026-02-15,Lanao del Norte,Hybrid,98.13,122.2441
+2026-02-15,Lanao del Norte,RF Standard,98.13,128.598
+2026-02-15,Lanao del Norte,RF Residual,98.13,131.2933
+2026-02-15,Lanao del Norte,Linear Regression,98.13,131.2114
+2026-02-15,Lanao del Norte,Linear Regression (no year/month),98.13,129.4883
+2026-02-15,Lanao del Norte,Naive,98.13,115.0
+2026-02-15,Masbate,Hybrid,108.75,150.0252
+2026-02-15,Masbate,RF Standard,108.75,113.5629
+2026-02-15,Masbate,RF Residual,108.75,124.1452
+2026-02-15,Masbate,Linear Regression,108.75,142.541
+2026-02-15,Masbate,Linear Regression (no year/month),108.75,141.3004
+2026-02-15,Masbate,Naive,108.75,158.75
+2026-02-15,Metro Manila,Hybrid,74.08,132.3982
+2026-02-15,Metro Manila,RF Standard,74.08,96.63
+2026-02-15,Metro Manila,RF Residual,74.08,108.1528
+2026-02-15,Metro Manila,Linear Regression,74.08,119.9946
+2026-02-15,Metro Manila,Linear Regression (no year/month),74.08,118.7864
+2026-02-15,Metro Manila,Naive,74.08,146.01
+2026-03-15,Basilan,Hybrid,107.14,119.3644
+2026-03-15,Basilan,RF Standard,107.14,102.5084
+2026-03-15,Basilan,RF Residual,107.14,122.0752
+2026-03-15,Basilan,Linear Regression,107.14,121.3732
+2026-03-15,Basilan,Linear Regression (no year/month),107.14,121.5888
+2026-03-15,Basilan,Naive,107.14,117.14
+2026-03-15,Batangas,Hybrid,81.88,91.2106
+2026-03-15,Batangas,RF Standard,81.88,86.5913
+2026-03-15,Batangas,RF Residual,81.88,71.2021
+2026-03-15,Batangas,Linear Regression,81.88,88.6074
+2026-03-15,Batangas,Linear Regression (no year/month),81.88,88.6713
+2026-03-15,Batangas,Naive,81.88,93.75
+2026-03-15,Cebu,Hybrid,101.97,138.4596
+2026-03-15,Cebu,RF Standard,101.97,103.2205
+2026-03-15,Cebu,RF Residual,101.97,117.8301
+2026-03-15,Cebu,Linear Regression,101.97,125.545
+2026-03-15,Cebu,Linear Regression (no year/month),101.97,126.1692
+2026-03-15,Cebu,Naive,101.97,150.75
+2026-03-15,Davao del Sur,Hybrid,79.75,93.5329
+2026-03-15,Davao del Sur,RF Standard,79.75,97.1719
+2026-03-15,Davao del Sur,RF Residual,79.75,104.4376
+2026-03-15,Davao del Sur,Linear Regression,79.75,87.5658
+2026-03-15,Davao del Sur,Linear Regression (no year/month),79.75,88.3157
+2026-03-15,Davao del Sur,Naive,79.75,98.75
+2026-03-15,Eastern Samar,Hybrid,92.63,103.1214
+2026-03-15,Eastern Samar,RF Standard,92.63,93.4362
+2026-03-15,Eastern Samar,RF Residual,92.63,89.9761
+2026-03-15,Eastern Samar,Linear Regression,92.63,98.2912
+2026-03-15,Eastern Samar,Linear Regression (no year/month),92.63,98.9929
+2026-03-15,Eastern Samar,Naive,92.63,107.25
+2026-03-15,Ilocos Norte,Hybrid,26.88,41.4195
+2026-03-15,Ilocos Norte,RF Standard,26.88,27.2583
+2026-03-15,Ilocos Norte,RF Residual,26.88,43.0219
+2026-03-15,Ilocos Norte,Linear Regression,26.88,49.2305
+2026-03-15,Ilocos Norte,Linear Regression (no year/month),26.88,49.0891
+2026-03-15,Ilocos Norte,Naive,26.88,33.75
+2026-03-15,Iloilo,Hybrid,80.0,88.3818
+2026-03-15,Iloilo,RF Standard,80.0,82.0155
+2026-03-15,Iloilo,RF Residual,80.0,67.1016
+2026-03-15,Iloilo,Linear Regression,80.0,86.3815
+2026-03-15,Iloilo,Linear Regression (no year/month),80.0,87.2637
+2026-03-15,Iloilo,Naive,80.0,89.5
+2026-03-15,Lanao del Norte,Hybrid,107.5,95.3735
+2026-03-15,Lanao del Norte,RF Standard,107.5,90.5631
+2026-03-15,Lanao del Norte,RF Residual,107.5,98.5537
+2026-03-15,Lanao del Norte,Linear Regression,107.5,91.7189
+2026-03-15,Lanao del Norte,Linear Regression (no year/month),107.5,92.617
+2026-03-15,Lanao del Norte,Naive,107.5,98.13
+2026-03-15,Masbate,Hybrid,91.25,101.9757
+2026-03-15,Masbate,RF Standard,91.25,91.3532
+2026-03-15,Masbate,RF Residual,91.25,84.3228
+2026-03-15,Masbate,Linear Regression,91.25,95.0075
+2026-03-15,Masbate,Linear Regression (no year/month),91.25,95.2014
+2026-03-15,Masbate,Naive,91.25,108.75
+2026-03-15,Metro Manila,Hybrid,60.71,70.941
+2026-03-15,Metro Manila,RF Standard,60.71,68.9266
+2026-03-15,Metro Manila,RF Residual,60.71,49.8505
+2026-03-15,Metro Manila,Linear Regression,60.71,67.8791
+2026-03-15,Metro Manila,Linear Regression (no year/month),60.71,67.8021
+2026-03-15,Metro Manila,Naive,60.71,74.08
+2026-04-15,Basilan,Hybrid,108.57,108.2938
+2026-04-15,Basilan,RF Standard,108.57,100.8234
+2026-04-15,Basilan,RF Residual,108.57,103.7752
+2026-04-15,Basilan,Linear Regression,108.57,108.6306
+2026-04-15,Basilan,Linear Regression (no year/month),108.57,109.4476
+2026-04-15,Basilan,Naive,108.57,107.14
+2026-04-15,Batangas,Hybrid,81.88,85.6112
+2026-04-15,Batangas,RF Standard,81.88,68.4094
+2026-04-15,Batangas,RF Residual,81.88,88.7746
+2026-04-15,Batangas,Linear Regression,81.88,88.6922
+2026-04-15,Batangas,Linear Regression (no year/month),81.88,89.3423
+2026-04-15,Batangas,Naive,81.88,81.88
+2026-04-15,Cebu,Hybrid,123.25,94.9149
+2026-04-15,Cebu,RF Standard,123.25,88.3298
+2026-04-15,Cebu,RF Residual,123.25,78.1175
+2026-04-15,Cebu,Linear Regression,123.25,87.2841
+2026-04-15,Cebu,Linear Regression (no year/month),123.25,87.8597
+2026-04-15,Cebu,Naive,123.25,101.97
+2026-04-15,Davao del Sur,Hybrid,70.75,75.8608
+2026-04-15,Davao del Sur,RF Standard,70.75,74.564
+2026-04-15,Davao del Sur,RF Residual,70.75,82.36
+2026-04-15,Davao del Sur,Linear Regression,70.75,71.3196
+2026-04-15,Davao del Sur,Linear Regression (no year/month),70.75,71.9716
+2026-04-15,Davao del Sur,Naive,70.75,79.75
+2026-04-15,Eastern Samar,Hybrid,96.88,94.9061
+2026-04-15,Eastern Samar,RF Standard,96.88,86.656
+2026-04-15,Eastern Samar,RF Residual,96.88,100.1037
+2026-04-15,Eastern Samar,Linear Regression,96.88,97.1437
+2026-04-15,Eastern Samar,Linear Regression (no year/month),96.88,97.1822
+2026-04-15,Eastern Samar,Naive,96.88,92.63
+2026-04-15,Ilocos Norte,Hybrid,38.13,42.2678
+2026-04-15,Ilocos Norte,RF Standard,38.13,26.8442
+2026-04-15,Ilocos Norte,RF Residual,38.13,40.7668
+2026-04-15,Ilocos Norte,Linear Regression,38.13,56.9738
+2026-04-15,Ilocos Norte,Linear Regression (no year/month),38.13,57.6556
+2026-04-15,Ilocos Norte,Naive,38.13,26.88
+2026-04-15,Iloilo,Hybrid,91.0,89.0706
+2026-04-15,Iloilo,RF Standard,91.0,75.9862
+2026-04-15,Iloilo,RF Residual,91.0,89.3569
+2026-04-15,Iloilo,Linear Regression,91.0,98.3931
+2026-04-15,Iloilo,Linear Regression (no year/month),91.0,98.1412
+2026-04-15,Iloilo,Naive,91.0,80.0
+2026-04-15,Lanao del Norte,Hybrid,103.75,104.8683
+2026-04-15,Lanao del Norte,RF Standard,103.75,100.163
+2026-04-15,Lanao del Norte,RF Residual,103.75,109.9969
+2026-04-15,Lanao del Norte,Linear Regression,103.75,101.9854
+2026-04-15,Lanao del Norte,Linear Regression (no year/month),103.75,102.2367
+2026-04-15,Lanao del Norte,Naive,103.75,107.5
+2026-04-15,Masbate,Hybrid,83.75,92.726
+2026-04-15,Masbate,RF Standard,83.75,84.8087
+2026-04-15,Masbate,RF Residual,83.75,97.3894
+2026-04-15,Masbate,Linear Regression,83.75,93.6834
+2026-04-15,Masbate,Linear Regression (no year/month),83.75,94.2021
+2026-04-15,Masbate,Naive,83.75,91.25
+2026-04-15,Metro Manila,Hybrid,62.11,69.7274
+2026-04-15,Metro Manila,RF Standard,62.11,68.546
+2026-04-15,Metro Manila,RF Residual,62.11,74.2234
+2026-04-15,Metro Manila,Linear Regression,62.11,78.4668
+2026-04-15,Metro Manila,Linear Regression (no year/month),62.11,78.7449
+2026-04-15,Metro Manila,Naive,62.11,60.71
+2026-05-15,Basilan,Hybrid,111.43,111.1781
+2026-05-15,Basilan,RF Standard,111.43,103.3195
+2026-05-15,Basilan,RF Residual,111.43,112.3625
+2026-05-15,Basilan,Linear Regression,111.43,113.1355
+2026-05-15,Basilan,Linear Regression (no year/month),111.43,113.7861
+2026-05-15,Basilan,Naive,111.43,108.57
+2026-05-15,Batangas,Hybrid,85.0,88.4639
+2026-05-15,Batangas,RF Standard,85.0,82.2595
+2026-05-15,Batangas,RF Residual,85.0,91.4725
+2026-05-15,Batangas,Linear Regression,85.0,94.0743
+2026-05-15,Batangas,Linear Regression (no year/month),85.0,95.0478
+2026-05-15,Batangas,Naive,85.0,81.88
+2026-05-15,Cebu,Hybrid,108.5,119.5488
+2026-05-15,Cebu,RF Standard,108.5,119.4509
+2026-05-15,Cebu,RF Residual,108.5,129.3626
+2026-05-15,Cebu,Linear Regression,108.5,115.6371
+2026-05-15,Cebu,Linear Regression (no year/month),108.5,115.8476
+2026-05-15,Cebu,Naive,108.5,123.25
+2026-05-15,Davao del Sur,Hybrid,75.13,71.786
+2026-05-15,Davao del Sur,RF Standard,75.13,76.7577
+2026-05-15,Davao del Sur,RF Residual,75.13,80.3989
+2026-05-15,Davao del Sur,Linear Regression,75.13,72.2956
+2026-05-15,Davao del Sur,Linear Regression (no year/month),75.13,72.822
+2026-05-15,Davao del Sur,Naive,75.13,70.75
+2026-05-15,Eastern Samar,Hybrid,84.0,98.8941
+2026-05-15,Eastern Samar,RF Standard,84.0,97.1739
+2026-05-15,Eastern Samar,RF Residual,84.0,105.0859
+2026-05-15,Eastern Samar,Linear Regression,84.0,99.9439
+2026-05-15,Eastern Samar,Linear Regression (no year/month),84.0,100.9082
+2026-05-15,Eastern Samar,Naive,84.0,96.88
+2026-05-15,Ilocos Norte,Hybrid,34.38,53.7368
+2026-05-15,Ilocos Norte,RF Standard,34.38,46.1667
+2026-05-15,Ilocos Norte,RF Residual,34.38,49.5755
+2026-05-15,Ilocos Norte,Linear Regression,34.38,68.1618
+2026-05-15,Ilocos Norte,Linear Regression (no year/month),34.38,69.3435
+2026-05-15,Ilocos Norte,Naive,34.38,38.13
+2026-05-15,Iloilo,Hybrid,89.75,98.0077
+2026-05-15,Iloilo,RF Standard,89.75,98.2162
+2026-05-15,Iloilo,RF Residual,89.75,104.56
+2026-05-15,Iloilo,Linear Regression,89.75,103.8962
+2026-05-15,Iloilo,Linear Regression (no year/month),89.75,105.0155
+2026-05-15,Iloilo,Naive,89.75,91.0
+2026-05-15,Lanao del Norte,Hybrid,98.75,99.8768
+2026-05-15,Lanao del Norte,RF Standard,98.75,97.7325
+2026-05-15,Lanao del Norte,RF Residual,98.75,107.7107
+2026-05-15,Lanao del Norte,Linear Regression,98.75,95.1278
+2026-05-15,Lanao del Norte,Linear Regression (no year/month),98.75,96.0036
+2026-05-15,Lanao del Norte,Naive,98.75,103.75
+2026-05-15,Masbate,Hybrid,85.0,90.4229
+2026-05-15,Masbate,RF Standard,85.0,87.0298
+2026-05-15,Masbate,RF Residual,85.0,88.3262
+2026-05-15,Masbate,Linear Regression,85.0,96.1906
+2026-05-15,Masbate,Linear Regression (no year/month),85.0,97.0958
+2026-05-15,Masbate,Naive,85.0,83.75
+2026-05-15,Metro Manila,Hybrid,64.26,74.3597
+2026-05-15,Metro Manila,RF Standard,64.26,74.2568
+2026-05-15,Metro Manila,RF Residual,64.26,73.1971
+2026-05-15,Metro Manila,Linear Regression,64.26,85.5617
+2026-05-15,Metro Manila,Linear Regression (no year/month),64.26,86.6094
+2026-05-15,Metro Manila,Naive,64.26,62.11
+2026-06-15,Basilan,Hybrid,112.86,113.9085
+2026-06-15,Basilan,RF Standard,112.86,103.7613
+2026-06-15,Basilan,RF Residual,112.86,115.1189
+2026-06-15,Basilan,Linear Regression,112.86,116.1853
+2026-06-15,Basilan,Linear Regression (no year/month),112.86,116.3869
+2026-06-15,Basilan,Naive,112.86,111.43
+2026-06-15,Batangas,Hybrid,76.25,91.7123
+2026-06-15,Batangas,RF Standard,76.25,91.1099
+2026-06-15,Batangas,RF Residual,76.25,94.6832
+2026-06-15,Batangas,Linear Regression,76.25,97.8952
+2026-06-15,Batangas,Linear Regression (no year/month),76.25,98.4246
+2026-06-15,Batangas,Naive,76.25,85.0
+2026-06-15,Cebu,Hybrid,97.0,104.2498
+2026-06-15,Cebu,RF Standard,97.0,96.4677
+2026-06-15,Cebu,RF Residual,97.0,93.3326
+2026-06-15,Cebu,Linear Regression,97.0,99.4542
+2026-06-15,Cebu,Linear Regression (no year/month),97.0,99.9997
+2026-06-15,Cebu,Naive,97.0,108.5
+2026-06-15,Davao del Sur,Hybrid,71.88,77.9269
+2026-06-15,Davao del Sur,RF Standard,71.88,80.1178
+2026-06-15,Davao del Sur,RF Residual,71.88,85.8708
+2026-06-15,Davao del Sur,Linear Regression,71.88,80.687
+2026-06-15,Davao del Sur,Linear Regression (no year/month),71.88,80.7239
+2026-06-15,Davao del Sur,Naive,71.88,75.13
+2026-06-15,Eastern Samar,Hybrid,75.0,88.115
+2026-06-15,Eastern Samar,RF Standard,75.0,86.4797
+2026-06-15,Eastern Samar,RF Residual,75.0,88.1383
+2026-06-15,Eastern Samar,Linear Regression,75.0,91.8301
+2026-06-15,Eastern Samar,Linear Regression (no year/month),75.0,92.2299
+2026-06-15,Eastern Samar,Naive,75.0,84.0
+2026-06-15,Ilocos Norte,Hybrid,47.5,48.95
+2026-06-15,Ilocos Norte,RF Standard,47.5,44.2169
+2026-06-15,Ilocos Norte,RF Residual,47.5,45.6582
+2026-06-15,Ilocos Norte,Linear Regression,47.5,62.6192
+2026-06-15,Ilocos Norte,Linear Regression (no year/month),47.5,63.5199
+2026-06-15,Ilocos Norte,Naive,47.5,34.38
+2026-06-15,Iloilo,Hybrid,97.25,95.6592
+2026-06-15,Iloilo,RF Standard,97.25,92.0853
+2026-06-15,Iloilo,RF Residual,97.25,94.9204
+2026-06-15,Iloilo,Linear Regression,97.25,101.0682
+2026-06-15,Iloilo,Linear Regression (no year/month),97.25,101.5684
+2026-06-15,Iloilo,Naive,97.25,89.75
+2026-06-15,Lanao del Norte,Hybrid,95.0,96.7807
+2026-06-15,Lanao del Norte,RF Standard,95.0,96.1363
+2026-06-15,Lanao del Norte,RF Residual,95.0,102.8231
+2026-06-15,Lanao del Norte,Linear Regression,95.0,94.7499
+2026-06-15,Lanao del Norte,Linear Regression (no year/month),95.0,94.8114
+2026-06-15,Lanao del Norte,Naive,95.0,98.75
+2026-06-15,Masbate,Hybrid,85.0,93.6175
+2026-06-15,Masbate,RF Standard,85.0,90.9025
+2026-06-15,Masbate,RF Residual,85.0,94.4301
+2026-06-15,Masbate,Linear Regression,85.0,101.7956
+2026-06-15,Masbate,Linear Regression (no year/month),85.0,102.235
+2026-06-15,Masbate,Naive,85.0,85.0
+2026-06-15,Metro Manila,Hybrid,72.32,76.5344
+2026-06-15,Metro Manila,RF Standard,72.32,76.6182
+2026-06-15,Metro Manila,RF Residual,72.32,75.3712
+2026-06-15,Metro Manila,Linear Regression,72.32,88.1475
+2026-06-15,Metro Manila,Linear Regression (no year/month),72.32,88.8087
+2026-06-15,Metro Manila,Naive,72.32,64.26
