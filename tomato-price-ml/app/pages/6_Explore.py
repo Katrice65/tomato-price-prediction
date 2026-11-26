@@ -133,7 +133,7 @@ def stat(label, value, sub="", tone="#4F8FE8", value_color=None):
 
 
 def show(fig):
-    st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
+    st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
 
 
 # ============================================================
@@ -284,7 +284,7 @@ for col, (key, label) in zip(nav_cols, SECTIONS):
             type="primary" if st.session_state["explore_view"] == key else "secondary",
             on_click=set_view,
             args=(key,),
-            use_container_width=True,
+            width="stretch",
         )
 
 view = st.session_state["explore_view"]

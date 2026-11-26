@@ -4,6 +4,8 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
+import helpers
+
 
 # ============================================================
 # FILES AND CONSTANTS
@@ -226,11 +228,11 @@ avg_change = market_data["change_percent"].mean()
 hero(
     "Market comparison",
     "How will prices move across the 10 markets?",
-    "Each dot is one market, coloured by the forecast change from June to July. "
+    f"Each dot is one market, coloured by the forecast change from {helpers.latest_month():%B} to {helpers.forecast_month():%B}. "
     "Pick a market on the right to see its numbers next to the Naive baseline.",
     [
-        ("Latest data: Jun 2026", "#4F8FE8"),
-        ("Forecasting: Jul 2026", "#E47769"),
+        (f"Latest data: {helpers.latest_month():%b %Y}", "#4F8FE8"),
+        (f"Forecasting: {helpers.forecast_month():%b %Y}", "#E47769"),
         (f"Model: {selected_model}", "#9870D5"),
         ("PHP per kg", "#20A89A"),
     ],
@@ -322,7 +324,7 @@ with map_col:
                 xanchor="left", x=0.01, bgcolor="rgba(128,128,128,0.15)",
             ),
         )
-        st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
+        st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
 
 with side_col:
     markets = market_data["market"].tolist()
@@ -346,10 +348,10 @@ with side_col:
     st.markdown(
         f'<div class="focus" style="--tone:{tone}">'
         f'<div class="focus-market">📍 {focus_market}</div>'
-        f'<div class="focus-price">₱{row["forecast_price"]:.2f}<span> /kg in Jul</span></div>'
+        f'<div class="focus-price">₱{row["forecast_price"]:.2f}<span> /kg in {helpers.forecast_month():%b}</span></div>'
         f'<div class="focus-change" style="color:{tone}">{arrow(row["price_change"])} '
-        f'₱{row["price_change"]:+.2f} ({row["change_percent"]:+.1f}%) vs June</div>'
-        f'<div class="focus-row"><span>Last price (Jun)</span><b>₱{row["last_price"]:.2f}</b></div>'
+        f'₱{row["price_change"]:+.2f} ({row["change_percent"]:+.1f}%) vs {helpers.latest_month():%B}</div>'
+        f'<div class="focus-row"><span>Last price ({helpers.latest_month():%b})</span><b>₱{row["last_price"]:.2f}</b></div>'
         f'<div class="focus-row"><span>Naive forecast</span><b>₱{row["last_price"]:.2f}</b></div>'
         f'<div class="focus-row"><span>Beats Naive (test year)</span>{badge}</div>'
         f'</div>',
@@ -393,13 +395,13 @@ table_data = table_data[
 
 st.dataframe(
     table_data,
-    use_container_width=True,
+    width="stretch",
     hide_index=True,
     column_config={
         "market": st.column_config.TextColumn("Market"),
         "direction": st.column_config.TextColumn("Direction"),
-        "last_price": st.column_config.NumberColumn("Last price (Jun)", format="₱%.2f"),
-        "forecast_price": st.column_config.NumberColumn(f"Forecast (Jul)", format="₱%.2f"),
+        "last_price": st.column_config.NumberColumn(f"Last price ({helpers.latest_month():%b})", format="₱%.2f"),
+        "forecast_price": st.column_config.NumberColumn(f"Forecast ({helpers.forecast_month():%b})", format="₱%.2f"),
         "price_change": st.column_config.NumberColumn("Change (PHP/kg)", format="%+.2f"),
         "change_percent": st.column_config.NumberColumn("Change (%)", format="%+.1f%%"),
         "beats_naive": st.column_config.CheckboxColumn(
@@ -417,7 +419,7 @@ with download_col:
         beats_naive=table_data["beats_naive"].map({True: "Yes", False: "No"}).fillna("N/A")
     ).rename(columns={
         "market": "Market", "direction": "Direction",
-        "last_price": "Last price Jun (PHP/kg)", "forecast_price": "Forecast Jul (PHP/kg)",
+        "last_price": f"Last price {helpers.latest_month():%b} (PHP/kg)", "forecast_price": f"Forecast {helpers.forecast_month():%b} (PHP/kg)",
         "price_change": "Change (PHP/kg)", "change_percent": "Change (%)",
         "beats_naive": "Beats Naive",
     }).to_csv(index=False).encode("utf-8")
@@ -426,7 +428,7 @@ with download_col:
         data=csv_data,
         file_name=f"market_comparison_jul_2026_{forecast_column}.csv",
         mime="text/csv",
-        use_container_width=True,
+        width="stretch",
     )
 with note_col:
     st.caption(
