@@ -450,7 +450,7 @@ with src1:
     st.link_button(
         "Open WFP dataset ↗",
         "https://data.humdata.org/dataset/wfp-food-prices-for-philippines",
-        use_container_width=True,
+        width="stretch",
     )
 
 with src2:
@@ -460,7 +460,7 @@ with src2:
     st.link_button(
         "Open NOAA IBTrACS ↗",
         "https://www.ncei.noaa.gov/products/international-best-track-archive",
-        use_container_width=True,
+        width="stretch",
     )
 
 

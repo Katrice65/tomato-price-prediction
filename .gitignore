@@ -1,6 +1,15 @@
-.agents/
-.claude/
-.venv/
+# Python
 __pycache__/
-.pytest_cache/
+*.py[cod]
+.venv/
+venv/
 .ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Streamlit local secrets
+.streamlit/secrets.toml

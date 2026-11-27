@@ -273,7 +273,7 @@ with table_col:
 
     st.dataframe(
         performance[shown],
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
         column_config=column_config,
     )
@@ -307,7 +307,7 @@ with chart_col:
         margin=dict(l=5, r=20, t=30, b=10),
         showlegend=False,
     )
-    st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
+    st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
     st.markdown(
         f'<span style="color:{GOOD}">■</span> beats Naive &nbsp; '
         f'<span style="color:{BAD}">■</span> worse than Naive &nbsp; '
@@ -366,7 +366,7 @@ with fig_col1:
         st.image(
             str(actual_pred_path),
             caption="Actual and predicted tomato prices during the test year.",
-            use_container_width=True,
+            width="stretch",
         )
     else:
         st.warning(
@@ -381,7 +381,7 @@ with fig_col2:
         st.image(
             str(heatmap_path),
             caption="Test-period mean absolute error by market and model.",
-            use_container_width=True,
+            width="stretch",
         )
     else:
         st.warning(

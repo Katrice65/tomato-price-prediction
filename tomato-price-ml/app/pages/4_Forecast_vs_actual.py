@@ -184,7 +184,7 @@ def show_view(df: pd.DataFrame, source: str) -> None:
             lambda v: "–" if v is None or pd.isna(v) else ("yes" if bool(v) else "no")
         )
         comparison["Markets beating naive"] = comparison["Markets beating naive"].map(
-            lambda v: "–" if v is None or pd.isna(v) else int(v)
+            lambda v: "–" if v is None or pd.isna(v) else str(int(v))
         )
         st.dataframe(comparison.round(2), hide_index=True)
 
